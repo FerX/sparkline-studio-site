@@ -167,6 +167,11 @@ def details():
         ("d-export-pdf", "bottega", dialog("export_pdf"), (467, 258, 506, 389)),
         ("d-import-report", "bottega", dialog("import_artwork", section="review"), (498, 180, 444, 384)),
         ("d-import-colors", "bottega", dialog("import_artwork", section="review"), (498, 504, 444, 216)),
+        # Cut from the capture of the "chat" screen: they share its file, so a
+        # new picture never costs another request to the assistant.
+        ("d-chat-turn", "insegna", fit + dialog("chat") + [{"chat": True}, {"wait": 2}], (1071, 84, 369, 324)),
+        ("d-chat-input", "insegna", fit + dialog("chat") + [{"chat": True}, {"wait": 2}], (1071, 816, 369, 84)),
+        ("d-ai-connection", "bottega", dialog("settings", section="ai"), (358, 130, 724, 388)),
         ("d-job-row", "ordine", overview, (84, 150, 900, 226)),
         ("d-page-size", "ordine", overview + dialog("page_settings"), (376, 354, 688, 192)),
         ("d-job-format", "ordine", overview + dialog("job_page_defaults"), (356, 264, 728, 372)),
