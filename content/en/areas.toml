@@ -431,11 +431,14 @@ summary = "Opens LightBurn projects, imports SVG, PDF and images, exports G-code
 id = "projects"
 title = "Projects"
 text = "A project is one .spark file: it holds one or more Jobs, each with its pages. The “Jobs and pages” page explains how they work."
+cards = true
 features = [
-  { name = "Jobs and pages", text = "Several Jobs and several pages in the same project: arrange, duplicate and rename them." },
-  { name = "LightBurn projects", text = "Opens .lbrn and .lbrn2 files; anything that is not handled is reported on opening." },
-  { name = ".spark format", text = "Projects are saved as .spark. Those from earlier versions are converted with “Save as”." },
-  { name = "Crash recovery", text = "After an unexpected quit you can recover what you were doing, or discard it." },
+  { name = ".spark format", text = "A project is a single file: drawing, layers, settings and embedded images.", keys = "Cmd/Ctrl+S", how = "“Save” and “Save As” in the File menu. Projects from earlier versions are converted with “Save As”.", after = "Saving runs in the background and is verified; at the end a line says how many assets are embedded." },
+  { name = "Jobs and pages", text = "Several Jobs and several pages in the same project: arrange, duplicate, rename.", how = "How they work is explained on the “Jobs and pages” page.", after = "A Job can also be exported and imported from one project to another." },
+  { name = "LightBurn projects", text = "Opens .lbrn and .lbrn2 files with the same command that opens .spark files.", how = "“Open” in the File menu: the filter lists .spark, .lbrn and .lbrn2.", after = "Whatever is not handled is declared on opening, not silently dropped." },
+  { name = "Recent projects", text = "The latest projects are reopened from a list.", how = "File → “Open recent”; “Clear list” empties it.", after = "When the file is gone or unreadable, the message says so and the open project stays as it is." },
+  { name = "Unsaved changes", text = "Before opening another project or closing, the app asks what to do with your changes.", how = "In the “Unsaved changes” window choose to save, discard or go back.", after = "With an editing panel open, saving waits: apply or cancel first." },
+  { name = "Recovering your work", text = "After an unexpected shutdown you find what you were doing.", how = "On reopening, the “Recover artwork” window lists the documents with name and revision: “Recover” or “Discard”.", after = "The recovered work opens as a new document: keep it with “Save As”." },
 ]
 
 [[area.group]]
@@ -444,25 +447,30 @@ title = "Importing"
 text = "Before it enters the drawing, a file goes through a review window: you see what is coming in and map its colors to layers."
 image = "import-svg"
 alt = "Reviewing an SVG import: missing fonts, unsupported effects, colors to map to layers"
+cards = true
 features = [
-  { name = "SVG", text = "Map the file’s colors to cut layers and choose whether to keep its page." },
-  { name = "PDF", text = "Choose the pages and import the vector paths." },
-  { name = "Images", text = "PNG and JPG land on the sheet ready to be adjusted and engraved." },
-  { name = "SVG gradients", text = "A shape filled with a gradient comes in as an image of the shape, to engrave like any other image; the outline drawn in the file stays a vector.", pending = true },
-  { name = "Paste from other programs", text = "An image, an SVG drawing or files copied elsewhere are pasted onto the active page, where the pointer is, with the same checks as an import.", pending = true },
-  { name = "Outlines from FreeCAD", text = "The 2D outlines of an .FCStd file, without modifying the source project." },
-  { name = "Import report", text = "Missing fonts, unsupported effects and elements left out are listed. The scale never changes without notice." },
+  { name = "Import report", text = "Before entering the drawing a file goes through a check: you see what comes in, what changes and what stays out.", how = "Import a file from the File menu, or drag or paste it: the window opens by itself.", after = "Every line carries a count: images without transparency, unhandled effects, elements left out, objects off the page. Nothing comes in until you press “Import”.", image = "d-import-report", alt = "Import report of an SVG: missing font to replace, images, strokes, unhandled effects and elements left out" },
+  { name = "Colours and layers", text = "Each colour of the file goes to a processing layer: you decide, colour by colour.", how = "The “Source color” / “Processing layer” table: pick an existing layer, create one from the palette, or leave it “Unassigned”.", after = "Beside each colour you read how many objects use it.", image = "d-import-colors", alt = "Page choice and the table mapping the file’s colours to processing layers" },
+  { name = "Missing fonts", text = "When the file uses a font your computer lacks, you choose what replaces it.", how = "The “Replace with” menu, under the list of missing fonts and the text that uses them.", after = "The text stays editable. When the replacement lacks the letters needed, it is refused with the reason." },
+  { name = "Page of the file", text = "When the drawing runs outside the file’s page you decide what to do with it.", how = "“Page as in the file”, and those objects stay outside; or “Page extended to hold all the artwork”.", after = "The scale does not change in either case." },
+  { name = "SVG gradients", text = "A shape filled with a gradient comes in as an image of the shape, to engrave like any other image; the outline drawn in the file stays vector.", how = "There is nothing to set: the report counts the shapes handled this way.", after = "Each gradient is an image on the sheet, with the same adjustments as photos." },
+  { name = "PDF", text = "Choose the pages to import: vectors stay editable.", how = "The “Import PDF pages” window: each page has a thumbnail, its size and the count of vectors, images and glyphs; tick the ones you want.", after = "Each page becomes a group. A page that cannot be imported without altering it says why: font, clipping, colour, effect." },
+  { name = "Images", text = "PNG and JPG files land on the sheet ready to be adjusted and engraved.", how = "With the same import command, or by dragging the file.", after = "They are adjusted as described on the “Images” page." },
+  { name = "Pasting from other apps", text = "An image, an SVG drawing or files copied elsewhere are pasted onto the active page, where the pointer is.", keys = "Cmd/Ctrl+V", how = "Copy in the other app, then Paste.", after = "They go through the same checks as an import. When the clipboard holds nothing readable, the message says so." },
+  { name = "Outlines from FreeCAD", text = "The 2D outlines of an .FCStd file, without touching the source project.", how = "With the same import command.", after = "They come in as paths to assign to layers." },
 ]
 
 [[area.group]]
 id = "export"
 title = "Exporting"
 text = "G-code for the machine; SVG and PDF for other programs."
+cards = true
 features = [
-  { name = "G-code", text = "The same toolpath you see in the preview, written to a file." },
-  { name = "SVG", text = "The active page, with its groups and drawing order." },
-  { name = "PDF", text = "The selection, one page, one job or the whole project.", image = "d-export-pdf", alt = "Export PDF: selection, active page, active job or the whole project" },
-  { name = "Preview picture", text = "A picture of the planned job, to attach or archive." },
+  { name = "G-code", text = "The same path you see in the preview, written to a file.", how = "From the processing Preview: “Export G-code…”.", after = "The file holds what the preview showed, warnings included." },
+  { name = "SVG", text = "The drawing goes back to a graphics program with its groups and order.", how = "“Export SVG artwork” in the File menu.", after = "The file is verified before it is written; the final line gives path, size and the non-machining references omitted. If it fails, the previous file is kept." },
+  { name = "PDF", text = "The selection, one page, one Job or the whole project, with vectors staying vectors.", how = "“Export PDF”: choose among “Selected artwork”, “Active page”, “Active Job” and “Entire project”, then “Save PDF…”.", after = "One PDF page for each project page, in the same order. Hidden objects, references and no-go zones are excluded, and the count says so.", image = "d-export-pdf", alt = "Export PDF: selection, active page, active Job or entire project" },
+  { name = "Preview picture", text = "A picture of the planned job, to attach or archive.", how = "From the processing Preview: “Save image…”.", after = "It shows what you see at that moment: layers, shading, playback position." },
+  { name = "External G-code", text = "A G-code file written by another program is read and checked command by command before it can be run.", how = "“Review external G-code”: choose the file, up to 16 MiB.", after = "You read motions, bounds, feed, power and dwells; a dwell with the laser on is flagged. Running it needs a connected, ready device." },
 ]
 
 # --------------------------------------------------------------- Generate

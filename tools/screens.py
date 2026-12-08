@@ -163,6 +163,8 @@ def details():
         ("d-layer-line", "bottega", dialog("layer_editor", layer=layer("cut"), mode="line"), (258, 222, 929, 455)),
         ("d-layer-defaults", "bottega", dialog("settings", section="layer_defaults"), (334, 51, 754, 788)),
         ("d-export-pdf", "bottega", dialog("export_pdf"), (467, 258, 506, 389)),
+        ("d-import-report", "bottega", dialog("import_artwork", section="review"), (498, 180, 444, 384)),
+        ("d-import-colors", "bottega", dialog("import_artwork", section="review"), (498, 504, 444, 216)),
         ("d-box-pieces", "bottega", box(section="pieces"), (556, 128, 732, 648)),
         ("d-box-slope", "bottega", box(front_height=30.0, section="assembly"), (594, 297, 666, 445)),
         ("d-box-history", "bottega", box(section="history"), (556, 58, 736, 490)),
