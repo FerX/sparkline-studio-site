@@ -157,6 +157,8 @@ def details():
         ("d-barcode", "insegna", dialog("code_editor", kind="barcode") + fit, (171, 180, 324, 216)),
         ("d-text-presets", "insegna", dialog("text_editor", text="Atelier", section="presets") + fit + [{"wait": 4}], (1072, 84, 364, 440)),
         ("d-code-presets", "insegna", dialog("code_editor", kind="qr", section="presets") + fit, (1072, 84, 364, 440)),
+        ("d-image-panel", "puzzle", dialog("image_editor", select=pick("picture")) + fit, (1076, 88, 360, 540)),
+        ("d-image-presets", "puzzle", dialog("image_editor", select=pick("picture"), section="presets") + fit, (1076, 88, 360, 480)),
         ("d-layer-image", "bottega", dialog("layer_editor", layer=layer("photo"), mode="image"), (258, 136, 929, 624)),
         ("d-layer-line", "bottega", dialog("layer_editor", layer=layer("cut"), mode="line"), (258, 222, 929, 455)),
         ("d-layer-defaults", "bottega", dialog("settings", section="layer_defaults"), (334, 51, 754, 788)),

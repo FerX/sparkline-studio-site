@@ -397,31 +397,40 @@ title = "Regolare"
 text = "Regoli luminosità, contrasto e soglia e vedi subito come verrà incisa l’immagine."
 image = "image"
 alt = "Il pannello Immagine con luminosità, contrasto, gamma, soglia e retinatura"
+cards = true
 features = [
-  { name = "Toni", text = "Luminosità, contrasto, gamma, soglia e inversione." },
-  { name = "Confronto", text = "Guardi l’originale, il risultato o i due affiancati." },
-  { name = "Ritaglio e orientamento", text = "Ritaglio in pixel, riflessione e rotazione." },
+  { name = "Aprire il pannello", text = "Selezioni una foto sul foglio e la regoli in un pannello a lato, con il risultato visibile sul disegno.", keys = "Esc", how = "Con una sola immagine selezionata apri «Immagine»: scheda «Regola» per i toni, «Vettorizza» per trasformarla in tracciati.", after = "È una bozza: «Applica» la conferma, «Annulla» o Esc lasciano l’immagine com’era.", image = "d-image-panel", alt = "Pannello Immagine, scheda Regola: confronto, riflessione, rotazione, luminosità, contrasto, gamma, soglia e dithering" },
+  { name = "Toni", text = "Luminosità, contrasto e gamma, più l’inversione per i materiali che si schiariscono con il laser.", how = "I tre cursori della scheda Regola, ciascuno con il suo campo numerico; casella «Inverti».", after = "L’anteprima sul foglio si aggiorna a ogni valore." },
+  { name = "Confronto", text = "Guardi l’immagine di partenza o il risultato, senza perdere le regolazioni.", how = "Riga «Confronta»: «Originale» e «Risultato».", after = "Se il livello ha impostazioni immagine proprie il pannello avvisa: qui vedi le modifiche alla sorgente, l’Anteprima della lavorazione usa quelle del livello." },
+  { name = "Riflessione e rotazione", text = "L’immagine si specchia in orizzontale o in verticale e ruota.", how = "I due pulsanti di riflessione e il menu «Rotazione».", after = "Cambia l’immagine stessa, non solo la sua posizione sul foglio." },
+  { name = "Ritaglio", text = "Tieni solo una parte dell’immagine, con misure in pixel.", how = "Apri «Ritaglio (pixel)», spunta «Attiva ritaglio» e scrivi i valori.", after = "Larghezza e altezza devono essere maggiori di zero: altrimenti il pannello lo dice e non applica." },
+  { name = "Preset dell’immagine", text = "Le regolazioni che funzionano su un materiale si salvano con un nome.", how = "Menu «Preset» in cima al pannello: salva con nome, aggiorna, rinomina, duplica, elimina, importa ed esporta su file.", after = "Finché non ne scegli uno il menu mostra «Personalizzato».", image = "d-image-presets", alt = "Il menu Preset del pannello Immagine aperto" },
 ]
 
 [[area.group]]
 id = "retinatura"
 title = "Retinatura"
 text = "Un laser non fa i grigi: accende o spegne. La retinatura (dithering) traduce le sfumature in punti più o meno fitti."
+cards = true
 features = [
-  { name = "Quattro metodi", text = "Floyd–Steinberg, Atkinson, Stucki e ordinato 4 × 4." },
-  { name = "Livello Immagine", text = "Intervallo fra le righe, oltrepassamento ai lati (overscan) e scansione nei due sensi.", image = "d-layer-image", alt = "Impostazioni di un livello Immagine: velocità, potenza, intervallo fra le righe, toni e retinatura" },
-  { name = "Provini", text = "Scala di grigi, retinatura e intervallo si provano sul materiale con i test di calibrazione." },
+  { name = "Cinque modi", text = "Soglia netta, ordinato 4 × 4, Floyd–Steinberg, Atkinson e Stucki; oppure nessuna retinatura, per le macchine che modulano la potenza.", how = "Menu «Dithering» nella scheda Regola.", after = "Il risultato si vede subito sul foglio, punto per punto." },
+  { name = "Soglia", text = "Decide quale grigio diventa nero quando l’immagine si riduce a due toni.", how = "Cursore «Soglia», attivo con il modo «Soglia».", after = "Con gli altri modi il cursore è spento e una nota spiega perché." },
+  { name = "Livello Immagine", text = "Velocità, potenza, intervallo fra le righe, oltrepassamento ai lati (overscan) e scansione nei due sensi.", how = "Nelle impostazioni di un livello in modalità Immagine: i valori di lavorazione stanno lì, non nel pannello dell’immagine.", after = "Il livello può avere toni e retinatura propri, che valgono per tutte le immagini che contiene.", image = "d-layer-image", alt = "Impostazioni di un livello Immagine: velocità, potenza, intervallo fra le righe, toni e retinatura" },
+  { name = "Provini", text = "Scala di grigi, retinatura e intervallo si provano sul materiale prima della foto vera.", how = "Sono fra i test di calibrazione, nella pagina «Preparare la lavorazione».", after = "Il provino dice quale combinazione dà i grigi migliori su quel legno o quella pelle." },
 ]
 
 [[area.group]]
 id = "vettorizzare"
 title = "Vettorizzare"
 text = "Da un’immagine a tracciati, per tagliare o incidere a linea quello che era una figura fatta di pixel."
+cards = true
 features = [
-  { name = "Contorni", text = "Il bordo delle zone scure, con curve morbide, spigoli dei pixel o poligoni." },
-  { name = "Linea centrale", text = "Per i disegni a tratto: una sola linea al centro di ogni segno." },
-  { name = "Regioni colorate", text = "Riduce l’immagine a pochi colori, che puoi correggere; ogni colore diventa un livello." },
-  { name = "Confini tracciati una volta", text = "Dove due colori si toccano il confine viene tracciato una volta sola, così il laser non ci passa due volte." },
+  { name = "Contorni", text = "Il bordo delle zone scure diventa un tracciato chiuso.", how = "Scheda «Vettorizza», modalità «Contorni»; l’adattamento si sceglie fra «Curve morbide», «Angoli dei pixel» e «Poligono».", after = "Alla conferma una riga dice quanti percorsi sono stati creati." },
+  { name = "Linea centrale", text = "Per i disegni a tratto: una sola linea al centro di ogni segno, invece del suo contorno.", how = "Modalità «Linea centrale».", after = "Leggi percorsi, estremità e giunzioni. I punti isolati chiedono una scelta: ritoccare l’immagine, oppure conservarli come riferimenti che non vengono lavorati." },
+  { name = "Regioni colorate", text = "L’immagine si riduce a pochi colori e ogni colore diventa una regione piena.", how = "«Colori suggeriti», poi «Crea tavolozza»: per ogni colore decidi se usarlo e su quale livello Riempimento va. Confermi con «Ho verificato questa tavolozza».", after = "Due colori che si toccano non possono stare sullo stesso livello: il pannello lo segnala. Poster e Foto sono indicati come sperimentali." },
+  { name = "Confini tracciati una volta", text = "Dove due colori si toccano il confine viene tracciato una volta sola, così il laser non ci passa due volte.", how = "Nel menu «Risultato» scegli «Contorni condivisi unici» invece di «Regioni colorate piene».", after = "Il riepilogo dà i percorsi, i pixel esclusi e i millimetri di bordi condivisi." },
+  { name = "Livello del risultato", text = "I tracciati nascono già sul livello che scegli, o restano da assegnare.", how = "Menu «Livello del risultato».", after = "Senza un livello compatibile il risultato resta non assegnato e lo assegni dopo." },
+  { name = "Niente a metà", text = "Se un tracciato esce non valido o incompleto, non viene applicato nulla.", how = "Non c’è niente da fare: è un controllo che il programma esegue prima di toccare il disegno.", after = "Il messaggio dice che cosa non andava; l’immagine di partenza resta com’era." },
 ]
 
 [[area]]
