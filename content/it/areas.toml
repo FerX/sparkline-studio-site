@@ -486,13 +486,16 @@ title = "Scatola a incastri"
 text = "Dai le misure e lo spessore vero del materiale: i pannelli escono con i denti e il gioco di montaggio già calcolati."
 image = "box-3d"
 alt = "Progettazione scatole: le misure a sinistra, la scatola montata in tre dimensioni a destra"
+cards = true
 features = [
-  { name = "Misure", text = "Interne o esterne; oppure dai la misura degli scomparti e la scatola si dimensiona di conseguenza." },
-  { name = "Incastri", text = "Denti calcolati sullo spessore reale, con il gioco di montaggio che scegli." },
-  { name = "Bordo in pendenza", text = "Il fronte più basso del retro, per espositori e vaschette.", pending = true, image = "d-box-slope", alt = "Vista 3D di una scatola con il fronte più basso del retro e gli scomparti" },
-  { name = "Fondo inclinato", text = "Il fondo sale verso il retro, mentre pareti e divisori restano verticali.", pending = true },
-  { name = "Pannelli fuori misura", text = "Un pannello più grande del foglio viene diviso in parti da unire." },
-  { name = "Fori e asole", text = "Aperture e asole nei pannelli." },
+  { name = "Misure", text = "Larghezza, profondità e altezza, date come misure interne o come misure esterne del corpo.", how = "«Progettazione scatole», scheda «Scatola»: il menu accanto a «Dimensioni scatola» sceglie interne, esterne oppure «Dagli scomparti».", after = "La pianta a destra riporta sempre le misure esterne e l’altezza. Il foglio cambia solo con «Genera».", image = "d-box-design", alt = "Scheda Progettazione: la pianta della scatola con sei vani e la misura di ciascuno" },
+  { name = "Dagli scomparti", text = "Dai la misura di un vano, per esempio quella dell’oggetto da riporre, e la scatola si dimensiona di conseguenza.", how = "«Calcola dalle dimensioni degli scomparti»: selezioni un vano rettangolare nella pianta e scrivi «Larghezza vano» e «Profondità vano»; «Spazio sopra i divisori» alza le pareti.", after = "Larghezza e profondità della scatola seguono i vani." },
+  { name = "Spessore reale", text = "I denti si calcolano sullo spessore misurato del materiale, non su quello dichiarato dal venditore.", how = "Campo «Spessore reale» nella sezione Materiale: misura il foglio con il calibro.", after = "Tutti gli incastri, le asole dei divisori e le misure esterne si ricalcolano." },
+  { name = "Incastri", text = "Larghezza dei denti, distanza fra i denti e gioco di montaggio.", how = "Scheda «Incastri»: «Larghezza denti», «Distanza tra denti», «Gioco di montaggio».", after = "Più gioco dà un incastro meno stretto. Sotto l’anteprima leggi quanti pannelli, contorni e giunte ha la scatola." },
+  { name = "Provino dell’incastro", text = "Un campione piccolo con più giochi a confronto, per trovare quello giusto prima di tagliare tutta la scatola.", how = "«Provino giunta…» nella scheda Incastri: «Gioco da», «Gioco a», «Passo gioco», poi «Inserisci provino».", after = "Il provino arriva sul foglio come un pezzo qualsiasi: lo tagli, provi gli incastri e riporti il gioco migliore." },
+  { name = "Bordo in pendenza", text = "Il fronte più basso del retro, per espositori e vaschette.", how = "Casella «Bordo in pendenza»: compaiono «Altezza dietro» e «Altezza davanti».", after = "I fianchi seguono la pendenza, i divisori restano piatti. Il coperchio passa a «Nessun coperchio» e la divisione dei pannelli si disattiva.", image = "d-box-slope", alt = "Vista 3D di una scatola con il fronte più basso del retro e gli scomparti" },
+  { name = "Fondo inclinato", text = "Il fondo sale verso il retro, mentre pareti e divisori restano verticali.", how = "Casella «Fondo inclinato», poi «Rialzo dietro».", after = "Ogni altezza si misura dal fondo. Anche qui coperchio e divisione dei pannelli si disattivano." },
+  { name = "Pannelli fuori misura", text = "Un pannello più grande del foglio viene diviso in parti da unire.", how = "«Dividi pannelli fuori misura»: larghezza e altezza utili del foglio, «Consenti rotazione 90°», e il metodo di giunta fra coda di rondine, incastro a dita e rinforzo interno.", after = "I pezzi aumentano e ciascuno ha la sua sigla. Se un pezzo non sta comunque nella pagina, il messaggio dice quale e quanto misura.", image = "d-box-split", alt = "Progettazione scatole con la divisione dei pannelli attiva: ventiquattro pezzi numerati nella scheda Pezzi 2D" },
 ]
 
 [[area.group]]
@@ -501,22 +504,28 @@ title = "Scomparti e coperchi"
 text = "L’interno si disegna in pianta trascinando i divisori; il coperchio si sceglie fra sei tipi."
 image = "box-lid"
 alt = "La scheda Coperchio con i sei tipi di coperchio e la pianta degli scomparti"
+cards = true
 features = [
-  { name = "Scomparti", text = "Una griglia di divisori da trascinare; ogni vano mostra la sua misura." },
-  { name = "Sei coperchi", text = "Appoggiato, a cappuccio, rialzato su supporti, con bordo, con linguette, oppure un pannello interno che poggia sui divisori." },
-  { name = "Maniglie", text = "Arrotondata, trapezoidale, a doppia curva o a pomello." },
+  { name = "Scomparti", text = "Una griglia di divisori; ogni vano mostra la sua misura nella pianta.", how = "Scheda «Scomparti»: «Attiva scomparti», poi Colonne, Righe e «Altezza divisori».", after = "I divisori si incastrano fra loro e nelle pareti: le asole compaiono sui pannelli." },
+  { name = "Divisori liberi", text = "L’interno non deve essere una griglia regolare: aggiungi e sposti i divisori uno per uno.", how = "Nella pianta trascini un tratto; «+ Verticale» e «+ Orizzontale» ne aggiungono uno, «Applica quota» fissa una misura, «Collega tratto» fa muovere insieme i tratti allineati.", after = "Griglia e aggancio hanno un passo regolabile. «Reimposta griglia» torna ai vani uguali; le modifiche ai divisori hanno il loro annulla." },
+  { name = "Sei coperchi", text = "Appoggiato in due pezzi, a cappuccio esterno, rialzato su supporti, con bordo, con linguette, oppure un pannello interno che poggia sui divisori.", how = "Scheda «Coperchio», menu «Tipo». Ogni tipo ha le sue misure: gioco perimetrale, gioco e altezza del cappuccio, altezza del bordo, larghezza delle linguette.", after = "Nella vista 3D il coperchio si mostra, si nasconde e si solleva." },
+  { name = "Maniglie", text = "Arrotondata, trapezoidale, a doppia curva o a pomello.", how = "Sezione «Maniglia» della scheda Coperchio: tipo, altezza, direzione lungo la larghezza o la profondità.", after = "Con «Asole di montaggio abbinate» il coperchio riceve le asole giuste per l’attacco della maniglia." },
+  { name = "Fori e asole", text = "Il pannello interno può avere un foro centrale e asole sui quattro lati, per sollevarlo con un dito.", how = "Con il coperchio «Pannello interno sui divisori», sezione «Fori e asole»: scegli foro e asole nel disegno, poi diametro, lunghezza, larghezza e posizione, interne o sul bordo.", after = "Sul bordo le asole partono dal lato e la distanza dal bordo non si usa: il pannello lo dice." },
 ]
 
 [[area.group]]
 id = "viste"
 title = "Viste e montaggio"
 text = "Prima di tagliare, la scatola si guarda montata in 3D e smontata sul piano."
+cards = true
 features = [
-  { name = "Vista 3D", text = "La scatola montata, con pareti trasparenti e coperchio sollevabile." },
-  { name = "Pezzi 2D e incastri", text = "I pezzi stesi sul piano e il dettaglio di ogni incastro, anche a tutto schermo.", image = "d-box-pieces", alt = "I pezzi di una scatola stesi sul piano, ciascuno con la sua sigla" },
-  { name = "Sigle dei pezzi", text = "Ogni pezzo porta una sigla; puoi aggiungere i riferimenti sui pezzi e una pagina di montaggio." },
-  { name = "Provino dell’incastro", text = "Un campione piccolo per trovare il gioco giusto prima di tagliare tutta la scatola." },
-  { name = "Subito in nesting", text = "I pezzi generati passano direttamente alla disposizione sul foglio." },
+  { name = "Vista 3D", text = "La scatola montata, da ruotare, con pareti trasparenti e coperchio sollevabile.", how = "Scheda «Vista 3D»: trascini per ruotare; «Isometrica», «Alto» e «Adatta» riportano la vista; il cursore «Trasparenza» mostra l’interno.", after = "Dal menu «Pezzo» isoli un pezzo solo; «Mostra tutti» li riporta." },
+  { name = "Pezzi 2D", text = "I pezzi stesi sul piano come verranno tagliati, ciascuno con sigla e nome.", how = "Scheda «Pezzi 2D»: zoom, «Adatta», e il menu «Pezzo» per guardarne uno alla volta.", after = "Fondo, pareti, divisori, coperchio e maniglia hanno nomi distinti.", image = "d-box-pieces", alt = "I pezzi di una scatola stesi sul piano, ciascuno con la sua sigla" },
+  { name = "Giunzioni", text = "Il dettaglio di ogni incastro: lunghezza, numero di denti, misura del dente.", how = "Scheda «Giunzioni».", after = "Serve a controllare un incastro dubbio prima di tagliare." },
+  { name = "Tutto schermo", text = "La finestra si allarga a tutto lo schermo per lavorare sulla pianta o guardare la scatola in grande.", keys = "Esc", how = "Pulsante «Tutto schermo» in alto a destra.", after = "Esc torna alla misura normale." },
+  { name = "Sigle e riferimenti di montaggio", text = "Ogni pezzo porta una sigla; puoi farla incidere sui pezzi e avere una pagina che mostra come si montano.", how = "Sezione «Inserimento»: «Mostra codici pezzi», «Aggiungi riferimenti di montaggio» con altezza del testo e distanza dal bordo, «Crea pagina di montaggio».", after = "I riferimenti sono scritte a linea singola su un livello a parte, spento all’inizio, e stanno lontano da incastri e fori. La pagina di montaggio è una vista esplosa, esclusa dalla lavorazione." },
+  { name = "Genera", text = "I pezzi arrivano sul foglio, raggruppati e pronti da disporre.", how = "«Genera». Con «Raggruppa ogni pezzo» ogni pannello resta unito ai suoi fori; «Apri nesting dopo l’inserimento» passa subito alla disposizione sul foglio.", after = "Se un calcolo dura più di tre secondi l’anteprima smette di aggiornarsi da sola e aspetta «Calcola»." },
+  { name = "Aggiornare una scatola", text = "Una scatola già sul foglio si riapre e si corregge, senza rifarla da capo.", how = "Con la scatola selezionata il pulsante diventa «Aggiorna scatola»; «Aggiorna copie annidate» porta la modifica anche alle copie disposte dal nesting.", after = "Le copie restano dove sono. Se sono state ritoccate a mano l’aggiornamento viene rifiutato." },
 ]
 
 [[area.group]]
@@ -525,20 +534,24 @@ title = "Cartoni da piegare"
 text = "Astucci e scatole americane in cartoncino e cartone ondulato, con i tagli e le pieghe su livelli separati."
 image = "carton"
 alt = "Un astuccio in cartoncino nella vista piegata, a metà della chiusura"
+cards = true
 features = [
-  { name = "Sei modelli", text = "Due astucci, una fascia e tre scatole americane (i modelli FEFCO 0201, 0200 e 0203 degli imballaggi).", pending = true },
-  { name = "Vista piegata", text = "Un cursore porta il cartone dal foglio steso alla scatola chiusa.", pending = true },
-  { name = "Pieghe", text = "Incisione leggera o tratteggio, su un livello a parte con la sua potenza.", pending = true },
-  { name = "Valori consigliati", text = "Linguette e alette proposte in base al tipo di cartone.", pending = true },
+  { name = "Sei modelli", text = "Due astucci, una fascia e tre scatole americane: FEFCO 0201, 0200 aperta sopra, 0203 a falde sovrapposte.", how = "In «Progettazione scatole» scegli la tipologia «Cartone da piegare», poi il «Modello»; sotto, una riga spiega come si chiude.", after = "Le misure sono interne: lunghezza, larghezza, altezza.", image = "d-carton-settings", alt = "Cartone da piegare: modello, misure interne, materiale, costruzione e pieghe a sinistra, l’astuccio steso a destra" },
+  { name = "Cartoncino o cartone ondulato", text = "Il tipo di cartone e lo spessore reale decidono linguette, alette e asole.", how = "Sezione «Materiale»: «Tipo di cartone» e «Spessore reale». In «Costruzione»: linguetta di incollaggio, aletta di chiusura e suo raggio, oppure larghezza delle asole.", after = "«Valori consigliati» riporta la costruzione ai valori proposti per quelle misure." },
+  { name = "Vista piegata", text = "Un cursore porta il cartone dal foglio steso alla scatola chiusa, in tre dimensioni.", how = "Scheda «Piegata»: cursore «Piegatura», oppure il pulsante di riproduzione che lo chiude e lo riapre. Trascini per ruotare.", after = "La scheda «Foglio steso» mostra il tracciato piano; sotto leggi le misure del foglio e la lunghezza delle pieghe.", image = "d-carton-0201", alt = "Una scatola americana FEFCO 0201 a metà della piegatura, con le falde ancora aperte" },
+  { name = "Pieghe", text = "Le pieghe si fanno con un’incisione leggera oppure a tratteggio, e stanno su un livello a parte con la sua potenza.", how = "«Lavorazione delle pieghe»: «Incisione leggera» o «Tratteggio», con «Tratto tagliato» e «Tratto saltato».", after = "Se il livello delle pieghe esiste già, le sue impostazioni restano. Il programma consiglia di provare la potenza su un ritaglio." },
+  { name = "Misure che non funzionano", text = "Se con quelle misure il foglio non si può disegnare, il campo sbagliato viene indicato con il motivo.", how = "Correggi la misura segnalata: «Genera» resta spento finché non è a posto.", after = "Se il foglio steso non entra nella pagina lo leggi in millimetri; quando basta ruotarlo di 90°, lo fa da solo e lo dice." },
+  { name = "Sul foglio", text = "Il cartone arriva su una pagina nuova, con taglio e pieghe su livelli separati.", how = "«Genera».", after = "Se il livello delle pieghe è nuovo, un avviso ricorda di controllare potenza e velocità prima di lavorare." },
 ]
 
 [[area.group]]
 id = "preset"
 title = "Preset e storico"
 text = "Le impostazioni di una scatola riuscita si salvano per riusarle."
+cards = true
 features = [
-  { name = "Preset", text = "Salvi le impostazioni con un nome, le esporti e le importi da file." },
-  { name = "Storico", text = "Le ultime scatole generate si richiamano da un elenco.", image = "d-box-history", alt = "Elenco delle ultime scatole generate, con data, misure e scomparti" },
+  { name = "Preset", text = "Le impostazioni di una scatola riuscita si salvano con un nome, per materiale o per uso.", how = "Menu «Preset» in alto a destra: «Salva con nome…», aggiorna, rinomina, duplica, elimina; «Importa da file…» ed «Esporta su file…».", after = "Scatole e cartoni hanno ciascuno il proprio elenco.", image = "d-box-presets", alt = "Il menu Preset di Progettazione scatole aperto, con tre preset per materiale e le voci per salvare ed esportare" },
+  { name = "Generazioni recenti", text = "Le ultime scatole generate si richiamano da un elenco, con data, misure, spessore e scomparti.", how = "Pulsante con l’orologio accanto al menu Preset; «Svuota storico» lo cancella.", after = "Scegliere una voce riprende le impostazioni: il foglio cambia solo con «Genera».", image = "d-box-history", alt = "Elenco delle ultime scatole generate, con data, misure e scomparti" },
 ]
 
 [[area]]
@@ -555,37 +568,44 @@ title = "Disposizione"
 text = "Scegli i pezzi e quante copie ne servono: il programma cerca come farli stare sul foglio."
 image = "nesting"
 alt = "La finestra Nesting: le impostazioni a sinistra, a destra la disposizione proposta per un alfabeto di lettere"
+cards = true
 features = [
-  { name = "Sagome irregolari", text = "Ogni pezzo viene disposto secondo la sua forma vera, non secondo il rettangolo che lo contiene." },
-  { name = "Obiettivo", text = "Chiedi di usare meno materiale, oppure di mettere in comune più tagli possibile." },
-  { name = "Rotazioni", text = "Nessuna, oppure a passi di 90, 45 o 15 gradi." },
-  { name = "Distanze", text = "Spazio fra i pezzi e margine dal bordo della pagina." },
-  { name = "Quantità", text = "Numero di copie per pezzo o per gruppo." },
-  { name = "Riempi il foglio", text = "Tante copie quante ne entrano nella pagina.", image = "d-nesting-fill", alt = "Riempi il foglio su tre lettere: dodici copie per tipo nell’anteprima della disposizione" },
+  { name = "Sagome vere", text = "Ogni pezzo viene disposto secondo la sua forma, non secondo il rettangolo che lo contiene: una sagoma entra nelle rientranze di un’altra.", how = "Selezioni i pezzi e apri «Nesting automatico»; in alto leggi quanti pezzi e quanti elementi sono inclusi. «Calcola disposizione» avvia la ricerca.", after = "La proposta compare a destra con il nome del metodo che l’ha trovata, per esempio «Incastro delle sagome». Il disegno non cambia finché non premi «Applica»." },
+  { name = "Impostazioni", text = "Tutto ciò che decide la disposizione sta in una colonna sola: obiettivo, distanze, rotazione, destinazione, quantità.", how = "Sezione «Disposizione» della finestra; sotto, «Ricerca» raccoglie tolleranza, tempo e memoria.", after = "Cambiato un valore la proposta non vale più: va ricalcolata prima di applicare.", image = "d-nesting-settings", alt = "Le impostazioni del Nesting: ottimizza per, distanza tra pezzi, margine, rotazione, destinazione, quantità e ricerca" },
+  { name = "Obiettivo", text = "Chiedi di usare meno materiale, oppure di mettere in comune più tagli possibile.", how = "Menu «Ottimizza per»: «Risparmio materiale» o «Tagli condivisi».", after = "Il riepilogo dà l’area di materiale richiesta e quella delle pagine usate." },
+  { name = "Rotazioni", text = "I pezzi possono restare come sono o ruotare a passi fissi; con una venatura da rispettare si lascia spenta.", how = "Menu «Rotazione»: «Disattivata», 90, 45 o 15 gradi.", after = "Passi più fini danno più possibilità alla ricerca e più tempo di calcolo." },
+  { name = "Distanze", text = "Lo spazio fra un pezzo e l’altro e il margine dal bordo della pagina.", how = "Campi «Distanza tra pezzi» e «Margine dal bordo pagina».", after = "Se un elemento unito a un pezzo esce dal suo contorno, il calcolo tiene gli altri pezzi fuori da quell’ingombro e lo avvisa." },
+  { name = "Quantità", text = "Quante copie servono di ogni pezzo o gruppo.", how = "Campo «Quantità per pezzo / gruppo», con destinazione «Nuove pagine — mantieni originali».", after = "Le copie nascono su pagine nuove e gli originali restano dove sono. Sulle pagine esistenti si spostano gli originali, senza copie." },
+  { name = "Riempi il foglio", text = "Tante copie quante ne entrano nella pagina, con lo stesso numero per ogni tipo di pezzo.", how = "Casella «Riempi il foglio»: il numero di copie lo trova il programma.", after = "Leggi i tipi di pezzo e le copie per tipo trovate; il risultato è verificato come ogni altra proposta.", image = "d-nesting-fill", alt = "Riempi il foglio su tre lettere: dodici copie per tipo nell’anteprima della disposizione" },
+  { name = "Destinazione", text = "Decidi se creare copie su pagine nuove o ridisporre gli originali.", how = "Menu «Destinazione»: nuove pagine, pagina attiva, oppure pagine esistenti del Job; «Numero massimo di nuove pagine» mette un tetto.", after = "Una riga sotto le impostazioni dice che cosa farà «Applica» con la destinazione scelta." },
 ]
 
 [[area.group]]
 id = "tagli-condivisi"
 title = "Rientranze e tagli condivisi"
 text = "Sfruttare le rientranze risparmia materiale; mettere in comune i tagli risparmia tempo di macchina."
+cards = true
 features = [
-  { name = "Pezzi nelle rientranze", text = "Una sagoma entra nelle rientranze di un’altra, invece di starle accanto.", pending = true },
-  { name = "Tagli condivisi", text = "I lati dritti di due pezzi vengono accostati: il lato in comune si taglia una volta per passata.", pending = true },
-  { name = "Stima del risparmio", text = "Millimetri di taglio in comune e tempo risparmiato, mostrati prima di applicare.", pending = true },
-  { name = "Pezzi nei fori", text = "I fori dei pezzi grandi ospitano quelli piccoli." },
-  { name = "Oggetti interni", text = "Fori e incisioni dentro un pezzo si spostano insieme a lui." },
+  { name = "Tagli condivisi", text = "I lati dritti di due pezzi vengono accostati: il lato in comune si taglia una volta per passata.", how = "«Ottimizza per» → «Tagli condivisi».", after = "Riguarda solo la disposizione e vale per contorni Linea chiusi con le stesse impostazioni, senza compensazione del taglio: la finestra lo ricorda.", pending = true },
+  { name = "Stima del risparmio", text = "Millimetri di taglio in comune e tempo risparmiato, mostrati prima di applicare.", how = "Con l’obiettivo «Tagli condivisi» il riepilogo aggiunge i tratti rettilinei condivisi e il tempo di taglio risparmiato.", after = "È una stima dei contatti rettilinei: le curve e gli spostamenti a vuoto non sono contati.", pending = true },
+  { name = "Pezzi nei fori", text = "I fori dei pezzi grandi ospitano quelli piccoli.", how = "Casella «Consenti pezzi nei fori».", after = "Dal disegno puoi anche dichiarare una forma «foro utilizzabile», così il Nesting sa che lì dentro c’è materiale libero." },
+  { name = "Oggetti interni", text = "Fori, incisioni e scritte dentro un pezzo si spostano insieme a lui.", how = "Casella «Mantieni insieme gli oggetti interni».", after = "Il riepilogo conta pezzi ed elementi inclusi, e dice quanti pezzi riuniscono più elementi." },
+  { name = "Gruppi e collegamenti", text = "Ciò che è raggruppato o collegato a un pezzo selezionato viene incluso da solo.", how = "Apri la riga «Pezzi · Elementi inclusi» in cima all’anteprima per l’elenco.", after = "Ogni voce dice perché c’è: gruppo, elemento associato, sorgente, guida o risultato collegato." },
 ]
 
 [[area.group]]
 id = "controllo"
 title = "Controllo"
 text = "La disposizione è una proposta: la guardi, e la applichi solo se va bene."
+cards = true
 features = [
-  { name = "Proposte verificate", text = "Prima di mostrarla, il programma ricontrolla la disposizione con un calcolo separato." },
-  { name = "Ricerca con limite", text = "Imposti il tempo massimo di ricerca, e puoi fermarla prima." },
-  { name = "Più pagine", text = "Quando il foglio non basta si aprono nuove pagine; gli originali restano dove sono." },
-  { name = "Pezzi non collocati", text = "Quello che non entra viene elencato a parte." },
-  { name = "Zone da evitare", text = "Escludi le parti di foglio già usate o difettose." },
+  { name = "Proposte verificate", text = "Prima di mostrarla, il programma ricontrolla la disposizione con un calcolo separato.", how = "Sopra l’anteprima leggi collocati, pagine, aree e «Verificata indipendentemente».", after = "«Applica» resta spento senza una proposta verificata e aggiornata.", image = "d-nesting-summary", alt = "Riepilogo di una proposta: 52 pezzi collocati su 52, una pagina, aree e verifica indipendente" },
+  { name = "Più proposte", text = "La ricerca può trovare più disposizioni; le confronti e scegli.", how = "Menu «Proposta»: ogni voce porta metodo, pezzi collocati, pagine e area.", after = "I metodi hanno un nome: disposizione completa sicura, compatta per area, per lato maggiore, per perimetro, incastro delle sagome." },
+  { name = "Ricerca con limite", text = "Imposti il tempo massimo di ricerca, e puoi fermarla prima.", how = "«Tempo massimo di ricerca»: 10 secondi, 1 minuto, 5 minuti, personalizzato o nessun limite. «Ferma ricerca» la interrompe.", after = "Fermata o scaduta, la ricerca conserva le migliori proposte verificate trovate fin lì." },
+  { name = "Più pagine", text = "Quando un foglio non basta la disposizione continua sul successivo.", how = "Il menu accanto alla proposta mostra «Tutte le pagine utilizzate» o una pagina sola; «Adatta anteprima» le riporta in vista.", after = "Con destinazione nuove pagine gli originali restano dove sono.", image = "d-nesting-pages", alt = "Centotrenta lettere disposte su due pagine nell’anteprima del Nesting" },
+  { name = "Pezzi non collocati", text = "Quello che non entra viene elencato a parte, non perso.", how = "«Consenti disposizione incompleta» permette di applicare anche una proposta parziale.", after = "La proposta è segnata «Completa» o «Parziale»." },
+  { name = "Forme aperte", text = "Il Nesting dispone solo forme chiuse: quelle aperte le segnala invece di ignorarle in silenzio.", how = "Se la selezione ne contiene, un avviso le conta e le evidenzia in rosso sul foglio; «Continua senza questi oggetti» prosegue con le altre.", after = "Una forma aperta unita a un pezzo resta inclusa e viaggia con lui, segnata in blu." },
+  { name = "Zone da evitare", text = "Escludi le parti di foglio già usate o difettose.", how = "Disegni una forma sopra la zona e scegli «Usa come zona da evitare»; «Torna a disegno» la riporta a forma normale.", after = "La zona non viene mai lavorata e il Nesting non vi mette pezzi." },
 ]
 
 # ----------------------------------------------------------------- Taglia

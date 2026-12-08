@@ -124,6 +124,7 @@ def details():
     a cut of a real frame: nothing is redrawn.
     """
     pick = lambda *keys: (lambda ids: [ids[key] for key in keys])
+    group = lambda prefix, count: (lambda ids: [ids[f"{prefix}{n}"] for n in range(1, count + 1)])
     dialog = lambda name, **more: [dict({"command": "open_dialog", "dialog": name}, **more)]
     fit = [{"command": "fit"}]
     layer = lambda key: (lambda ids: ids["layers"][key])
@@ -163,8 +164,19 @@ def details():
         ("d-box-pieces", "bottega", box(section="pieces"), (556, 128, 732, 648)),
         ("d-box-slope", "bottega", box(front_height=30.0, section="assembly"), (594, 297, 666, 445)),
         ("d-box-history", "bottega", box(section="history"), (556, 58, 736, 490)),
+        ("d-box-design", "bottega", box(section="design"), (556, 128, 732, 648)),
+        ("d-box-presets", "bottega", box(section="presets"), (556, 58, 736, 530)),
+        ("d-box-split", "bottega", box(split=120.0, section="pieces"), (160, 136, 1128, 636)),
+        ("d-carton-settings", "bottega", box(carton={"model": "straight_tuck", "board": "paperboard", "length": 50, "width": 25, "height": 85, "thickness": 0.4}, carton_fold=0.0), (160, 136, 1128, 636)),
+        ("d-carton-0201", "bottega", box(carton={"model": "slotted_0201", "board": "corrugated", "length": 60, "width": 45, "height": 40, "thickness": 3.0}, carton_fold=0.5), (556, 128, 732, 648)),
         ("d-nesting-fill", "alfabeto", dialog("nesting", select=pick("letter1", "letter2", "letter3"), fill=True)
          + [{"command": "nesting_calculate"}, {"wait": 12}], (612, 180, 693, 513)),
+        ("d-nesting-settings", "alfabeto", dialog("nesting", select=group("letter", 26), quantity=2, rotation="deg90")
+         + [{"command": "nesting_calculate"}, {"wait": 12}], (130, 100, 484, 512)),
+        ("d-nesting-summary", "alfabeto", dialog("nesting", select=group("letter", 26), quantity=2, rotation="deg90")
+         + [{"command": "nesting_calculate"}, {"wait": 12}], (616, 104, 692, 124)),
+        ("d-nesting-pages", "alfabeto", dialog("nesting", select=group("letter", 26), quantity=5, rotation="deg90")
+         + [{"command": "nesting_calculate"}, {"wait": 25}], (616, 150, 684, 530)),
         ("d-calibration-sample", "bottega", dialog("calibration", section="sample"), (580, 212, 650, 463)),
         # Preparing the work: the layer panel, the cut options, the order and the preview.
         # The preview window is 1000 points wide: its parts are measured on the capture

@@ -472,13 +472,16 @@ title = "Finger-jointed box"
 text = "Enter the dimensions and the real thickness of the material: the panels come out with fingers and fit clearance already worked out."
 image = "box-3d"
 alt = "The Box Designer: dimensions on the left, the assembled box in three dimensions on the right"
+cards = true
 features = [
-  { name = "Dimensions", text = "Inner or outer; or give the size of the compartments and the box is sized to match." },
-  { name = "Joints", text = "Fingers calculated on the real thickness, with the fit clearance you choose." },
-  { name = "Sloped rim", text = "The front lower than the back, for display stands and trays.", image = "d-box-slope", alt = "3D view of a box with its front lower than its back, and its compartments" },
-  { name = "Tilted floor", text = "The floor rises toward the back, while walls and dividers stay vertical." },
-  { name = "Oversize panels", text = "A panel larger than the sheet is split into parts to join." },
-  { name = "Holes and slots", text = "Openings and slots in the panels." },
+  { name = "Dimensions", text = "Width, depth and height, given as internal dimensions or as external body dimensions.", how = "“Box Designer”, “Box” tab: the menu beside “Box dimensions” picks internal, external or sizing from the compartments.", after = "The plan on the right always shows the external size and the height. The sheet changes only with “Generate”.", image = "d-box-design", alt = "Design tab: the plan of the box with six compartments and the size of each" },
+  { name = "From the compartments", text = "Give the size of one compartment, for instance that of the object to store, and the box is sized to match.", how = "“Calculate from compartment dimensions”: select a rectangular compartment in the plan and type its width and depth; “Space above dividers” raises the walls.", after = "The box width and depth follow the compartments." },
+  { name = "Actual thickness", text = "The fingers are computed on the measured thickness of the material, not on the nominal one.", how = "The “Actual thickness” field in the Material section: measure the sheet with a caliper.", after = "Every joint, every divider slot and the external size are recomputed." },
+  { name = "Finger joints", text = "Finger width, space between fingers and assembly clearance.", how = "“Finger joints” tab: “Finger width”, “Space between fingers”, “Assembly clearance”.", after = "More clearance gives a looser fit. Below the preview you read how many panels, contours and joints the box has." },
+  { name = "Joint sample", text = "A small sample comparing several clearances, to find the right one before cutting the whole box.", how = "“Joint sample…” on the Finger joints tab: clearance from, clearance to, “Clearance step”, then “Insert sample”.", after = "The sample lands on the sheet like any other part: cut it, try the joints and carry over the best clearance." },
+  { name = "Sloping rim", text = "The front lower than the back, for display stands and trays.", how = "The “Sloping rim” box: “Back height” and “Front height” appear.", after = "The sides follow the slope, the dividers stay flat. The lid switches to none and panel splitting turns off.", image = "d-box-slope", alt = "3D view of a box with the front lower than the back, with compartments" },
+  { name = "Tilted floor", text = "The floor rises towards the back, while walls and dividers stay vertical.", how = "The “Tilted floor” box, then “Rise at the back”.", after = "Every height is measured from the floor. Here too the lid and panel splitting turn off." },
+  { name = "Oversized panels", text = "A panel larger than the sheet is split into parts to be joined.", how = "“Split oversized panels”: usable width and height of the sheet, “Allow 90° rotation”, and the joint method among dovetail, finger joint and internal backing.", after = "The parts multiply and each has its own ID. When a part still does not fit the page, the message names it and gives its size.", image = "d-box-split", alt = "Box Designer with panel splitting on: twenty-four numbered parts on the 2D pieces tab" },
 ]
 
 [[area.group]]
@@ -487,22 +490,28 @@ title = "Compartments and lids"
 text = "The inside is laid out in plan view by dragging the dividers; the lid comes in six styles."
 image = "box-lid"
 alt = "The Lid tab with the six lid styles and the compartment plan"
+cards = true
 features = [
-  { name = "Compartments", text = "A grid of dividers you drag; every cell shows its size." },
-  { name = "Six lids", text = "Drop-on, cap, raised on supports, rimmed, tabbed, or an inner panel resting on the dividers." },
-  { name = "Handles", text = "Rounded, trapezoidal, double-curve or knob." },
+  { name = "Compartments", text = "A grid of dividers; each compartment shows its size in the plan.", how = "“Compartments” tab: “Enable compartments”, then Columns, Rows and “Divider height”.", after = "The dividers slot into each other and into the walls: the slots appear on the panels." },
+  { name = "Free dividers", text = "The inside need not be a regular grid: add and move dividers one by one.", how = "Drag a segment in the plan; “+ Vertical” and “+ Horizontal” add one, the dimension field fixes a size, “Link segment” makes aligned segments move together.", after = "Grid and snap have an adjustable step. “Reset to grid” returns to equal compartments; divider edits have their own undo." },
+  { name = "Six lids", text = "Removable in two pieces, external cap, raised on supports, with a rim, with corner tabs, or an inset panel resting on the dividers.", how = "“Lid” tab, “Type” menu. Each type has its own sizes: perimeter clearance, cap play and height, rim height, tab width.", after = "In the 3D view the lid can be shown, hidden and lifted." },
+  { name = "Handles", text = "Rounded, trapezoid, double-rounded or knob.", how = "The “Handle” section of the Lid tab: type, height, direction along the width or the depth.", after = "With “Matched mounting slots” the lid gets the right slots for the handle mount." },
+  { name = "Holes and slots", text = "The inset panel can have a central hole and slots on its four sides, to lift it with a finger.", how = "With the “Inset lid on dividers”, the “Holes and slots” section: pick hole and slots in the drawing, then diameter, length, width and placement, inside or on the edge.", after = "On the edge the slots start from the side and the edge distance is not used: the panel says so." },
 ]
 
 [[area.group]]
 id = "views"
 title = "Views and assembly"
 text = "Before cutting, look at the box assembled in 3D and laid flat."
+cards = true
 features = [
-  { name = "3D view", text = "The assembled box, with see-through walls and a lid you can lift." },
-  { name = "2D parts and joints", text = "The parts laid flat and a close-up of every joint, full screen if you like.", image = "d-box-pieces", alt = "The parts of a box laid flat, each with its code" },
-  { name = "Part codes", text = "Every part carries a code; you can add the references on the parts and an assembly page." },
-  { name = "Joint test piece", text = "A small sample to find the right clearance before cutting the whole box." },
-  { name = "Straight to nesting", text = "The generated parts go directly to nesting on the sheet." },
+  { name = "3D view", text = "The assembled box, to rotate, with see-through walls and a lid you can lift.", how = "“3D view” tab: drag to rotate; “Isometric”, “Top” and “Fit” reset the view; the “Transparency” slider shows the inside.", after = "The “Part” menu isolates a single part; “Show all” brings them back." },
+  { name = "2D pieces", text = "The parts laid flat as they will be cut, each with its ID and name.", how = "“2D pieces” tab: zoom, “Fit”, and the “Part” menu to look at one at a time.", after = "Floor, walls, dividers, lid and handle have distinct names.", image = "d-box-pieces", alt = "The parts of a box laid flat, each with its ID" },
+  { name = "Joints", text = "The detail of every joint: length, number of fingers, finger size.", how = "“Joints” tab.", after = "It lets you check a doubtful joint before cutting." },
+  { name = "Full screen", text = "The window grows to the whole screen to work on the plan or look at the box large.", keys = "Esc", how = "The “Full screen” button at the top right.", after = "Esc returns to the normal size." },
+  { name = "Part IDs and assembly references", text = "Every part carries an ID; you can have it engraved on the parts and get a page showing how they go together.", how = "The “Output” section: “Show part IDs”, “Add assembly references” with text height and edge distance, “Create assembly page”.", after = "The references are single-line text on a separate layer, off at first, kept away from joints and holes. The assembly page is an exploded view, excluded from processing." },
+  { name = "Generate", text = "The parts land on the sheet, grouped and ready to arrange.", how = "“Generate”. With “Keep each panel grouped” every panel stays with its holes; “Open nesting after insertion” goes straight to laying out the sheet.", after = "When a calculation takes more than three seconds the preview stops updating by itself and waits for “Calculate”." },
+  { name = "Updating a box", text = "A box already on the sheet can be reopened and corrected, without starting over.", how = "With the box selected the button becomes “Update box”; “Update nested copies” carries the change to the copies laid out by nesting.", after = "The copies stay where they are. If they were edited by hand the update is refused." },
 ]
 
 [[area.group]]
@@ -511,20 +520,24 @@ title = "Folding cartons"
 text = "Tuck-end cartons and shipping boxes in paperboard and corrugated board, with cuts and creases on separate layers."
 image = "carton"
 alt = "A paperboard carton in the folded view, halfway closed"
+cards = true
 features = [
-  { name = "Six models", text = "Two tuck-end cartons, a sleeve and three shipping boxes (the FEFCO 0201, 0200 and 0203 packaging styles)." },
-  { name = "Folded view", text = "A slider takes the carton from the flat sheet to the closed box." },
-  { name = "Creases", text = "Light engraving or perforation, on a layer of their own with its own power." },
-  { name = "Suggested values", text = "Tabs and flaps proposed for the type of board." },
+  { name = "Six models", text = "Two tuck boxes, a sleeve and three slotted boxes: FEFCO 0201, 0200 open on top, 0203 with full overlap.", how = "In “Box Designer” choose the “Folding carton” type, then the “Model”; below it, a line explains how it closes.", after = "Sizes are internal: length, width, height.", image = "d-carton-settings", alt = "Folding carton: model, internal size, material, construction and folds on the left, the tuck box laid flat on the right" },
+  { name = "Paperboard or corrugated board", text = "The board type and its actual thickness decide flaps, tucks and slots.", how = "The “Material” section: board type and actual thickness. Under “Construction”: glue flap, tuck flap and its corner radius, or slot width.", after = "“Recommended values” returns the construction to the values proposed for those sizes." },
+  { name = "Folded view", text = "A slider takes the carton from the flat blank to the closed box, in three dimensions.", how = "“Folded” tab: the “Folding” slider, or the play button that closes and reopens it. Drag to rotate.", after = "The “Flat blank” tab shows the flat layout; below it you read the blank size and the total fold length.", image = "d-carton-0201", alt = "A FEFCO 0201 slotted box halfway through folding, flaps still open" },
+  { name = "Folds", text = "Folds are made with a light score or a perforation, and sit on a separate layer with its own power.", how = "“Fold processing”: “Light score” or “Perforation”, with the cut dash and the gap.", after = "If the fold layer already exists, its settings stay. The app advises trying the power on an offcut." },
+  { name = "Sizes that do not work", text = "When the blank cannot be drawn with those sizes, the wrong field is pointed out with the reason.", how = "Fix the size pointed out: “Generate” stays off until it is right.", after = "When the flat blank does not fit the page you read it in millimetres; when a 90° turn is enough, it does it and says so." },
+  { name = "On the sheet", text = "The carton lands on a new page, with cut and folds on separate layers.", how = "“Generate”.", after = "When the fold layer is new, a notice reminds you to check power and speed before running." },
 ]
 
 [[area.group]]
 id = "presets"
 title = "Presets and history"
 text = "The settings of a box that worked can be saved and reused."
+cards = true
 features = [
-  { name = "Presets", text = "Save the settings under a name, export them and import them from a file." },
-  { name = "History", text = "Recently generated boxes are kept in a list.", image = "d-box-history", alt = "List of the latest generated boxes, with date, sizes and compartments" },
+  { name = "Presets", text = "The settings of a box that worked are saved under a name, by material or by use.", how = "The “Preset” menu at the top right: “Save as…”, update, rename, duplicate, delete; import from and export to a file.", after = "Boxes and cartons each have their own list.", image = "d-box-presets", alt = "The Preset menu of the Box Designer open, with three presets by material and the entries to save and export" },
+  { name = "Recent generations", text = "The latest generated boxes are recalled from a list, with date, size, thickness and compartments.", how = "The clock button beside the Preset menu; “Clear history” empties it.", after = "Choosing an entry restores the settings: the sheet changes only with “Generate”.", image = "d-box-history", alt = "List of the latest generated boxes, with date, size and compartments" },
 ]
 
 [[area]]
@@ -541,37 +554,44 @@ title = "Layout"
 text = "Pick the parts and how many copies you need: the app works out how to fit them on the sheet."
 image = "nesting"
 alt = "The Nesting window: settings on the left, the proposed layout of an alphabet of letters on the right"
+cards = true
 features = [
-  { name = "Irregular outlines", text = "Each part is placed by its true shape, not by its bounding rectangle." },
-  { name = "Goal", text = "Ask for the least material, or for as many shared cuts as possible." },
-  { name = "Rotations", text = "None, or in steps of 90, 45 or 15 degrees." },
-  { name = "Distances", text = "Gap between parts and margin from the edge of the page." },
-  { name = "Quantity", text = "Number of copies per part or per group." },
-  { name = "Fill sheet", text = "As many copies as fit on the page.", image = "d-nesting-fill", alt = "Fill sheet on three letters: twelve copies of each in the layout preview" },
+  { name = "True shapes", text = "Every piece is placed by its shape, not by the rectangle around it: one outline fits into the recesses of another.", how = "Select the pieces and open “Automatic nesting”; at the top you read how many pieces and elements are included. “Calculate layout” starts the search.", after = "The proposal appears on the right with the name of the method that found it, for instance “Interlocked shapes”. The drawing does not change until you press “Apply”." },
+  { name = "Settings", text = "Everything that decides the layout sits in one column: objective, distances, rotation, destination, quantity.", how = "The “Layout” section of the window; below it, “Search” gathers tolerance, time and memory.", after = "After a value changes the proposal no longer stands: recalculate before applying.", image = "d-nesting-settings", alt = "The Nesting settings: optimize for, piece spacing, margin, rotation, destination, quantity and search" },
+  { name = "Objective", text = "Ask to use less material, or to share as many cuts as possible.", how = "The “Optimize for” menu: “Save material” or “Shared cuts”.", after = "The summary gives the required stock area and the allocated page area." },
+  { name = "Rotations", text = "Pieces can stay as they are or turn in fixed steps; with a grain to respect, leave it off.", how = "The “Rotation” menu: “Off”, 90, 45 or 15 degrees.", after = "Finer steps give the search more options and take longer to compute." },
+  { name = "Distances", text = "The space between pieces and the margin from the page edge.", how = "The “Piece spacing” and “Page edge margin” fields.", after = "When an element joined to a piece extends beyond its outline, the calculation keeps the other pieces out of that footprint and says so." },
+  { name = "Quantity", text = "How many copies you need of each piece or group.", how = "The “Quantity per piece / group” field, with destination “New Pages — keep originals”.", after = "The copies are created on new pages and the originals stay where they are. On existing pages the originals are moved, with no copies." },
+  { name = "Fill sheet", text = "As many copies as fit the page, with the same number for every part type.", how = "The “Fill sheet” box: the app finds the number of copies.", after = "You read the part types and the copies per type found; the result is verified like any other proposal.", image = "d-nesting-fill", alt = "Fill sheet on three letters: twelve copies per type in the layout preview" },
+  { name = "Destination", text = "Decide whether to create copies on new pages or to rearrange the originals.", how = "The “Destination” menu: new pages, the active page, or the Job’s existing pages; “Maximum new Pages” sets a cap.", after = "A line under the settings says what “Apply” will do with the chosen destination." },
 ]
 
 [[area.group]]
 id = "shared-cuts"
 title = "Concavities and shared cuts"
 text = "Using concavities saves material; sharing cuts saves machine time."
+cards = true
 features = [
-  { name = "Parts in concavities", text = "One outline tucks into the concavities of another, instead of sitting beside it." },
-  { name = "Shared cuts", text = "The straight edges of two parts are butted together: the shared edge is cut once per pass." },
-  { name = "Saving estimate", text = "Millimeters of shared cut and time saved, shown before you apply." },
-  { name = "Parts in holes", text = "Small parts are placed inside the holes of large ones." },
-  { name = "Inner objects", text = "Holes and engravings inside a part move with it." },
+  { name = "Shared cuts", text = "The straight sides of two pieces are brought together: the shared side is cut once per pass.", how = "“Optimize for” → “Shared cuts”.", after = "It concerns the layout only and applies to closed Line contours with matching settings, without kerf compensation: the window reminds you.", pending = true },
+  { name = "Savings estimate", text = "Millimetres of shared cut and time saved, shown before you apply.", how = "With the “Shared cuts” objective the summary adds the shared straight edges and the powered time saved.", after = "It is an estimate of straight contacts: curves and travel moves are not counted.", pending = true },
+  { name = "Pieces inside holes", text = "The holes of large pieces host the small ones.", how = "The “Allow pieces inside holes” box.", after = "From the drawing you can also declare a shape a usable cut-out, so Nesting knows there is free material inside." },
+  { name = "Internal objects", text = "Holes, engravings and text inside a piece move together with it.", how = "The “Keep internal objects together” box.", after = "The summary counts pieces and included elements, and says how many pieces join several elements." },
+  { name = "Groups and links", text = "Whatever is grouped with or linked to a selected piece is included automatically.", how = "Open the “Pieces · Included elements” line above the preview for the list.", after = "Each entry says why it is there: group, follower, linked source, guide or result." },
 ]
 
 [[area.group]]
 id = "review"
 title = "Review"
 text = "The layout is a proposal: you look at it, and apply it only if it is right."
+cards = true
 features = [
-  { name = "Verified proposals", text = "Before showing a layout, the app checks it again with a separate calculation." },
-  { name = "Search with a limit", text = "Set the maximum search time, and stop it sooner if you like." },
-  { name = "More pages", text = "When one sheet is not enough, new pages are added; the originals stay where they are." },
-  { name = "Unplaced parts", text = "Whatever does not fit is listed separately." },
-  { name = "Keep-out zones", text = "Exclude the parts of the sheet that are already used or flawed." },
+  { name = "Verified proposals", text = "Before showing it, the app rechecks the layout with a separate calculation.", how = "Above the preview you read placed pieces, pages, areas and “Independently verified”.", after = "“Apply” stays off without a fresh verified proposal.", image = "d-nesting-summary", alt = "Summary of a proposal: 52 of 52 pieces placed, one page, areas and independent verification" },
+  { name = "Several proposals", text = "The search may find several layouts; compare them and choose.", how = "The “Proposal” menu: each entry carries method, placed pieces, pages and area.", after = "The methods are named: safe complete layout, compact by area, by longest side, by perimeter, interlocked shapes." },
+  { name = "Bounded search", text = "Set the maximum search time, and stop it earlier if you like.", how = "“Maximum search time”: 10 seconds, 1 minute, 5 minutes, custom or no limit. “Stop search” interrupts it.", after = "Stopped or timed out, the search keeps the best verified proposals found so far." },
+  { name = "Several pages", text = "When one sheet is not enough the layout continues on the next.", how = "The menu beside the proposal shows “All used Pages” or a single page; “Fit preview” brings them back into view.", after = "With new pages as destination the originals stay where they are.", image = "d-nesting-pages", alt = "One hundred and thirty letters laid out on two pages in the Nesting preview" },
+  { name = "Unplaced pieces", text = "What does not fit is listed separately, not lost.", how = "“Allow incomplete layouts” lets you apply a partial proposal too.", after = "The proposal is marked “Complete” or “Partial”." },
+  { name = "Open shapes", text = "Nesting arranges closed shapes only: it reports the open ones instead of silently ignoring them.", how = "When the selection has some, a notice counts them and marks them in red on the sheet; “Continue without these objects” goes on with the rest.", after = "An open shape joined to a piece stays included and travels with it, marked in blue." },
+  { name = "No-go zones", text = "Exclude the parts of the sheet already used or flawed.", how = "Draw a shape over the area and choose “Use as no-go zone”; “Return to artwork” makes it a normal shape again.", after = "The zone is never machined and Nesting places no pieces on it." },
 ]
 
 # -------------------------------------------------------------------- Cut
