@@ -127,6 +127,8 @@ def details():
     group = lambda prefix, count: (lambda ids: [ids[f"{prefix}{n}"] for n in range(1, count + 1)])
     dialog = lambda name, **more: [dict({"command": "open_dialog", "dialog": name}, **more)]
     fit = [{"command": "fit"}]
+    overview = [{"command": "resize", "width": 836, "height": 540}, {"wait": 2}, {"command": "fit"}, {"wait": 2},
+                {"command": "resize", "width": SIZE[0], "height": SIZE[1]}, {"wait": 2}]
     layer = lambda key: (lambda ids: ids["layers"][key])
     box = lambda **more: dialog("box_designer", **more)
     return [
@@ -165,6 +167,9 @@ def details():
         ("d-export-pdf", "bottega", dialog("export_pdf"), (467, 258, 506, 389)),
         ("d-import-report", "bottega", dialog("import_artwork", section="review"), (498, 180, 444, 384)),
         ("d-import-colors", "bottega", dialog("import_artwork", section="review"), (498, 504, 444, 216)),
+        ("d-job-row", "ordine", overview, (84, 150, 900, 226)),
+        ("d-page-size", "ordine", overview + dialog("page_settings"), (376, 354, 688, 192)),
+        ("d-job-format", "ordine", overview + dialog("job_page_defaults"), (356, 264, 728, 372)),
         ("d-box-pieces", "bottega", box(section="pieces"), (556, 128, 732, 648)),
         ("d-box-slope", "bottega", box(front_height=30.0, section="assembly"), (594, 297, 666, 445)),
         ("d-box-history", "bottega", box(section="history"), (556, 58, 736, 490)),

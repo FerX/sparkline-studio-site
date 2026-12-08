@@ -34,9 +34,10 @@ title = "Progetto, Job, pagine"
 text = "Un progetto è un file. Dentro ci sono uno o più Job; ogni Job ha i suoi livelli di lavorazione e una o più pagine, una accanto all’altra."
 image = "workspace"
 alt = "Un progetto con tre Job, uno per materiale: ogni Job è una riga, con le sue pagine in fila"
+cards = true
 features = [
-  { name = "Job", text = "Un gruppo di fogli che si lavorano allo stesso modo, per esempio lo stesso materiale. Ogni Job ha i propri livelli, con velocità e potenze sue." },
-  { name = "Pagina", text = "Un foglio, con il suo nome e le sue misure. Anteprima, G-code ed esecuzione riguardano sempre la pagina attiva: un foglio alla volta." },
+  { name = "Job", text = "Un gruppo di fogli che si lavorano allo stesso modo, per esempio lo stesso materiale. Ogni Job ha i propri livelli, con velocità e potenze sue.", how = "Sull’area ogni Job è una riga: a sinistra l’ingranaggio delle impostazioni e, quando il Job ha delle note, il foglietto; a destra le sue pagine in fila.", after = "Un clic su una pagina rende attivo anche il suo Job: il pannello Livelli a destra mostra subito i livelli di quel Job.", image = "d-job-row", alt = "La riga di un Job con tre pagine affiancate: a sinistra ingranaggio e note del Job, a destra il «+» che aggiunge una pagina" },
+  { name = "Pagina", text = "Un foglio, con il suo nome e le sue misure. Anteprima, G-code ed esecuzione riguardano sempre la pagina attiva: un foglio alla volta.", keys = "F", how = "Fai clic dentro una pagina per renderla attiva: il bordo si colora. La lente sopra la pagina la porta a tutta finestra, come il tasto F per la pagina attiva.", after = "L’ingranaggio sopra la pagina apre le sue impostazioni: nome, larghezza e altezza." },
   { name = "Quando basta una pagina in più", text = "Stesso materiale e stesse impostazioni, ma i pezzi non stanno su un foglio solo: aggiungi una pagina al Job." },
   { name = "Quando serve un altro Job", text = "Un altro materiale o altre impostazioni: crea un Job nello stesso progetto, con i suoi livelli." },
 ]
@@ -45,11 +46,15 @@ features = [
 id = "area"
 title = "Tutto sulla stessa area"
 text = "Job e pagine stanno insieme sull’area di disegno: allontanando la vista li vedi tutti, e lavori su una pagina alla volta."
+cards = true
 features = [
-  { name = "Aggiungere", text = "Il «+» in fondo a una riga aggiunge una pagina a quel Job; il «+» sotto l’ultima riga crea un Job." },
-  { name = "Duplicare, rinominare, eliminare", text = "Dal menu di ogni Job e di ogni pagina; il nome si cambia nelle loro impostazioni. Un progetto ha sempre almeno un Job, un Job almeno una pagina." },
-  { name = "Disponi Job e Pagine", text = "Rimette in ordine l’area: un Job per riga, una pagina per colonna. Si spostano le pagine, non gli oggetti che contengono." },
-  { name = "Menu Lavori / Pagine", text = "Passi a un Job o a una pagina scegliendoli per nome." },
+  { name = "Aggiungere una pagina", text = "Un foglio in più nello stesso Job.", how = "Il «+» in fondo alla riga del Job, oppure «Aggiungi Pagina» nel menu «Lavori / Pagine».", after = "La pagina nuova prende le misure fisse del Job, se le hai impostate; altrimenti copia quelle della pagina attiva." },
+  { name = "Nuovo Job", text = "Una riga nuova, con i suoi livelli e una prima pagina.", how = "Il «+» sotto l’ultima riga, oppure «Nuovo Job» nel menu «Lavori / Pagine».", after = "La misura della prima pagina di un Job nuovo si sceglie nelle Impostazioni del programma." },
+  { name = "Duplicare", text = "Una copia di una pagina con i suoi disegni, o di un Job intero con pagine e livelli.", how = "Menu «Lavori / Pagine», poi «Job attivo» o «Pagina attiva», poi «Duplica…»: scrivi il nome della copia e conferma.", after = "Annulla toglie la copia in un passo solo." },
+  { name = "Eliminare", text = "Toglie una pagina con i suoi disegni, o un Job con tutte le sue pagine.", how = "«Elimina…» nello stesso menu: una finestra dice che cosa verrà tolto e chiede conferma.", after = "Un progetto tiene sempre almeno un Job, e un Job almeno una pagina. Annulla riporta tutto com’era." },
+  { name = "Cambiare l’ordine", text = "Le pagine si spostano lungo la riga, i Job in su e in giù.", how = "«Sposta a sinistra» e «Sposta a destra» per la pagina attiva, «Sposta su» e «Sposta giù» per il Job attivo, nel menu «Lavori / Pagine»." },
+  { name = "Disponi Job e Pagine", text = "Rimette in ordine l’area: un Job per riga, una pagina per colonna.", how = "«Disponi Job e Pagine…» nel menu «Lavori / Pagine», poi conferma.", after = "Si spostano le pagine, non gli oggetti: ogni disegno conserva le sue coordinate esatte nella pagina." },
+  { name = "Menu Lavori / Pagine", text = "Elenca i Job con le loro pagine: passi da uno all’altro scegliendoli per nome, senza cercarli sull’area.", how = "Apri «Lavori / Pagine» nella barra in alto e scegli la pagina: diventa attiva e si porta al centro della vista." },
 ]
 
 [[area.group]]
@@ -58,9 +63,10 @@ title = "Le pagine"
 text = "Ogni pagina ha un nome e le misure del suo foglio; nello stesso Job possono stare fogli di misure diverse."
 image = "page-settings"
 alt = "Le impostazioni di una pagina: nome, larghezza e altezza"
+cards = true
 features = [
-  { name = "Impostazioni Pagina", text = "Nome, larghezza e altezza del foglio." },
-  { name = "Cambiare misura", text = "Allargando una pagina le successive del Job si spostano; i disegni restano dove sono nella loro pagina." },
+  { name = "Impostazioni Pagina", text = "Nome, larghezza e altezza del foglio.", how = "L’ingranaggio sopra la pagina, oppure «Pagina attiva» e «Impostazioni…» nel menu «Lavori / Pagine». Scrivi i valori e premi Applica.", after = "Il nome va da 1 a 128 caratteri e compare sopra la pagina e nel menu.", image = "d-page-size", alt = "La finestra Impostazioni Pagina: nome, larghezza 300 mm e altezza 200 mm" },
+  { name = "Cambiare misura", text = "Nello stesso Job possono stare fogli di misure diverse.", how = "Cambia larghezza o altezza nelle impostazioni della pagina.", after = "Allargando una pagina le successive del Job si spostano; i disegni restano dove sono nella loro pagina." },
   { name = "Pagine che si aprono da sole", text = "Il nesting apre nuove pagine quando un foglio non basta; il testo in serie può mettere un elemento per pagina." },
   { name = "File importati", text = "Un SVG può arrivare su una pagina sua, con le misure del file." },
 ]
@@ -71,9 +77,11 @@ title = "I Job"
 text = "Un Job ha un nome, il formato delle sue pagine, le sue note e i suoi livelli di lavorazione."
 image = "job-settings"
 alt = "Le impostazioni di un Job: nome, formato delle pagine e note"
+cards = true
 features = [
-  { name = "Formato pagina", text = "Puoi fissare le misure delle nuove pagine del Job e applicarle a tutte quelle che ha già. Senza misure fisse, una pagina nuova copia quella attiva." },
-  { name = "Note del Job", text = "Materiale, messa a fuoco, cose da ricordare. Restano nel progetto e non vengono mai inviate alla macchina.", pending = true },
+  { name = "Formato pagina", text = "Le misure che avranno le nuove pagine del Job.", how = "Dall’ingranaggio a sinistra della riga apri Impostazioni Job. Spunta «Usa dimensioni fisse per le nuove pagine di questo Job» e scrivi larghezza e altezza.", after = "«Applica a tutte le pagine del Job» porta alla stessa misura anche quelle che ci sono già. Senza misure fisse, una pagina nuova copia quella attiva.", image = "d-job-format", alt = "La finestra Impostazioni Job: nome, formato pagina con larghezza e altezza, e a destra le note del Job" },
+  { name = "Note del Job", text = "Materiale, messa a fuoco, cose da ricordare: scritte accanto al lavoro a cui servono.", how = "In Impostazioni Job scrivi nel riquadro «Note del Job» e premi Applica. Un Job con delle note mostra un foglietto sotto il suo ingranaggio: fermandoci sopra il puntatore le leggi.", after = "Le note restano nel progetto e seguono il Job quando lo esporti. Non vengono mai inviate alla macchina." },
+  { name = "Nome del Job", text = "Compare nel menu «Lavori / Pagine» e nei file esportati: conviene dargli il nome del materiale.", how = "Campo Nome in Impostazioni Job, da 1 a 128 caratteri." },
   { name = "Livelli propri", text = "Cambiare velocità o potenza in un Job non tocca gli altri." },
   { name = "Ordine dei percorsi", text = "Anche l’ottimizzazione dei percorsi si sceglie Job per Job." },
 ]
@@ -82,12 +90,13 @@ features = [
 id = "spostare"
 title = "Spostare oggetti e Job"
 text = "Gli oggetti passano da una pagina all’altra; un Job intero si porta in un altro progetto."
+cards = true
 features = [
-  { name = "Sposta selezione in una Pagina", text = "Scegli la pagina di destinazione e se mantenere le coordinate della pagina o la posizione sull’area." },
+  { name = "Sposta selezione in una Pagina", text = "Porta gli oggetti selezionati su un’altra pagina, anche di un altro Job.", how = "Seleziona gli oggetti, poi «Sposta selezione in una Pagina…» nel menu «Lavori / Pagine». Scegli Job e pagina di destinazione e come trattare la posizione.", after = "«Mantieni coordinate Pagina» conserva gli stessi X e Y nella nuova pagina; «Mantieni posizione nello spazio di lavoro» lascia gli oggetti dove li vedi. Un gruppo va selezionato tutto intero." },
   { name = "Da un Job all’altro", text = "I livelli usati dagli oggetti spostati arrivano nel Job di destinazione come livelli a sé, senza toccare quelli che ci sono già." },
-  { name = "Oggetti senza pagina", text = "Puoi tenere da parte degli oggetti fuori da ogni pagina; per lavorarli vanno riportati su una pagina." },
-  { name = "Esporta un Job", text = "Scrive un Job in un file a parte, con le sue note. Il progetto aperto non cambia.", pending = true },
-  { name = "Importa Job da un progetto", text = "Aggiunge al progetto aperto i Job di un altro file, ciascuno con i suoi livelli. Un solo Annulla li toglie tutti.", pending = true },
+  { name = "Oggetti senza pagina", text = "Puoi tenere da parte degli oggetti fuori da ogni pagina, per esempio pezzi di scorta o bozze.", how = "Seleziona e scegli «Sposta selezione fuori pagina…»: gli oggetti restano dove sono sull’area, ma non appartengono più a un foglio.", after = "Per lavorarli vanno riportati su una pagina con «Sposta selezione in una Pagina…»." },
+  { name = "Esporta un Job", text = "Scrive un Job in un file a parte, con pagine, livelli e note: per passarlo a un altro computer o tenerlo come modello.", how = "Menu «Lavori / Pagine», «Job attivo», «Esporta in un file…», poi scegli dove salvarlo.", after = "Il progetto aperto non cambia. Il file esportato è un progetto come gli altri e si apre normalmente." },
+  { name = "Importa Job da un progetto", text = "Aggiunge al progetto aperto i Job di un altro file, ciascuno con le sue pagine e i suoi livelli.", how = "«Importa Job da un progetto…» nel menu «Lavori / Pagine», poi scegli il file.", after = "Un solo Annulla li toglie tutti. Se la lettura non riesce non viene aggiunto nulla." },
 ]
 
 # ---------------------------------------------------------------- Disegna

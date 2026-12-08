@@ -20,22 +20,27 @@ title = "Project, Jobs, pages"
 text = "A project is one file. It holds one or more Jobs; every Job has its own processing layers and one or more pages, side by side."
 image = "workspace"
 alt = "A project with three Jobs, one per material: every Job is a row, with its pages side by side"
+cards = true
 features = [
-  { name = "Job", text = "A set of sheets processed the same way, for instance the same material. Every Job has its own layers, with its own speeds and powers." },
-  { name = "Page", text = "One sheet, with its name and its size. Preview, G-code and run always act on the active page: one sheet at a time." },
-  { name = "When one more page is enough", text = "Same material and same settings, but the parts do not fit on one sheet: add a page to the Job." },
-  { name = "When you need another Job", text = "Another material or other settings: create a Job in the same project, with its own layers." },
+  { name = "Job", text = "A group of sheets worked the same way, for example the same material. Each Job has its own layers, with its own speeds and powers.", how = "On the canvas each Job is a row: on the left the settings gear and, when the Job has notes, the notes sheet; on the right its Pages in a line.", after = "A click on a Page also makes its Job active: the Layers panel on the right shows that Job’s layers at once.", image = "d-job-row", alt = "The row of a Job with three Pages side by side: Job gear and notes on the left, the “+” that adds a Page on the right" },
+  { name = "Page", text = "A sheet, with its own name and size. Preview, G-code and running always concern the active Page: one sheet at a time.", keys = "F", how = "Click inside a Page to make it active: its border turns coloured. The lens above the Page fits it to the window, like the F key for the active Page.", after = "The gear above the Page opens its settings: name, width and height." },
+  { name = "When one more Page is enough", text = "Same material and same settings, but the parts do not fit on one sheet: add a Page to the Job." },
+  { name = "When another Job is needed", text = "Another material or other settings: create a Job in the same project, with its own layers." },
 ]
 
 [[area.group]]
 id = "workspace"
 title = "Everything on one canvas"
 text = "Jobs and pages sit together on the drawing area: zoom out to see them all, and work on one page at a time."
+cards = true
 features = [
-  { name = "Adding", text = "The “+” at the end of a row adds a page to that Job; the “+” under the last row creates a Job." },
-  { name = "Duplicate, rename, delete", text = "From the menu of each Job and each page; the name is changed in their settings. A project always has at least one Job, a Job at least one page." },
-  { name = "Arrange Jobs and Pages", text = "Tidies the canvas: one Job per row, one page per column. The pages move, not the objects on them." },
-  { name = "Jobs / Pages menu", text = "Go to a Job or to a page by picking its name." },
+  { name = "Adding a Page", text = "One more sheet in the same Job.", how = "The “+” at the end of the Job’s row, or “Add Page” in the “Jobs / Pages” menu.", after = "The new Page takes the Job’s fixed size, if you set one; otherwise it copies the size of the active Page." },
+  { name = "New Job", text = "A new row, with its own layers and a first Page.", how = "The “+” below the last row, or “New Job” in the “Jobs / Pages” menu.", after = "The size of the first Page of a new Job is chosen in the program Settings." },
+  { name = "Duplicating", text = "A copy of a Page with its drawings, or of a whole Job with Pages and layers.", how = "“Jobs / Pages” menu, then “Active Job” or “Active Page”, then “Duplicate…”: type the copy’s name and confirm.", after = "Undo removes the copy in a single step." },
+  { name = "Deleting", text = "Removes a Page with its drawings, or a Job with all its Pages.", how = "“Delete…” in the same menu: a window says what will be removed and asks for confirmation.", after = "A project always keeps at least one Job, and a Job at least one Page. Undo puts everything back." },
+  { name = "Changing the order", text = "Pages move along the row, Jobs up and down.", how = "“Move Left” and “Move Right” for the active Page, “Move Up” and “Move Down” for the active Job, in the “Jobs / Pages” menu." },
+  { name = "Arrange Jobs and Pages", text = "Tidies the canvas: one Job per row, one Page per column.", how = "“Arrange Jobs and Pages…” in the “Jobs / Pages” menu, then confirm.", after = "Pages move, objects do not: each drawing keeps its exact coordinates on its Page." },
+  { name = "Jobs / Pages menu", text = "Lists the Jobs with their Pages: you go from one to another by name, without looking for them on the canvas.", how = "Open “Jobs / Pages” in the top bar and choose the Page: it becomes active and comes to the centre of the view." },
 ]
 
 [[area.group]]
@@ -44,11 +49,12 @@ title = "Pages"
 text = "Every page has a name and the size of its sheet; one Job can hold sheets of different sizes."
 image = "page-settings"
 alt = "The settings of a page: name, width and height"
+cards = true
 features = [
-  { name = "Page Settings", text = "Name, width and height of the sheet." },
-  { name = "Changing the size", text = "Widening a page moves the following pages of the Job; the drawings stay where they are on their page." },
-  { name = "Pages that open by themselves", text = "Nesting opens new pages when one sheet is not enough; serial text can put one item on each page." },
-  { name = "Imported files", text = "An SVG can arrive on a page of its own, with the size of the file." },
+  { name = "Page Settings", text = "Name, width and height of the sheet.", how = "The gear above the Page, or “Active Page” and “Settings…” in the “Jobs / Pages” menu. Type the values and press Apply.", after = "The name is 1 to 128 characters long and shows above the Page and in the menu.", image = "d-page-size", alt = "The Page Settings window: name, width 300 mm and height 200 mm" },
+  { name = "Changing the size", text = "Sheets of different sizes can sit in the same Job.", how = "Change width or height in the Page settings.", after = "Widening a Page shifts the following ones in the Job; drawings stay where they are on their Page." },
+  { name = "Pages that open by themselves", text = "Nesting opens new Pages when one sheet is not enough; series text can put one item per Page." },
+  { name = "Imported files", text = "An SVG can arrive on a Page of its own, with the size of the file." },
 ]
 
 [[area.group]]
@@ -57,23 +63,26 @@ title = "Jobs"
 text = "A Job has a name, the format of its pages, its notes and its processing layers."
 image = "job-settings"
 alt = "The settings of a Job: name, page format and notes"
+cards = true
 features = [
-  { name = "Page format", text = "You can fix the size of the new pages of the Job and apply it to all the pages it already has. Without a fixed size, a new page copies the active one." },
-  { name = "Job notes", text = "Material, focus, things to remember. They stay in the project and are never sent to the machine.", pending = true },
-  { name = "Its own layers", text = "Changing speed or power in one Job leaves the others alone." },
-  { name = "Path order", text = "Path optimization too is chosen Job by Job." },
+  { name = "Page format", text = "The size the Job’s new Pages will have.", how = "From the gear at the left of the row open Job Settings. Tick “Use a fixed size for new Pages in this Job” and type width and height.", after = "“Apply to all pages in this Job” brings the existing ones to the same size too. Without a fixed size, a new Page copies the active one.", image = "d-job-format", alt = "The Job Settings window: name, page format with width and height, and the Job notes on the right" },
+  { name = "Job notes", text = "Material, focus, things to remember: written next to the work they belong to.", how = "In Job Settings write in the “Job notes” box and press Apply. A Job with notes shows a sheet icon under its gear: hover it to read them.", after = "Notes stay in the project and follow the Job when you export it. They are never sent to the machine." },
+  { name = "Job name", text = "It shows in the “Jobs / Pages” menu and in exported files: naming it after the material helps.", how = "The Name field in Job Settings, 1 to 128 characters." },
+  { name = "Its own layers", text = "Changing speed or power in one Job does not touch the others." },
+  { name = "Path order", text = "Path optimisation too is chosen Job by Job." },
 ]
 
 [[area.group]]
 id = "moving"
 title = "Moving objects and Jobs"
 text = "Objects move from one page to another; a whole Job can be carried to another project."
+cards = true
 features = [
-  { name = "Move selection to Page", text = "Pick the destination page and whether to keep the page coordinates or the position on the canvas." },
-  { name = "From one Job to another", text = "The layers used by the moved objects arrive in the destination Job as layers of their own, leaving the existing ones alone." },
-  { name = "Unplaced artwork", text = "You can keep objects aside, off every page; to process them, put them back on a page." },
-  { name = "Export a Job", text = "Writes one Job to a separate file, with its notes. The open project does not change.", pending = true },
-  { name = "Import Jobs from a project", text = "Adds the Jobs of another file to the open project, each with its own layers. One Undo removes them all.", pending = true },
+  { name = "Move selection to Page", text = "Takes the selected objects to another Page, also in another Job.", how = "Select the objects, then “Move selection to Page…” in the “Jobs / Pages” menu. Choose destination Job and Page and how to treat the position.", after = "“Keep Page coordinates” keeps the same X and Y on the new Page; “Keep workspace position” leaves the objects where you see them. A group must be selected whole." },
+  { name = "From one Job to another", text = "The layers used by the moved objects arrive in the destination Job as layers of their own, without touching those already there." },
+  { name = "Objects without a Page", text = "You can keep objects aside outside every Page, for example spare parts or drafts.", how = "Select and choose “Move selection to Unplaced…”: the objects stay where they are on the canvas, but no longer belong to a sheet.", after = "To work them, bring them back to a Page with “Move selection to Page…”." },
+  { name = "Export a Job", text = "Writes a Job to a separate file, with Pages, layers and notes: to hand it to another computer or keep it as a template.", how = "“Jobs / Pages” menu, “Active Job”, “Export to a file…”, then choose where to save it.", after = "The open project does not change. The exported file is a project like any other and opens normally." },
+  { name = "Import Jobs from a project", text = "Adds the Jobs of another file to the open project, each with its Pages and layers.", how = "“Import Jobs from a project…” in the “Jobs / Pages” menu, then choose the file.", after = "A single Undo removes them all. If reading fails, nothing is added." },
 ]
 
 # ------------------------------------------------------------------- Draw
