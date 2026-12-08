@@ -1,0 +1,435 @@
+# Sito di presentazione
+
+Sorgenti del sito che presenta SparkLine Studio. Il sito è statico e si
+genera in locale con Python 3.11 o successivo, senza altre dipendenze.
+
+## Due repository
+
+Questo repository contiene solo il sito. Il programma sta nel suo, che in
+locale è la cartella affiancata `SparkLine-Standalone` (un altro percorso
+si indica con la variabile `SPARKLINE_APP`).
+
+- Generare il sito non richiede il repository del programma: icona e numero
+  di revisione sono qui, in `static/img/icon.png` e `APP_REVISION`.
+- Rifare le schermate lo richiede: `tools/screens.py` usa la copia compilata
+  del programma, il suo ponte diagnostico e il carattere dei disegni di
+  prova. Le catture originali restano nella cartella `evidence/` del
+  programma, esclusa da git; qui arrivano solo i JPEG pubblicati.
+- Decisione, inventario delle funzioni, audit e obiettivi del sito sono per
+  ora nella cartella `docs/` del repository del programma
+  (`decisions/adr-presentation-site-20261207.md`,
+  `research/sito-inventario-funzioni-2026-12-07.md`,
+  `research/sito-audit-esterno-2026-12-08.md`, `goals/sito-*.md`).
+
+## Generare e guardare
+
+```sh
+python3 build.py --serve
+```
+
+Il comando scrive il sito in `public/` e lo serve su
+`http://localhost:4173/`. Senza `--serve` genera soltanto. La generazione
+fallisce se un collegamento interno o un’immagine non esiste. L’anteprima
+locale vieta al browser di conservare le pagine: dopo una nuova generazione
+basta ricaricare.
+
+## Com’è fatto
+
+Barra in alto con i menu, il cambio di lingua, il tema e il pulsante
+Download; pagina; piè di pagina con le aree, il progetto e la revisione
+dell’applicazione. Il tema è scuro; il pulsante in alto a destra passa a
+quello chiaro e la scelta resta memorizzata nel browser.
+
+- Il sito **si sfoglia**: ogni pagina è una pagina unica da scorrere, con in
+  fondo l’invito alla successiva («Continua», con il nome e il contenuto
+  della pagina) e il ritorno alla precedente («Indietro»), più il punto in
+  cui ci si trova («Pagina 3 di 14»). L’ordine è: home, Job e pagine, le
+  dieci aree di funzioni nell’ordine dei menu, Il progetto, Download. Chi
+  parte dalla home e preme sempre «Continua» vede tutto; chi cerca una cosa
+  precisa la sceglie dai menu. L’ordine è la funzione `tour()` di
+  `build.py`.
+- I **menu in alto** seguono il lavoro: Job e pagine, Disegna, Genera,
+  Taglia, Assistente AI. Ogni voce della barra è un pulsante; quello della pagina in vista ha
+  una riga arancione sotto. Ogni tendina elenca le aree del menu, ciascuna
+  con un pulsante (nome e contenuto) e un pulsante piccolo per gruppo. Sotto
+  i 1100 pixel la barra non contiene più i suoi pulsanti: passano in un
+  elenco unico dietro il pulsante «Menu», con Download in evidenza.
+- La **home** si apre con che cos’è il programma, per quali macchine, il
+  pulsante Scarica e la schermata vera della finestra principale. Seguono
+  cinque fatti, la storia di un lavoro in cinque passi su un palco fisso
+  (un’illustrazione interattiva, dichiarata come tale), cinque punti di
+  forza ciascuno con la sua schermata (il primo è Job e pagine), il quadro
+  delle aree, tre scelte di progetto, le domande frequenti e l’invito
+  finale a scaricare.
+- **Job e pagine** è la prima pagina dopo la home: spiega com’è fatto un
+  progetto (più Job, ciascuno con i suoi livelli, le sue note e le sue
+  pagine) con la vista d’insieme vera di un progetto di tre Job.
+- Ogni **pagina di area** ha titolo, sommario e una piccola illustrazione
+  animata, che gira una volta e si rivede con un clic. L’indice dei gruppi
+  è una barra che resta sotto quella in alto mentre si legge e segna il
+  gruppo in vista; su telefono scorre di lato. Ogni gruppo ha titolo, una
+  frase, la schermata a tutta larghezza con la sua didascalia (dove c’è) e
+  l’elenco delle funzioni.
+- Accanto al palco della **storia** della home c’è un pulsante per passo:
+  segna il passo in corso e ci porta con un clic.
+- Un clic su una **schermata** la ingrandisce nella pagina; Esc o un altro
+  clic la chiudono. Un pulsantino «Ingrandisci» nell’angolo lo dice.
+- Le **domande frequenti** sono pulsanti larghi quanto la colonna: «+» apre
+  la risposta, «−» la chiude. I comandi della pagina Download hanno il
+  pulsante «Copia»; se il browser rifiuta la copia restano selezionati.
+- **Download** porta ai rilasci del repository e spiega pacchetto per
+  sistema, simulatore, collegamento del laser e compilazione dai sorgenti.
+  **Il progetto** raccoglie licenza, macchine, formati, rete e riservatezza,
+  segnalazioni.
+- **Ogni collegamento è un pulsante**, mai una parola sottolineata, anche
+  nei menu in alto e nel piè di pagina: quello grande porta a una pagina o
+  avvia un’azione, quello piccolo porta a un punto della pagina o a una
+  pagina di un elenco. La freccia dice dove si va: avanti (→), indietro
+  (←), più giù nella stessa pagina (↓), fuori dal sito (↗). Il pulsante
+  della pagina o del punto in cui ci si trova è arancione. Fa eccezione
+  solo il marchio con il nome del programma, che porta alla home. Sotto un
+  dito i pulsanti piccoli diventano più alti.
+- Fogli di stile, script e schermate sono richiamati con un contrassegno
+  del loro contenuto (`style.css?v=…`): quando un file cambia il browser lo
+  riscarica, senza mostrare la versione vecchia tenuta in memoria.
+
+Il sito si presenta come prodotto finito: non porta etichette di anteprima,
+di funzione in arrivo o di stato delle prove. Non usa righelli, coordinate
+o altre imitazioni dell’interfaccia del programma: l’audit esterno
+(`research/sito-audit-esterno-2026-12-08.md` nel programma) le ha trovate
+d’ostacolo alla lettura.
+
+### Regole di scrittura
+
+I testi dicono che cosa fa una funzione e a che cosa serve, con le parole
+dell’interfaccia. Niente slogan, niente frasi che valgono per qualunque
+programma, niente regole interne di progetto presentate come vantaggi. Ogni
+affermazione su macchine, formati, rete e servizi va verificata nel
+repository prima di scriverla. I termini fissi sono elencati in testa a
+`content/it/areas.toml` e a `content/en/areas.toml`.
+
+## Dove si cambia cosa
+
+| Cosa | Dove |
+| --- | --- |
+| Menu in alto | `[[menu]]` in `content/<lingua>/site.toml`, e `menu` di ogni area |
+| Apertura della home, pulsanti, fatti | `[home]` e `[[home.fact]]` in `content/<lingua>/site.toml` |
+| Passi della storia e frasi scritte dallo script | `[[home.step]]` e `[home.strings]` |
+| Punti di forza con schermata | `[[home.highlight]]` |
+| Scelte di progetto, domande frequenti | `[[home.principle]]`, `[[home.faq]]` |
+| Invito a collaborare sulla home | `[home.open]` e `[[home.open.item]]` |
+| Etichette dentro le illustrazioni delle aree | `[scenes]` in `content/<lingua>/site.toml` |
+| Download, Il progetto, pagina non trovata | `[download]`, `[status]`, `[missing]` |
+| Indirizzi del repository, dei rilasci e delle segnalazioni | `source_url`, `releases_url`, `issues_url` in testa a `site.toml` |
+| Aree, gruppi e funzioni | `content/<lingua>/areas.toml` |
+| Colori dei due temi, caratteri, spaziature | `static/style.css` |
+| Tema, menu, ingrandimento delle schermate, indice delle pagine di area, copia dei comandi, scintille | `static/chrome.js` |
+| Storia animata della home, titolo inciso dal raggio all’apertura | `static/story.js`; stile in `.engrave` e `.scan` di `static/style.css` |
+| Illustrazioni delle pagine di area | `static/scenes.js` |
+| Schermate del programma | `static/img/screens/<lingua>/<tema>/`, rifatte da `tools/screens.py` |
+| Immagini di dettaglio delle funzioni | `image` e `alt` della funzione in `areas.toml`; elenco e ritagli in `details()` di `tools/screens.py` |
+| Disegni dimostrativi delle schermate | `tools/demo_project.py` |
+| Struttura delle pagine, lingue, indirizzo pubblico | `build.py` |
+
+Gli script non contengono testo da leggere: `build.py` passa loro le frasi
+dei file TOML in un blocco JSON, così una nuova lingua non richiede di
+toccarli. Le frasi fra parentesi graffe, come `{count}`, sono segnaposto
+riempiti dallo script o dal generatore; `{revision}` è il contenuto di
+`APP_REVISION`. Le etichette di `[scenes]` stanno su un disegno largo
+200 mm: vanno tenute brevi, circa venti caratteri.
+
+Nei pulsanti e nei collegamenti dei file TOML `href` può essere un
+indirizzo, un’ancora della pagina oppure uno dei nomi `@download`,
+`@features`, `@status`, `@source`, `@releases`, `@issues`. Un nome può
+portare un’ancora, come `@status#collabora`; `@file:` seguito da un
+percorso apre quel file nel repository, come `@file:CONTRIBUTING.md`.
+
+In `[[home.step]]` `links` elenca gli `slug` delle aree collegate e
+`readouts` gli identificatori delle righe che `story.js` aggiorna. In
+`[[home.highlight]]` `area` è lo `slug` della pagina a cui porta il
+pulsante. Nei blocchi delle pagine Download e Il progetto `links` è una
+riga di pulsanti piccoli, `lead` una frase in evidenza sotto il titolo e
+`id` l’ancora del blocco. Quando più di tre blocchi hanno un `id` la
+pagina mostra in alto il loro indice, con `short` come etichetta al posto
+del titolo.
+
+### Aree e gruppi
+
+`areas.toml` contiene un `[[area]]` per pagina, nell’ordine dei menu. Ogni
+area dichiara il suo `menu`, la `scene` della testata (una chiave di
+`static/scenes.js`) e i suoi `[[area.group]]`. Un gruppo ha un `id`, che è
+l’ancora usata dai menu, un titolo, una frase e le funzioni; se ha `image`,
+la schermata compare sopra l’elenco e `alt` ne è descrizione e didascalia.
+Anche una funzione può avere `image` e `alt`: è la sua immagine di
+dettaglio, mostrata piccola sotto la descrizione e ingrandita con un clic.
+Le due lingue devono dichiararla sulla stessa funzione.
+
+Una funzione che è uno strumento o un comando può dire anche come si usa:
+
+- `keys` è la scorciatoia, scritta accanto al nome come tasto;
+- `how` spiega il gesto: clic, trascinamento, tasti da tenere premuti,
+  campi numerici;
+- `after` dice che cosa si può ancora cambiare a oggetto creato.
+
+Le etichette di `how` e `after` («Come si usa», «Dopo») stanno in
+`[features]` di `site.toml`. Un gruppo con `cards = true` mette le sue
+funzioni su due colonne, ciascuna con la sua immagine sopra il testo; sotto
+gli 860 pixel la colonna è una. Senza `cards` il gruppo resta l’elenco di
+sempre: oggi lo dichiarano solo quattro gruppi di «Disegnare» (forme,
+cerchi ed ellissi, linee e curve, nodi), e le altre pagine di area non
+cambiano aspetto. In un gruppo a schede le funzioni senza immagine vanno
+in fondo e in numero pari, così nessuna riga resta spaiata.
+
+`pending = true` segna una funzione consegnata ma non ancora provata
+dall’operatore. Le pagine non lo mostrano; serve come controllo prima di
+pubblicare:
+
+```sh
+python3 build.py --pending
+```
+
+Per controllare un’illustrazione su un fotogramma fisso aggiungi `?t=` con
+un valore fra 0 e 1 all’indirizzo, per esempio
+`http://localhost:4173/funzioni/nesting/?t=0.7`.
+
+## Lingue
+
+Il sito esiste in italiano e in inglese, le lingue dell’applicazione.
+`LANGS` in `build.py` le elenca: la prima sta alla radice del sito, le altre
+sotto `/<lingua>/` (l’inglese sotto `/en/`). Ogni lingua ha la sua cartella
+`content/<lingua>/` con `site.toml` e `areas.toml`, e traduce anche gli
+indirizzi: `[paths]`, lo `slug` delle aree e l’`id` dei gruppi.
+
+Le pagine si corrispondono per posizione: tutte le lingue tengono le stesse
+aree e gli stessi gruppi nello stesso ordine, e la generazione fallisce se
+la struttura differisce. `scene` e `image` sono identificatori interni e
+restano uguali in tutte le lingue. `pending` si legge solo dalla prima
+lingua.
+
+Ogni pagina dichiara le sue traduzioni con `hreflang`. Quando il sito avrà
+un indirizzo pubblico, va scritto in `SITE_URL` in `build.py`: da quel
+momento le pagine dichiarano anche l’indirizzo canonico, e i collegamenti
+fra lingue per i motori di ricerca diventano assoluti.
+
+Per aggiungere una lingua: copia `content/it/` in `content/<lingua>/`,
+traduci, aggiungi la sigla a `LANGS` in `build.py` e a `LANGUAGES` in
+`tools/screens.py`, poi rifai le schermate. Una lingua che l’applicazione
+non ha può riusare le schermate inglesi copiandone la cartella.
+
+## Schermate
+
+Le immagini in `static/img/screens/<lingua>/<tema>/` sono fotogrammi veri
+dell’applicazione, 1440 × 900 per le schermate intere, in JPEG: una serie per ogni lingua e per
+ogni tema. Ogni figura del sito contiene la variante scura e quella chiara;
+il foglio di stile mostra quella del tema in uso e il browser non scarica
+l’altra, perché un’immagine nascosta con caricamento differito non viene
+richiesta.
+
+Le schermate non mostrano un progetto di prova ma disegni dimostrativi,
+generati da `tools/demo_project.py` come veri file di progetto `.spark`.
+Ogni scena mette in luce una famiglia di funzioni:
+
+| Scena | Disegno | Schermate |
+| --- | --- | --- |
+| `bottega` | Foglio di compensato con orologio, targa, sottobicchieri, ingranaggio, portachiavi e foto, su quattro livelli | Finestra principale, livelli, anteprima e le finestre senza una scena propria |
+| `rosone` | Rosone traforato nato da tre segni ripetuti attorno a un centro | Motivo lungo percorso, effetti |
+| `alfabeto` | Un set di lettere di legno | Nesting |
+| `meccanismo` | Tre ruote ingranate, la loro piastra, una staffa a pettine, una camma | Operazioni booleane, misura |
+| `skyline` | Una città su tre piani sovrapposti | Offset, allinea e distribuisci |
+| `puzzle` | Una foto da incidere e tagliare a tessere, con la retinatura già scelta | Immagine |
+| `forme` | Le forme di base, con un rettangolo nativo | Forme |
+| `insegna` | Tre targhette vuote, su cui i pannelli posano il loro disegno | Testo, codice QR |
+| `targhette` | Dodici targhette a lati condivisi, con l’ottimizzazione dei percorsi attiva | Ordine dei percorsi |
+| `tool-<strumento>` | Un foglio 120 × 80 per ciascuno dei 19 strumenti di disegno (`TOOLS` in `demo_project.py`): il risultato dello strumento, con i punti di clic numerati e le linee di costruzione | Immagini di dettaglio della pagina «Disegnare» |
+| `nodi` | Una sagoma chiusa e due tracciati aperti, senza numeri né guide | Immagini in posa dello strumento Modifica nodi |
+| `tratti` | Un cerchio e un’asola sovrapposti, un’asta che si ferma prima di una linea di limite, due tratti aperti | Immagini in posa di forbici, ritaglia contorni, accorcia o estendi, menu del clic destro |
+| `copie` | Una stellina con spazio attorno e una curva aperta | Immagini in posa di serie lineare e circolare, copie lungo percorso, offset collegato |
+| `ordine` | Un progetto di tre Job, uno per materiale, con sei pagine in tutto e le note di ogni Job: riusa i fogli delle altre scene | Vista d’insieme di Job e pagine, impostazioni di pagina e di Job |
+
+Il ponte sa inquadrare solo la pagina attiva. Per la vista d’insieme
+`screens.py` la inquadra in una finestra piccola e poi allarga la finestra:
+lo zoom resta quello e compaiono le pagine accanto e i Job sotto, come dopo
+aver allontanato la vista a mano.
+
+Le scritte sono contorni ricavati dal carattere Roboto distribuito con
+l’applicazione; la foto è disegnata dallo script. Nessun file
+dell’applicazione viene modificato.
+
+`tools/screens.py` rifà le schermate guidando una copia privata
+dell’applicazione («SparkLine Site Shots», con identità, impostazioni e
+cartella proprie) attraverso il ponte diagnostico della skill
+`sparkline-ui`. La copia di sviluppo condivisa e la copia di prova
+dell’operatore non vengono toccate.
+
+```sh
+python3 tools/screens.py setup
+```
+
+```sh
+python3 tools/screens.py all
+```
+
+```sh
+python3 tools/screens.py publish
+```
+
+```sh
+python3 tools/screens.py remove
+```
+
+`setup` crea la copia privata da quella di sviluppo già compilata, oppure
+da un’altra copia compilata indicata come argomento
+(`screens.py setup dist/Altra-Copia.app`: viene solo letta). In
+alternativa `screens.py build` la compila dai sorgenti del repository del programma:
+è la via da usare quando nessuna copia compilata è alla revisione
+dichiarata in `APP_REVISION`, perché le schermate devono mostrare il
+programma di cui il sito parla. `all` cattura ogni schermata nei due temi e nelle due lingue in
+`evidence/site-screens/<lingua>/<tema>/` del programma (qualche minuto per serie); `publish`
+converte in JPEG nelle cartelle del sito; `remove` chiude e cancella la
+copia privata. Per rifare solo alcune schermate:
+`screens.py one dark it nesting preview`. L’elenco delle schermate, con la
+scena e i comandi di ciascuna, è la funzione `screens()` dello script. Una
+schermata rifiutata viene ritentata una volta da capo. Il generatore legge
+la misura di ogni immagine dal file.
+
+Una schermata deve mostrare la funzione in uno stato sensato: niente
+finestre vuote, messaggi d’errore, caricamenti in corso o risultati a zero.
+La schermata della chat mostra uno scambio vero: a ogni cattura
+`screens.py` invia la richiesta scritta in `CHAT_REQUEST` alla connessione
+indicata in `CHAT_CONNECTION` (la CLI di Claude già configurata sulla
+macchina), con il disegno dimostrativo `insegna` come contesto. L’operatore
+l’ha autorizzato l’8 dicembre 2026 per le schermate del sito. Rifare `chat`
+significa quindi quattro richieste, una per serie; le risposte cambiano da
+una volta all’altra e vanno riguardate.
+
+Le immagini di dettaglio, con il nome che comincia per `d-`, mostrano una
+funzione sola. Sono tagli degli stessi fotogrammi: `details()` elenca per
+ciascuna la scena, i comandi e il rettangolo da tenere, in punti della
+finestra (x, y, larghezza, altezza; la finestra è 1440 × 900). `all` e
+`one` le catturano come le altre; `publish` le ritaglia dal fotogramma
+intero e le riduce a 1280 pixel sul lato lungo, quindi per correggere un
+rettangolo basta ripubblicare. Le finestre di dialogo sono centrate e
+possono essere più larghe in una lingua che nell’altra: dopo una cattura
+nuova si riguarda il taglio in tutte e due. Un dettaglio che non mostra
+bene la funzione si toglie dall’elenco; `publish` ignora le sue catture
+rimaste in `evidence/`, ma il JPEG già pubblicato va cancellato a mano.
+
+Un dettaglio può dichiarare una finestra più piccola della solita, come
+ultimo valore della sua riga: il rettangolo si misura allora in punti di
+quella finestra, e senza rettangolo si tiene la finestra intera. Lo fanno
+le immagini degli strumenti di disegno (`tool_detail()`), di due tipi:
+
+- rettangolo, triangolo, poligono, esagono e ottagono mostrano lo
+  strumento in uso, in una finestra 780 × 520: il pulsante acceso nella
+  barra, la forma sul foglio, il pannello con le misure e il suggerimento
+  in basso. Il ponte diagnostico arma lo strumento solo per queste forme
+  (`live_shape`, su un rettangolo nativo o su un poligono regolare);
+- gli altri quattordici strumenti mostrano il risultato sul foglio, tagliato
+  da una finestra 960 × 640. I punti blu numerati e le linee verdi non sono
+  un’aggiunta sull’immagine: sono oggetti del disegno dimostrativo, su due
+  livelli propri, e segnano dove si fa clic e in che ordine. Il testo della
+  pagina non deve presentarli come qualcosa che il programma disegna.
+
+Lo stato «in uso» di questi quattordici strumenti non è fotografato.
+
+Alcune immagini chiedono un clic, un trascinamento o un tasto veri, che il
+ponte diagnostico non sa dare: lo strumento Modifica nodi, la riapertura di
+un disegno con il doppio clic, «Sposta oggetti». Sono le immagini in posa,
+elencate in `POSED` di `tools/screens.py` con la scena, il gesto in parole
+e il rettangolo da tenere. Il ponte apre la scena e prende il fotogramma;
+nel mezzo qualcuno mette la finestra in posa, a mano o con un agente che
+ha il controllo dello schermo:
+
+```sh
+python3 tools/screens.py pose dark it nodi
+```
+
+```sh
+python3 tools/screens.py keep dark it d-node-join
+```
+
+`pose` avvia la copia privata sulla scena in una finestra 1000 × 860;
+`keep` cattura la finestra com’è, menu aperti e anteprime comprese (non il
+puntatore). `all` e `one` saltano queste immagini; `publish` le ritaglia
+come le altre. Si rifanno quindi a mano, una serie alla volta: dodici pose
+per serie. La scena `nodi` tiene tre tracciati pensati per i comandi dei
+nodi: una sagoma chiusa con angoli e un nodo morbido, e due tracciati
+aperti con le estremità affacciate, da unire o da estendere. La polilinea
+di `tool-polyline` è salvata come disegno, così il doppio clic la riapre.
+`node-tool` e `d-node-select` sono due tagli della stessa posa, catturata
+due volte.
+
+La pagina «Modificare e combinare» ne aggiunge otto per serie, sulle scene
+`tratti` e `copie`: forbici, ritaglia contorni, accorcia o estendi, menu del
+clic destro, serie lineare, serie circolare, copie lungo percorso, offset
+collegato. I comandi si aprono dal menu Oggetti della barra di sistema; più
+oggetti si scelgono trascinando un riquadro che li contenga per intero. In
+inglese il menu «Object» sta più a sinistra di «Oggetti»: le posizioni dei
+clic vanno misurate una volta per lingua. In «Ritaglia contorni» il tratto
+si evidenzia solo sul tracciato scelto per primo. I valori usati per la posa
+sono scritti accanto a ogni voce di `POSED`.
+
+La pagina «Preparare la lavorazione» ne aggiunge due per serie: `d-bridges`
+sulla scena `tratti` (asola selezionata, Oggetti → Percorsi → Ponticelli
+manuali…, due clic sul lato inferiore) e `d-materials` sulla scena `bottega`
+(scheda Materiali, divisore del pannello trascinato in basso, prima ricetta
+selezionata). La scheda Materiali è vuota finché la copia privata non ha una
+libreria: va creata una volta da «Gestisci materiali…» con «Nuovo…» e
+«Salva dal livello…», e resta nelle impostazioni della copia fino a
+`remove`. I tre tagli dell’Anteprima hanno i rettangoli misurati come se la
+finestra fosse larga 1440 punti, perché è la larghezza per cui `publish`
+divide.
+
+La pagina «Macchina» ne aggiunge cinque per serie sulla scena `bottega`,
+tutte sul simulatore integrato: `d-console`, `d-diagnostics`, `d-run`,
+`d-jog`, `d-frame`. Dopo `pose` il simulatore si collega dal ponte
+(`open_dialog`, `machine_connection`, sezione `simulator`) e l’Anteprima si
+prepara e si chiude dal ponte (`preview`, `close_preview`), perché il
+Contorno la richiede e perché chiudendola a mano un’altra applicazione può
+passare in primo piano. La scheda Lavorazione va fotografata prima dei
+movimenti manuali: dopo, mostra un avviso rosso. In inglese i pulsanti delle
+interrogazioni della Console hanno larghezze diverse: lo stesso clic invia
+Offsets invece di Modalità.
+
+Le pose della pagina «Testo, codici e simboli» partono dalla scena `copie`:
+si crea un testo (famiglia Testo della barra a sinistra, «Crea testo…», un
+clic sul foglio, la scritta, altezza 6 mm, Applica). Un riquadro di
+selezione sul foglio può spostare la vista: la selezione si imposta dal
+ponte con `open_dialog` `about` e `select` con gli identificatori (2 la
+curva, 3 il testo), poi si chiude la finestra. Con testo e curva
+selezionati «Testo su percorso…» dà `d-text-path`; con il solo testo
+«Testo in serie…» dà `d-series` (due righe scritte, riga 2 scelta) e, dopo
+Disposizione → Griglia sulle pagine → Controlla tutta la serie,
+`d-series-check`. Ogni finestra si chiude con Annulla.
+
+La schermata `live` non viene da un lavoro in esecuzione: il ponte
+diagnostico apre la finestra «Lavoro in diretta» sul piano del disegno
+dimostrativo, fermo a una frazione del percorso. Nessun programma viene
+inviato e nessuna macchina è coinvolta; tempi e posizione sono quelli del
+campione.
+
+Un disegno dimostrativo si prova da solo così:
+
+```sh
+python3 tools/demo_project.py /tmp/rosone.spark --scene rosone --lang it
+```
+
+L’icona è `static/img/icon.png`, copia di `assets/icons/SparkLine.png` del
+programma: va ricopiata a mano se quella cambia. `APP_REVISION` va
+aggiornato a ogni rilascio con il valore di `BUILD_REVISION` del programma.
+
+## Pubblicazione
+
+`public/` non è tracciato. La pubblicazione su GitHub Pages copia quel
+contenuto sul ramo `gh-pages` e richiede un’istruzione dell’operatore. Su un
+repository privato Pages richiede un piano a pagamento; il sito è comunque
+pubblico.
+
+Prima di pubblicare:
+
+- i pacchetti devono essere nei rilasci del repository, perché il pulsante
+  Download porta a `releases_url`; il generatore lo ricorda a ogni
+  costruzione;
+- `build.py --pending` deve dare un elenco che l’operatore accetta;
+- `SITE_URL` in `build.py` va riempito con l’indirizzo pubblico, per gli
+  indirizzi canonici, l’immagine di anteprima nei social e la pagina 404.

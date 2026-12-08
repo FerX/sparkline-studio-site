@@ -1,0 +1,606 @@
+name = "SparkLine Studio"
+# Name of this language, shown where the other languages link to it.
+language = "Italiano"
+skip = "Vai al contenuto"
+source_url = "https://github.com/FerX/sparkline-studio"
+# Where the Download button leads: the packages must be published there.
+releases_url = "https://github.com/FerX/sparkline-studio/releases/latest"
+issues_url = "https://github.com/FerX/sparkline-studio/issues"
+
+[paths]
+features = "funzioni"
+download = "download"
+status = "progetto"
+
+[nav]
+label = "Sezioni del sito"
+features = "Funzioni"
+download = "Download"
+status = "Progetto"
+status_long = "Il progetto"
+open = "Menu"
+close = "Chiudi"
+theme = "Tema chiaro o scuro"
+all = "Tutte le funzioni"
+home = "Pagina iniziale"
+tour_label = "Sfoglia il sito"
+tour_next = "Continua"
+tour_previous = "Indietro"
+tour_restart = "Hai visto tutto"
+tour_count = "Pagina {n} di {total}"
+copy = "Copia"
+copied = "Copiato"
+
+# The top bar mirrors the way the work goes: draw, generate, cut, ask.
+# Each area names its menu in areas.toml; a menu with one area is a plain link.
+[[menu]]
+key = "plan"
+title = "Job e pagine"
+lead = "Com’è organizzato un progetto"
+
+[[menu]]
+key = "draw"
+title = "Disegna"
+lead = "Disegno, testo, immagini e file"
+
+[[menu]]
+key = "make"
+title = "Genera"
+lead = "Scatole dalle misure, pezzi disposti sul foglio"
+
+[[menu]]
+key = "cut"
+title = "Taglia"
+lead = "Lavorazione, anteprima e macchina"
+
+[[menu]]
+key = "ai"
+title = "Assistente AI"
+lead = "Facoltativo, con il servizio che scegli"
+
+[footer]
+line = "Programma libero e gratuito per il disegno e il taglio laser, con licenza GPL-3.0."
+project = "Progetto"
+source = "Codice sorgente"
+issues = "Segnalazioni"
+language = "Lingua"
+revision = "Revisione {revision}"
+
+[home]
+description = "SparkLine Studio è un programma gratuito e a codice aperto per i laser con controller GRBL: disegno, scatole, nesting, anteprima e controllo della macchina in una sola applicazione per macOS, Windows e Linux."
+tag = "Versione beta · libero e gratuito · macOS · Windows · Linux"
+title = "Dal disegno al taglio laser, in un solo programma."
+lead = "SparkLine Studio è un’applicazione desktop per chi lavora con un laser a controller GRBL. Disegni, generi scatole dalle misure, disponi i pezzi sul foglio, controlli l’anteprima e mandi il lavoro alla macchina senza cambiare programma."
+under = "Gratuito, licenza GPL-3.0 · in italiano e in inglese"
+actions = [
+  { label = "Scarica", href = "@download" },
+  { label = "Guarda come si lavora", href = "#lavoro" },
+]
+image = "main"
+image_alt = "La finestra di SparkLine Studio: strumenti di disegno a sinistra, la pagina con un foglio di pezzi al centro, livelli di lavorazione e pannello della macchina a destra"
+
+story_id = "lavoro"
+story_layer = "Come si lavora"
+story_title = "Un lavoro dall’inizio alla fine"
+story_lead = "Una scatola a incastri, una targhetta e un sottobicchiere, seguiti dal disegno ai pezzi montati."
+fine = "È un’illustrazione interattiva disegnata per questa pagina, non una registrazione del programma. Le schermate vere sono qui sopra e più sotto."
+stage_label = "Una scatola a incastri, una targhetta e un sottobicchiere vengono disegnati, disposti sul foglio, incisi, tagliati dal laser e montati"
+steps_label = "I passi della storia"
+step_label = "Passo {n} di {total}"
+links_label = "Le funzioni di questo passo"
+controls = { w = "Larghezza", d = "Profondità", h = "Altezza", n = "Scomparti" }
+
+areas_id = "funzioni"
+areas_layer = "Funzioni"
+areas_title = "Tutto il programma, area per area"
+areas_lead = "Dieci aree, ognuna con la sua pagina: che cosa fa ogni strumento, con le schermate del programma."
+
+principles_layer = "Come è fatto"
+principles_title = "Tre scelte di progetto"
+
+faq_layer = "Domande frequenti"
+faq_title = "Prima di scaricarlo"
+
+closing_title = "Provalo sul tuo laser"
+closing_text = "È gratuito e funziona su macOS, Windows e Linux. Se la macchina non è a portata di mano, c’è il simulatore GRBL integrato."
+closing_actions = [
+  { label = "Scarica SparkLine Studio", href = "@download" },
+  { label = "Codice sorgente", href = "@source" },
+]
+
+# Five facts under the opening screenshot.
+[[home.fact]]
+title = "Un programma solo"
+text = "Disegno vettoriale, scatole generate dalle misure, disposizione dei pezzi sul foglio (nesting), anteprima e controllo della macchina nella stessa finestra."
+
+[[home.fact]]
+title = "Più Job, più pagine"
+text = "Un progetto tiene insieme più lavori (Job), ciascuno con le sue impostazioni di lavorazione e i suoi fogli (pagine)."
+
+[[home.fact]]
+title = "Per laser GRBL"
+text = "Profili per GRBL 1.1h, grblHAL e FluidNC, collegati via USB. Un simulatore integrato permette di provare senza macchina."
+
+[[home.fact]]
+title = "Apre i tuoi file"
+text = "Progetti LightBurn, SVG, PDF e immagini. Esporta G-code, SVG e PDF."
+
+[[home.fact]]
+title = "Libero e gratuito"
+text = "Licenza GPL-3.0, senza abbonamenti né chiavi di licenza. Il codice è pubblico."
+
+# The five steps of the scroll story. `links` are area slugs, `readouts` are
+# element ids filled by story.js.
+
+[[home.step]]
+label = "Disegna"
+title = "Disegna, o parti dalle misure"
+text = [
+  "Forme, curve, testo e copie in serie si disegnano sul foglio. Le scatole si generano da larghezza, profondità, altezza e spessore del materiale. Oppure apri un progetto LightBurn, un SVG o un PDF.",
+  "Qui ci sono una scatola a incastri, una targhetta con il testo e un sottobicchiere con un motivo ripetuto in cerchio. Muovi i cursori: come nel programma, cambi una misura e i pezzi si ricalcolano.",
+]
+controls = true
+links = ["disegnare", "modificare", "testo-e-simboli", "scatole", "file"]
+
+[[home.step]]
+label = "Disponi"
+title = "Meno materiale, meno tempo di macchina"
+text = [
+  "Il nesting dispone i pezzi sul foglio e accosta i lati dritti: quelli che due pezzi hanno in comune si tagliano una volta per passata.",
+  "I pezzi che non entrano restano in elenco, segnati in rosso. Prova ad allargare la scatola con i cursori del passo precedente.",
+]
+readouts = ["nest-out", "shared-out"]
+links = ["nesting"]
+
+[[home.step]]
+label = "Controlla"
+title = "L’anteprima, prima della macchina"
+text = [
+  "L’anteprima riproduce il lavoro un movimento alla volta, spostamenti a laser spento compresi, con il tempo stimato. Mostra lo stesso percorso che viene esportato in G-code o inviato alla macchina.",
+]
+readouts = ["sim-out"]
+links = ["lavorazione", "file"]
+
+[[home.step]]
+label = "Taglia"
+title = "Prima il giro di contorno, poi il laser"
+text = [
+  "A laser spento la testa percorre l’ingombro del lavoro, così vedi dove cadrà sul materiale. Poi il lavoro parte: prima l’incisione, poi il taglio.",
+]
+readouts = ["cut-out"]
+links = ["macchina"]
+
+[[home.step]]
+label = "Monta"
+title = "Tre oggetti da un foglio"
+text = [
+  "I pezzi escono con il gioco di montaggio scelto: la scatola si monta a incastro, targhetta e sottobicchiere sono già finiti. Trascina la scena per ruotarla.",
+]
+
+[home.strings]
+label_box = "scatola a incastri"
+label_text = "testo"
+label_array = "serie in cerchio"
+captions = [
+  "Un foglio, tre oggetti",
+  "Disegno · spessore 3 mm",
+  "Nesting · foglio 300 × 220 mm",
+  "Anteprima",
+  "Macchina · area di lavoro",
+  "Vista 3D · trascina per ruotare",
+]
+summary = "Scatola {w} × {d} × {h} mm · {count} oggetti sul foglio"
+nest_ok = "In questo esempio: collocati {count} pezzi su {count}"
+nest_missing_one = "In questo esempio: collocati {placed} pezzi su {count} · 1 non entra, serve un secondo foglio"
+nest_missing_many = "In questo esempio: collocati {placed} pezzi su {count} · {missing} non entrano, serve un secondo foglio"
+nest_shared = "Tagli condivisi {shared} mm · percorso {cut} mm invece di {full} mm (−{percent} %)"
+sim = "Anteprima: {done} di {total} mm · pezzo {index} di {count}"
+cut_wait = "In attesa · laser spento"
+cut_frame = "Giro di contorno {w} × {h} mm · laser spento"
+cut_engrave = "Laser acceso · incisione di testo e motivo"
+cut_run = "Laser acceso · tagliati {done} di {total} mm"
+cut_done = "Taglio completato · {total} mm"
+
+# Strengths of the program, each beside a real screenshot. `area` is the slug
+# of the page the link leads to.
+
+[[home.highlight]]
+label = "Job e pagine"
+title = "Più lavori e più fogli nello stesso progetto"
+text = "Un ordine fatto di compensato, acrilico e betulla sta in un file solo: un Job per materiale, ciascuno con le sue impostazioni di lavorazione, e una pagina per ogni foglio da mettere in macchina."
+points = [
+  "Ogni Job ha i suoi livelli, con velocità e potenze sue",
+  "Anteprima ed esecuzione riguardano la pagina attiva: un foglio alla volta",
+  "Ogni Job ha le sue note, e si può portare in un altro progetto",
+]
+image = "workspace"
+alt = "Un progetto con tre Job, uno per materiale: ogni Job è una riga, con le sue pagine in fila"
+area = "job-e-pagine"
+link = "Come funzionano Job e pagine"
+
+[[home.highlight]]
+label = "Nesting"
+title = "I pezzi disposti secondo la loro sagoma"
+text = "Scegli i pezzi e quante copie ne servono: il programma cerca come farli stare sul foglio, ruotandoli e infilando i piccoli nei vuoti dei grandi."
+points = [
+  "Rotazioni a passi di 90, 45 o 15 gradi",
+  "I lati in comune fra due pezzi si tagliano una volta per passata",
+  "Ogni disposizione viene ricontrollata prima di essere proposta",
+]
+image = "nesting"
+alt = "La finestra Nesting: a sinistra le impostazioni, a destra un alfabeto di lettere disposto sul foglio"
+area = "nesting"
+link = "Tutto sul nesting"
+
+[[home.highlight]]
+label = "Scatole e cartoni"
+title = "Dalle misure ai pannelli pronti"
+text = "Dai le misure e lo spessore vero del materiale: i pannelli escono con gli incastri già calcolati, e la scatola si vede montata in 3D prima di tagliare."
+points = [
+  "Scomparti, sei tipi di coperchio, maniglie",
+  "Astucci e scatole americane in cartone, con le pieghe su un livello a parte",
+  "Un provino dell’incastro per trovare il gioco giusto",
+]
+image = "box-3d"
+alt = "Progettazione scatole: le misure a sinistra, la scatola montata in tre dimensioni a destra"
+area = "scatole"
+link = "Tutto su scatole e cartoni"
+
+[[home.highlight]]
+label = "Anteprima"
+title = "Il lavoro si guarda prima che parta"
+text = "Percorso del laser, spostamenti a vuoto e tempo stimato per livello, da riprodurre avanti e indietro alla velocità che vuoi."
+points = [
+  "Lo stesso percorso viene esportato in G-code o eseguito",
+  "I fori si tagliano prima del contorno che li contiene",
+  "Colori per livello, oppure tonalità secondo la potenza",
+]
+image = "preview"
+alt = "L’Anteprima: percorso del laser, spostamenti a vuoto, tempi per livello e barra di riproduzione"
+area = "lavorazione"
+link = "Tutto sulla lavorazione"
+
+[[home.highlight]]
+label = "Assistente AI"
+title = "Un assistente che usa i comandi del programma"
+text = "Un pannello facoltativo accanto al disegno: chiedi una modifica a parole e l’assistente la esegue con gli stessi comandi di menu e strumenti. Ogni sua modifica si vede e si annulla come le tue."
+points = [
+  "Nessun servizio incluso: usi la tua chiave API o una CLI già configurata",
+  "Prima di inviare la conversazione il programma chiede il consenso",
+  "Il programma funziona per intero anche senza",
+]
+image = "chat"
+alt = "Il pannello Assistente AI accanto al disegno: la richiesta di scrivere «Benvenuti» sulla prima targhetta, la risposta e la scritta comparsa sul foglio"
+area = "assistente"
+link = "Come funziona l’assistente"
+
+[[home.principle]]
+title = "Misure esatte"
+text = "Il disegno è in millimetri e resta esatto a qualunque ingrandimento: alla macchina arriva il valore che hai scritto, non quello arrotondato per lo schermo."
+
+[[home.principle]]
+title = "Anteprima fedele"
+text = "Anteprima, esportazione G-code ed esecuzione partono dallo stesso percorso calcolato: quello che controlli è quello che viene tagliato."
+
+[[home.principle]]
+title = "Importazioni senza sorprese"
+text = "Se un file contiene qualcosa che il programma non gestisce, lo elenca prima di importare. Nessun cambio di scala e nessuna correzione senza avviso."
+
+[[home.faq]]
+q = "Quanto costa?"
+a = "Niente. SparkLine Studio è software libero con licenza GPL-3.0: non ci sono abbonamenti né chiavi di licenza, e il codice sorgente è pubblico."
+
+[[home.faq]]
+q = "Con quali laser funziona?"
+a = "Con le macchine che hanno un controller GRBL, collegate via USB: ci sono profili per GRBL 1.1h, grblHAL e FluidNC. Non pilota i controller Ruida o altri DSP proprietari, né le macchine galvo."
+
+[[home.faq]]
+q = "Posso provarlo senza una macchina?"
+a = "Sì. Il simulatore GRBL integrato risponde come un controller, così provi collegamento, giro di contorno ed esecuzione. L’anteprima mostra percorso e tempi senza collegare nulla."
+
+[[home.faq]]
+q = "Apre i miei progetti LightBurn?"
+a = "Apre i file .lbrn e .lbrn2. Dopo l’apertura vanno controllati i parametri del laser; se qualcosa del progetto non è gestito, il programma lo dichiara. I progetti si salvano poi nel formato .spark."
+
+[[home.faq]]
+q = "Quali file importa ed esporta?"
+a = "Importa SVG, PDF, PNG e JPG, e i contorni 2D dei file FreeCAD. Esporta G-code, SVG e PDF. Il DXF non è supportato: dal CAD conviene esportare in SVG o in PDF."
+
+[[home.faq]]
+q = "L’assistente AI è obbligatorio? Che cosa invia?"
+a = "No: è un pannello facoltativo. Non è incluso nessun servizio: colleghi una chiave API compatibile con OpenAI o Anthropic, oppure Codex CLI o Claude CLI se li hai già configurati, e il costo è quello del servizio che scegli. Prima di inviare la conversazione il programma chiede il consenso."
+
+[[home.faq]]
+q = "Serve una connessione a Internet?"
+a = "No per disegnare, preparare e tagliare. Il programma usa la rete solo quando lo chiedi: per scaricare una libreria di icone o per l’assistente AI."
+
+[home.open]
+layer = "Progetto aperto"
+title = "Cerchiamo chi lo provi su altre macchine e chi aggiunga funzioni"
+lead = "Il codice è pubblico e lo scrivono agenti AI guidati da una persona, dentro regole scritte nel repository. Per contribuire non serve conoscere Rust: basta un agente come Claude Code o Codex e la voglia di provare ciò che scrive."
+actions = [
+  { label = "Come contribuire", href = "@status#collabora" },
+  { label = "Com’è fatto", href = "@status#motore" },
+]
+
+[[home.open.item]]
+title = "Motore nativo"
+text = "Scritto per intero in Rust, senza un browser dentro la finestra. I calcoli lunghi girano in secondo piano e si possono annullare."
+
+[[home.open.item]]
+title = "macOS, Windows, Linux"
+text = "Un pacchetto per ogni sistema: Mac con Apple Silicon o Intel, Windows a 64 bit, Linux x86_64 e ARM64."
+
+[[home.open.item]]
+title = "Altre macchine, altre funzioni"
+text = "Oggi parla con i controller GRBL ed è usato ogni giorno su una Creality Falcon2 Pro. Se hai un altro laser, la tua prova è l’aiuto che serve di più."
+
+[features]
+title = "Funzioni"
+lead = "Che cosa fa SparkLine Studio, in dieci aree. Ogni area ha la sua pagina, con le schermate del programma."
+description = "Le funzioni di SparkLine Studio in dieci aree: disegno, modifica, testo, immagini, file, scatole, nesting, lavorazione, macchina e assistente AI."
+open = "Apri la pagina"
+toc = "In questa pagina"
+zoom = "Ingrandisci la schermata"
+zoom_short = "Ingrandisci"
+scene_label = "Illustrazione animata"
+scene_fine = "Illustrazione, non una schermata del programma."
+scene_replay = "Clicca per rivedere l’animazione"
+# Labels inside a function of an area page: its `how` and its `after`.
+how = "Come si usa"
+after = "Dopo"
+
+# Short labels drawn inside the animated sheets of the area pages. They sit on
+# a 200 mm wide drawing, in small type: keep them brief.
+[scenes]
+s_job_row = "una riga per Job"
+s_page_col = "una colonna per pagina"
+s_page_add = "una pagina in più"
+s_shapes = "forme e curve"
+s_nodes = "nodi e maniglie"
+s_copies = "copie in cerchio"
+s_text_path = "testo su percorso"
+s_series = "serie da un elenco CSV"
+s_colors = "per colore"
+s_pages = "per pagina"
+s_layers = "con i livelli"
+s_joints = "incastri"
+s_dividers = "scomparti"
+s_material = "foglio libero"
+s_shared = "lati in comune:"
+s_once = "un taglio solo"
+s_saved = "−{mm} mm di percorso"
+s_fill = "Riempi"
+s_line = "Linea"
+s_preview = "Anteprima"
+s_homing = "Azzeramento"
+s_ready = "Pronta"
+s_frame = "Giro di contorno"
+s_ai_ask = "Ripeti il petalo sei volte in cerchio"
+s_ai_done = "Fatto: sei copie."
+s_ai_undo = "Un Annulla lo ritira."
+s_union = "unione"
+s_offset = "offset"
+s_fillet = "raccordo"
+s_photo = "immagine"
+s_dither = "retinatura"
+s_trace = "tracciati"
+
+[download]
+title = "Download"
+short = "I pacchetti per macOS, Windows e Linux"
+lead = "SparkLine Studio è gratuito, con licenza GPL-3.0. Scarica il pacchetto per il tuo sistema, estrailo e avvia il programma: non c’è un’installazione da fare."
+under = "Versione beta, revisione {revision}. I pacchetti sono nella pagina dei rilasci del progetto, su GitHub."
+actions = [
+  { label = "Scarica l’ultima versione", href = "@releases" },
+  { label = "Codice sorgente", href = "@source" },
+]
+
+[[download.block]]
+title = "Quale pacchetto"
+
+[[download.block.row]]
+name = "macOS"
+text = "Mac con Apple Silicon o con processore Intel, macOS 11 o successivo. Estrai lo ZIP e apri SparkLine Studio. Il pacchetto non è notarizzato da Apple: al primo avvio macOS chiede di autorizzarlo."
+
+[[download.block.row]]
+name = "Windows"
+text = "Windows a 64 bit. Estrai l’intera cartella dello ZIP ed esegui sparkline-studio.exe, lasciando accanto la cartella runtime."
+
+[[download.block.row]]
+name = "Linux"
+text = "x86_64 e ARM64, con una sessione X11 o Wayland e OpenGL. Estrai tutto l’archivio e avvia ./sparkline-studio dalla cartella estratta."
+
+[[download.block]]
+title = "Provarlo senza macchina"
+text = [
+  "Per provare il programma non serve un laser collegato: nel pannello Macchina scegli «Connetti al simulatore» e segui un lavoro dall’anteprima all’esecuzione sul simulatore GRBL integrato.",
+]
+
+[[download.block]]
+title = "Collegare il laser"
+text = [
+  "Servono una macchina con controller GRBL e un cavo USB. Il programma elenca le porte seriali e guida la configurazione in tre passi: connessione, macchina, verifica. Ci sono profili per GRBL 1.1h, grblHAL e FluidNC.",
+  "Un laser può ferire e provocare incendi. Usa le protezioni previste per la tua macchina, fai il giro di contorno prima di ogni lavoro e non lasciarla lavorare incustodita.",
+]
+
+[[download.block]]
+title = "Dai sorgenti"
+text = [
+  "Servono Git, Rust 1.96.0 e un compilatore C: su macOS bastano gli strumenti da riga di comando di Xcode, su Debian e Ubuntu build-essential e pkg-config.",
+]
+code = [
+  "git clone https://github.com/FerX/sparkline-studio.git",
+  "cd sparkline-studio",
+  "rustup toolchain install 1.96.0 --profile minimal",
+  "cargo run --locked --bin sparkline-studio",
+]
+links = [{ label = "Istruzioni complete nel README", href = "@source" }]
+
+[status]
+title = "Il progetto"
+short = "Motore, sistemi, macchine e come contribuire"
+lead = "SparkLine Studio è software libero: il codice è pubblico e chiunque può usarlo, studiarlo e modificarlo. Qui trovi com’è fatto, su che cosa gira e come dare una mano."
+
+[[status.block]]
+id = "cosa"
+title = "Che cos’è"
+text = [
+  "Un’applicazione nativa per macOS, Windows e Linux che riunisce quello che di solito si fa con più programmi: il disegno vettoriale, la generazione di scatole, il nesting, la preparazione della lavorazione e il controllo della macchina.",
+  "È una versione beta. Il programma è usato ogni giorno su una macchina, ma non tutte le funzioni sono state provate su ogni sistema e su ogni laser: prova i lavori nuovi su un pezzo di scarto e segnala ciò che non va.",
+]
+
+[[status.block]]
+id = "motore"
+title = "Il motore"
+short = "Motore"
+text = [
+  "SparkLine Studio è scritto per intero in Rust ed è un’applicazione nativa: dentro la finestra non c’è un browser. L’interfaccia è disegnata dalla scheda grafica attraverso OpenGL.",
+]
+
+[[status.block.row]]
+name = "Geometria"
+text = "Il disegno è conservato in millimetri, con numeri a doppia precisione. Lo schermo ne è solo una vista: ingrandire o ridurre non cambia le misure."
+
+[[status.block.row]]
+name = "Un solo percorso"
+text = "Anteprima, riproduzione, G-code ed esecuzione leggono lo stesso percorso di lavorazione, calcolato una volta sola."
+
+[[status.block.row]]
+name = "Un solo comando"
+text = "Tastiera, menu, barra degli strumenti e assistente AI cambiano il disegno passando dagli stessi comandi, e ogni modifica si annulla."
+
+[[status.block.row]]
+name = "Immagini"
+text = "Toni e retinatura sono calcolati da un modulo separato, che non conosce né l’interfaccia né la macchina."
+
+[[status.block]]
+id = "prestazioni"
+title = "Prestazioni"
+text = [
+  "I calcoli lunghi, come l’anteprima, il nesting, le importazioni e gli effetti, girano in secondo piano: la finestra resta utilizzabile, vedi a che punto sono e puoi annullarli. Se nel frattempo il disegno cambia, il risultato arrivato tardi viene scartato.",
+  "Le risorse hanno limiti dichiarati: un file troppo grande viene rifiutato con un messaggio, non blocca il programma.",
+]
+
+[[status.block.row]]
+name = "Prove automatiche"
+text = "Più di 4.100 prove automatiche accompagnano il codice, alla revisione {revision}."
+
+[[status.block.row]]
+name = "Programmi lunghi"
+text = "Fra quelle prove: l’invio a un controller simulato di un programma di 4,3 milioni di righe, e un lavoro di due ore in tempo reale con 243 pause e riprese."
+
+[[status.block.row]]
+name = "Che cosa non dicono"
+text = "Sono prove su un controller simulato: non misurano la velocità su una macchina vera, che dipende dal controller e dal collegamento."
+
+[[status.block]]
+id = "sistemi"
+title = "Sistemi supportati"
+short = "Sistemi"
+
+[[status.block.row]]
+name = "macOS"
+text = "Mac con Apple Silicon o con processore Intel, macOS 11 o successivo."
+
+[[status.block.row]]
+name = "Windows"
+text = "Windows a 64 bit."
+
+[[status.block.row]]
+name = "Linux"
+text = "x86_64 e ARM64, con una sessione X11 o Wayland e OpenGL."
+
+[[status.block.row]]
+name = "Sul campo"
+text = "Lo sviluppo e l’uso quotidiano avvengono su macOS. I pacchetti per Windows e Linux hanno alle spalle meno ore di uso reale: chi li prova e racconta com’è andata aiuta molto."
+
+[[status.block]]
+id = "macchine"
+title = "Macchine"
+text = [
+  "Il programma parla con i controller GRBL attraverso la porta seriale USB, con profili per GRBL 1.1h, grblHAL e FluidNC. Non pilota i controller Ruida o altri DSP proprietari, né le macchine galvo.",
+  "Un laser può ferire e provocare incendi: prima di ogni lavoro fai il giro di contorno e controlla i limiti della tua macchina.",
+]
+
+[[status.block]]
+id = "formati"
+title = "Formati"
+
+[[status.block.row]]
+name = "Apre"
+text = "Progetti .spark e progetti LightBurn .lbrn e .lbrn2."
+
+[[status.block.row]]
+name = "Importa"
+text = "SVG, PDF (tracciati vettoriali), immagini PNG e JPG, contorni 2D dei file FreeCAD (.FCStd). Il DXF non è supportato."
+
+[[status.block.row]]
+name = "Esporta"
+text = "G-code, SVG, PDF e l’immagine dell’anteprima."
+
+[[status.block]]
+id = "rete"
+title = "Rete e riservatezza"
+short = "Riservatezza"
+text = [
+  "Disegno, preparazione e controllo della macchina funzionano senza rete, e non ci sono account né telemetria. Il programma si collega a Internet solo quando lo chiedi: per scaricare una libreria di icone e, se la configuri, per l’assistente AI, che prima di inviare la conversazione chiede il consenso.",
+]
+
+[[status.block]]
+id = "licenza"
+title = "Licenza"
+text = [
+  "SparkLine Studio è distribuito gratuitamente con licenza GPL-3.0. Il repository contiene i sorgenti, le attribuzioni e le licenze di ogni componente.",
+]
+links = [{ label = "Codice sorgente su GitHub", href = "@source" }]
+
+[[status.block]]
+id = "collabora"
+title = "Collabora"
+lead = "Cerchiamo collaboratori: chi provi il programma su macchine nuove e chi aggiunga funzioni. SparkLine Studio è un progetto di vibe coding: il codice lo scrivono agenti AI guidati da una persona, dentro regole scritte."
+text = [
+  "Non serve conoscere Rust: basta un agente come Claude Code o Codex e la voglia di provare ciò che scrive. Nel repository ci sono le regole per gli agenti, il contratto di ogni comportamento, la roadmap e le prove: persona o agente, si parte dalle stesse carte. Chi preferisce programmare a mano è benvenuto allo stesso modo.",
+]
+links = [
+  { label = "Come contribuire", href = "@file:CONTRIBUTING.md" },
+  { label = "Regole per gli agenti", href = "@file:AGENTS.md" },
+  { label = "Roadmap", href = "@file:docs/roadmap.md" },
+]
+
+[[status.block.row]]
+name = "Provare altre macchine"
+text = "È l’aiuto che serve di più, e nessun agente può darlo al posto tuo. Oggi il programma è usato ogni giorno su una Creality Falcon2 Pro; i profili per GRBL 1.1, grblHAL e FluidNC sono verificati su simulatori e su trascrizioni del firmware. Se hai un altro laser, comincia dal giro di contorno e apri una segnalazione con modello, firmware e com’è andata."
+
+[[status.block.row]]
+name = "Nuove funzioni"
+text = "Ti manca qualcosa nel disegno, nella preparazione o nei generatori? Proponila con una segnalazione, oppure realizzala: con il tuo agente AI o a mano."
+
+[[status.block.row]]
+name = "Altri controller"
+text = "Per un controller che non parla GRBL servono un profilo, il protocollo e soprattutto qualcuno che possa provarlo sulla macchina vera: se ne hai una, puoi essere tu."
+
+[[status.block.row]]
+name = "Windows e Linux"
+text = "I pacchetti per Windows e Linux hanno alle spalle meno ore di uso reale. Usarli e raccontare com’è andata è già un contributo."
+
+[[status.block.row]]
+name = "Come si lavora"
+text = "Ogni modifica parte da un problema descritto, aggiorna il contratto del comportamento che tocca e arriva con le sue prove. Le prove su una macchina fisica le fa sempre una persona."
+
+[[status.block]]
+id = "segnalazioni"
+title = "Segnalare un problema"
+short = "Segnalazioni"
+text = [
+  "Il comando «Crea segnalazione…» prepara un file ZIP con la descrizione del problema e, se vuoi, una copia del progetto, la conversazione con l’assistente e una schermata della finestra. Nulla viene inviato in automatico: sei tu ad allegarlo alla segnalazione.",
+]
+links = [{ label = "Segnalazioni su GitHub", href = "@issues" }]
+
+[missing]
+title = "Pagina non trovata"
+lead = "Questo indirizzo non corrisponde a nessuna pagina del sito."
+actions = [
+  { label = "Vai alla pagina iniziale", href = "./" },
+  { label = "Funzioni", href = "@features" },
+]

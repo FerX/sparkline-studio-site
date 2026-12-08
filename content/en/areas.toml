@@ -1,0 +1,807 @@
+# English content of the area pages. Same areas and groups as
+# content/it/areas.toml, in the same order: pages are paired by position.
+# `scene` and `image` are language-independent keys. Names of tools and options
+# follow the application's English interface (Round, Serial text, Frame,
+# Tabs / Bridges, Perforation mode, Overscan); American spelling.
+
+# ---------------------------------------------------------------- Jobs and pages
+
+[[area]]
+slug = "jobs-and-pages"
+menu = "plan"
+scene = "pagine"
+title = "Jobs and pages"
+short = "Several jobs and sheets in one project"
+summary = "A project holds several pieces of work, called Jobs, each with its own processing settings and its own pages. A page is a sheet of material: what you put on the machine."
+
+[[area.group]]
+id = "structure"
+title = "Project, Jobs, pages"
+text = "A project is one file. It holds one or more Jobs; every Job has its own processing layers and one or more pages, side by side."
+image = "workspace"
+alt = "A project with three Jobs, one per material: every Job is a row, with its pages side by side"
+features = [
+  { name = "Job", text = "A set of sheets processed the same way, for instance the same material. Every Job has its own layers, with its own speeds and powers." },
+  { name = "Page", text = "One sheet, with its name and its size. Preview, G-code and run always act on the active page: one sheet at a time." },
+  { name = "When one more page is enough", text = "Same material and same settings, but the parts do not fit on one sheet: add a page to the Job." },
+  { name = "When you need another Job", text = "Another material or other settings: create a Job in the same project, with its own layers." },
+]
+
+[[area.group]]
+id = "workspace"
+title = "Everything on one canvas"
+text = "Jobs and pages sit together on the drawing area: zoom out to see them all, and work on one page at a time."
+features = [
+  { name = "Adding", text = "The “+” at the end of a row adds a page to that Job; the “+” under the last row creates a Job." },
+  { name = "Duplicate, rename, delete", text = "From the menu of each Job and each page; the name is changed in their settings. A project always has at least one Job, a Job at least one page." },
+  { name = "Arrange Jobs and Pages", text = "Tidies the canvas: one Job per row, one page per column. The pages move, not the objects on them." },
+  { name = "Jobs / Pages menu", text = "Go to a Job or to a page by picking its name." },
+]
+
+[[area.group]]
+id = "pages"
+title = "Pages"
+text = "Every page has a name and the size of its sheet; one Job can hold sheets of different sizes."
+image = "page-settings"
+alt = "The settings of a page: name, width and height"
+features = [
+  { name = "Page Settings", text = "Name, width and height of the sheet." },
+  { name = "Changing the size", text = "Widening a page moves the following pages of the Job; the drawings stay where they are on their page." },
+  { name = "Pages that open by themselves", text = "Nesting opens new pages when one sheet is not enough; serial text can put one item on each page." },
+  { name = "Imported files", text = "An SVG can arrive on a page of its own, with the size of the file." },
+]
+
+[[area.group]]
+id = "jobs"
+title = "Jobs"
+text = "A Job has a name, the format of its pages, its notes and its processing layers."
+image = "job-settings"
+alt = "The settings of a Job: name, page format and notes"
+features = [
+  { name = "Page format", text = "You can fix the size of the new pages of the Job and apply it to all the pages it already has. Without a fixed size, a new page copies the active one." },
+  { name = "Job notes", text = "Material, focus, things to remember. They stay in the project and are never sent to the machine.", pending = true },
+  { name = "Its own layers", text = "Changing speed or power in one Job leaves the others alone." },
+  { name = "Path order", text = "Path optimization too is chosen Job by Job." },
+]
+
+[[area.group]]
+id = "moving"
+title = "Moving objects and Jobs"
+text = "Objects move from one page to another; a whole Job can be carried to another project."
+features = [
+  { name = "Move selection to Page", text = "Pick the destination page and whether to keep the page coordinates or the position on the canvas." },
+  { name = "From one Job to another", text = "The layers used by the moved objects arrive in the destination Job as layers of their own, leaving the existing ones alone." },
+  { name = "Unplaced artwork", text = "You can keep objects aside, off every page; to process them, put them back on a page." },
+  { name = "Export a Job", text = "Writes one Job to a separate file, with its notes. The open project does not change.", pending = true },
+  { name = "Import Jobs from a project", text = "Adds the Jobs of another file to the open project, each with its own layers. One Undo removes them all.", pending = true },
+]
+
+# ------------------------------------------------------------------- Draw
+
+[[area]]
+slug = "drawing"
+menu = "draw"
+scene = "disegnare"
+title = "Drawing"
+short = "Shapes, lines, curves and nodes"
+summary = "Nineteen tools for shapes, circles, lines, arcs and curves, with exact dimensions in millimeters, and a node tool to refine any path. For each one: what it is for, how to use it, what you can change afterwards."
+
+# `cards = true` shows the functions of a group two to a row, each under its
+# picture. `keys` is the key that calls a function, `how` the way it is used,
+# `after` what can be changed once it is drawn.
+
+[[area.group]]
+id = "shapes"
+title = "Shapes"
+cards = true
+text = "Seven tools in the Shapes family of the left bar. You draw them by dragging; right after, the panel on the right shows the dimensions of the shape and changes them without redrawing. In the pictures the blue numbers mark where you press (1) and where you release (2): they are part of the sample drawing, not of the interface."
+image = "shapes"
+alt = "The window with the Shapes family open: on the left the column of its seven tools, on the right the panel of the rectangle just drawn"
+features = [
+  { name = "Rectangle", keys = "R", text = "For panels, signs, frames and any squared part.", how = "Press at one corner, drag to the opposite corner and release. With Shift the sides stay equal and you get a square.", after = "Type width and height in millimeters in the panel. Position and size then stay in the fields of the top bar.", image = "d-tool-rectangle", alt = "The Rectangle tool lit in the bar, a 72 × 48 mm rectangle on the page and the panel with width and height" },
+  { name = "Rounded corners", text = "A radius on the corners of a rectangle or a polygon, set from the panel of the shape just drawn.", how = "Tick Rounded corners and type the radius. On a rectangle, click a corner of the small drawing to round it or make it sharp again: each corner is chosen on its own.", after = "On a polygon the radius applies to every corner, and the rounded polygon becomes an ordinary path. If the radius does not fit the shape, the app tells you the largest that does.", image = "d-tool-rounded", alt = "The rectangle panel with Rounded corners on: the radius in millimeters and the four corners to choose with a click" },
+  { name = "Triangle", text = "An equilateral triangle: it is the Polygon tool already set to three sides.", how = "Press at the center, drag to a vertex and release: the distance gives the size, the direction the orientation. Shift locks the direction in 45° steps.", after = "In the panel you change the number of sides and type the exact side length.", image = "d-tool-triangle", alt = "The Triangle tool lit in the bar, a triangle on the page and the panel with three sides and the side length" },
+  { name = "Polygon", text = "A regular polygon with any number of sides. It starts at five.", how = "Press at the center, drag to a vertex and release. Shift locks the direction in 45° steps.", after = "Sides and Side length stay in the panel: change a number and the shape updates on the page.", image = "d-tool-polygon", alt = "The Polygon tool lit in the bar, a pentagon on the page and the panel with five sides and the side length" },
+  { name = "Hexagon", text = "Six equal sides: for coasters, tiles and parts that sit side by side with no gaps.", how = "Press at the center, drag to a vertex and release. Shift locks the direction in 45° steps.", after = "Type the side length in the panel: useful when the hexagon has to match others.", image = "d-tool-hexagon", alt = "The Hexagon tool lit in the bar, a hexagon on the page and the panel with six sides and the side length" },
+  { name = "Octagon", text = "Eight equal sides: for bases, frames and signs with cut corners.", how = "Press at the center, drag to a vertex and release. Shift locks the direction in 45° steps.", after = "Sides and Side length stay in the panel, as for every polygon.", image = "d-tool-octagon", alt = "The Octagon tool lit in the bar, an octagon on the page and the panel with eight sides and the side length" },
+  { name = "Star", text = "A star with as many tips as you want, from three up. It starts at five.", how = "Press at the center, drag to a tip and release. Shift locks the direction in 45° steps.", after = "In the panel: Tips and Inner radius, as a percentage of the tip radius. The lower it is, the sharper the star.", image = "d-tool-star", alt = "A five-tip star on the page: 1 is the center, where you press, 2 the tip, where you release" },
+  { name = "Dual star", text = "Long and short tips in turn, as in a compass rose.", how = "Press at the center, drag to a long tip and release. Shift locks the direction in 45° steps.", after = "In the panel: Pairs of tips, Inner radius and Short-tip radius, as percentages. Below you read the total tips.", image = "d-tool-dual-star", alt = "A dual star with five long and five short tips: 1 is the center, 2 a long tip" },
+]
+
+[[area.group]]
+id = "circles"
+title = "Circles and ellipses"
+cards = true
+text = "Three ways to draw a circle and three to draw an ellipse: pick the one that starts from the dimensions you know. In the pictures the numbers mark the points in the order you give them."
+features = [
+  { name = "Circle", text = "From the center: when you know where the center goes, for a hole for example.", how = "Press at the center, drag and release: the distance is the radius.", after = "Type Radius or Diameter in millimeters in the panel.", image = "d-tool-circle", alt = "A circle on the page: 1 is the center, where you press, 2 the point on the edge where you release" },
+  { name = "Circle by diameter endpoints", text = "When the circle has to sit between two opposite points, between two edges for example.", how = "Press at one end of the diameter, drag to the other and release.", after = "Radius and Diameter stay in the panel, as for the circle from the center.", image = "d-tool-circle-diameter", alt = "A circle with its diameter: 1 and 2 are the two ends, where you press and where you release" },
+  { name = "Circle through three points", text = "When you know three points of the edge: to run the circle through three holes or to trace over an arc.", how = "Three clicks on three points of the circle; the third one completes it. Three points in a line are not enough: the app asks for another. Esc cancels the construction in progress.", after = "The result is a circle like any other: position and size are changed from the fields of the top bar.", image = "d-tool-circle-three", alt = "A circle through three numbered points on its edge, in the order of the clicks" },
+  { name = "Ellipse", keys = "E", text = "Inside a box: when you know the overall size, width by height.", how = "Press at one corner of the box, drag to the opposite corner and release. With Shift width and height stay equal and you get a circle.", after = "Type width and height in millimeters in the panel.", image = "d-tool-ellipse", alt = "An ellipse inside its box: 1 and 2 are the opposite corners, where you press and where you release" },
+  { name = "Ellipse by major-axis endpoints", text = "For a tilted ellipse: you draw the long axis in the direction you want.", how = "In the panel choose the ratio between minor and major axis. Then press at one end of the major axis, drag to the other and release. Shift constrains the angle.", after = "The ratio is chosen before drawing: it holds for every ellipse made with this tool, until you change it.", image = "d-tool-ellipse-axis", alt = "A tilted ellipse with its major axis: 1 and 2 are the two ends of the axis" },
+  { name = "Ellipse by center and axes", text = "When you know the center and the length of both axes.", how = "Three clicks: the center, the end of the first axis, then a point to the side that sets the other axis. Esc cancels the construction in progress.", after = "The result is an ellipse like any other: you move, scale and rotate it.", image = "d-tool-ellipse-center", alt = "An ellipse with its two half-axes: 1 is the center, 2 the end of the first axis, 3 the end of the other" },
+]
+
+[[area.group]]
+id = "lines"
+title = "Lines, arcs and curves"
+cards = true
+text = "For the profiles a shape cannot give you. These tools work by clicks: each click sets a point, and the panel on the right offers the options of the tool and the Apply and Cancel buttons."
+features = [
+  { name = "Line", keys = "L", text = "A segment between two points.", how = "Click the start, click the end. Shift constrains the direction in 45° steps: horizontal, vertical or diagonal.", after = "Double-click the line with the Select tool to reopen it and type the coordinates of its two points.", image = "d-tool-line", alt = "A line on the page: 1 and 2 are the two clicks, start and end" },
+  { name = "Polyline", text = "A chain of straight segments, open or closed: for profiles with sharp corners.", how = "One click per point. A double-click or Enter finishes; C, or the Close path button, closes it on the first point. Shift constrains each stretch in 45° steps.", after = "Double-click to reopen it and correct the coordinates of each point.", image = "d-tool-polyline", alt = "A polyline of four segments: the numbers 1 to 5 are the clicks, in order" },
+  { name = "Arc by three points", text = "A circular arc of which you know the ends and a point it passes through.", how = "Three clicks: the start, a middle point, the end.", after = "Double-click to reopen it and correct the three points.", image = "d-tool-arc-three", alt = "An arc through three points: 1 the start, 2 the middle point, 3 the end" },
+  { name = "Arc from center", text = "An arc of which you know the center: for fillets and sectors.", how = "Three clicks: the center, the start, the end. In the panel choose the Direction, clockwise or counter-clockwise: it decides which way the arc turns.", after = "Double-click to reopen it: the three points and the direction stay editable.", image = "d-tool-arc-center", alt = "An arc with the two radii that bound it: 1 is the center, 2 the start, 3 the end" },
+  { name = "Bézier curve", keys = "B", text = "A free path of nodes and handles: for hand-drawn profiles.", how = "A click makes a sharp node; press and drag to pull the handles out and get a smooth node. A double-click or Enter finishes; C closes the path.", after = "Nodes and handles are refined one by one with the node tool.", image = "d-tool-bezier", alt = "A Bézier curve with four numbered nodes: at nodes 2 and 3 the handles pulled out by dragging" },
+  { name = "B-spline", text = "A smooth curve through every point you give, with no handles to adjust.", how = "One click per point. A double-click or Enter finishes; C closes the curve. With Periodic / closed, in the panel, the curve closes on itself with no corner: it needs at least three points.", after = "Double-click to reopen it and move the points by typing their coordinates.", image = "d-tool-bspline", alt = "A B-spline through five numbered points, in the order of the clicks" },
+]
+
+[[area.group]]
+id = "gestures"
+title = "Common gestures and keys"
+text = "They hold for every drawing tool."
+features = [
+  { name = "Where the tools are", text = "In the left bar each family has a button: Shapes, Circles and ellipses, Lines and polylines, Arcs, Curves. The button opens the column of its tools beside it. Shapes, lines and curves are also in the Draw menu.", image = "d-rail", alt = "The left bar with the Shapes button lit and, beside it, the column of the seven tools of the family" },
+  { name = "Shortcut keys", text = "V Select, R Rectangle, E Ellipse, L Line, B Bézier curve, H Pan, F fits the page to the window. Hold Space to drag the view without changing tool." },
+  { name = "The tool stays active", text = "Once a shape is done you can draw the next one right away. Esc cancels the drawing in progress and returns to Select." },
+  { name = "Shift", text = "On the rectangle and the ellipse it keeps width and height equal. With lines, polylines, polygons and stars it constrains the direction in 45° steps." },
+  { name = "Snap while you draw", text = "Each point snaps to the drawing already there, according to the snap options that are on: endpoints, midpoints, centers, intersections. Holding Ctrl or ⌘ inverts snap for that point: off if it is on, on if it is off." },
+  { name = "Numeric fields", text = "In every field you type the value and press Enter, or use ↑ and ↓: with Shift the step is ten times larger, with Ctrl a tenth." },
+  { name = "Reopening a drawing", text = "A line, a polyline, a polygon, a star, an arc or a curve stay drawings: their points and options come back whenever you want.", how = "Double-click the object with Select, or use “Edit drawing points”: the coordinates of every point appear on the right, to be corrected by typing. Apply, Enter or a click outside confirm; Cancel or Esc leave everything as it was.", image = "d-reopen", alt = "A polyline reopened with a double click: on the right the X and Y coordinates of its five points, with Close path, Cancel and Apply" },
+  { name = "Polyline to curve", text = "“Convert polyline to smooth curve” replaces a polyline made of straight segments only with a curve through the same nodes." },
+  { name = "On the active layer", text = "Every shape is created on the active page and on the active processing layer: it takes its color and its cutting or engraving settings." },
+]
+
+[[area.group]]
+id = "nodes"
+title = "Nodes"
+text = "With Edit nodes you work on the points of any path: move them, add them, remove them, change their type. Select one or more objects and press the second button of the rail: the column of commands opens next to it. Every command has its key: point at a node or a segment and press it. Changes are immediate; Ctrl or ⌘+Z undoes one. Esc stops the gesture in progress, then leaves the command, then leaves the tool."
+image = "node-tool"
+alt = "The Edit nodes tool open on three paths: the column of commands next to the rail, square nodes on the outlines and the handles of the curves"
+cards = true
+features = [
+  { name = "Selecting and moving", text = "Nodes are the small squares on the path, the dots are the handles of the curves. A ring marks the node a closed contour starts from.", how = "Click a node to select it, drag to move it; Shift constrains the drag. Shift-click adds a node to the selection, Ctrl-click adds or removes it. Dragging on empty space opens a selection window: to the right it takes what it contains, to the left also what it crosses. Tab and Shift+Tab go to the next and the previous node.", image = "d-node-select", alt = "The column of node commands and a shape with its nodes: squares on the points, dots on the handles, a ring on the start node" },
+  { name = "Bending a segment", text = "Drag a span and it bends: the handles appear on their own.", how = "With the first command of the column, press on a segment and drag. L straightens the segment you point at, S converts it to a curve.", image = "d-node-bend", alt = "The top side of a shape bent into an arc by dragging it, with the two handles the gesture created" },
+  { name = "Node types", text = "Corner, smooth or symmetric: in a symmetric node the two handles stay opposite and equal.", how = "C makes the node you point at a corner, S makes it smooth. The Selection and actions menu applies Corner, Smooth or Symmetric to all selected nodes; Midpoints, Delete and Split are there too.", after = "From the precise values box, handles can be added, retracted, made independent, smooth or symmetric.", image = "d-node-selection", alt = "The Selection and actions menu: all nodes, inverted selection, by contours, next and previous; Corner, Smooth and Symmetric for the selected nodes; Reverse and Set start for contours" },
+  { name = "Inserting nodes", text = "One more node where you need it, to have a point to move or a corner to create.", how = "I inserts a node at the point of the segment you are pointing at, M at its midpoint. Midpoints, in the Selection and actions menu, does it for every segment leaving the selected nodes.", image = "d-node-insert", alt = "A new node halfway along the top side of the shape" },
+  { name = "Deleting and breaking", text = "Deleting a node reconnects the path between its two neighbors; deleting a segment opens the path. Before you click, the removed spans show in dashed red and the reconnection in blue.", how = "D deletes the node or segment you point at, B breaks the path at that node. Delete or Backspace removes the selected nodes.", image = "d-node-delete", alt = "Preview of a node being deleted: in dashed red the two spans that go away, in blue the span that replaces them" },
+  { name = "Trimming and extending", text = "Remove the span of a segment that the program highlights in red, or lengthen an open end up to another span.", how = "T: point at a segment and click the red preview. E: click an open end, then point at the span that acts as the boundary; the blue segment shows what is added and a click on the boundary confirms it.", image = "d-node-extend", alt = "An open end being extended: the blue segment lengthens it up to the arc chosen as the boundary" },
+  { name = "Joining and closing", text = "Two open ends become a single node, or are connected by a straight segment; an open contour is closed. If the ends belong to two objects, the two become one.", how = "Select the two ends and open Join: choose which object remains, then Connect with a straight segment, Merge at A, Merge at midpoint or Merge at B. Close does the same between the start and the end of every selected open contour.", image = "d-node-join", alt = "The Join selected endpoints box: endpoints A and B with their coordinates, the object that remains and the four ways to join them" },
+  { name = "Precise values", text = "Type the coordinates of the selected node, or an offset in X and Y for all selected nodes. Handles can be typed too, as length and angle.", how = "Select the nodes and open Precise node values: Position or Offset, Incoming handle or Outgoing handle. Enter or a click outside confirms, Esc cancels.", image = "d-node-values", alt = "The Precise node values box with the X and Y coordinates of the selected node and the choice between position, offset and handles" },
+  { name = "Aligning and distributing nodes", text = "The selected nodes align left, center, right, top or bottom, and are distributed at equal spacing in X or in Y: the two outermost nodes stay where they are.", how = "Select at least two nodes to align, three to distribute, and choose from the two menus in the top bar. The reference is the selection or a node you pin.", image = "d-node-align", alt = "Three selected nodes and the Align selected nodes menu: left, center, right, top, bottom, both coordinates" },
+  { name = "Rounding in place", text = "Rounds the corners of the selected nodes without leaving the tool; the drawing shows the result while you type.", how = "Select the corner nodes, press R and type the radius. Enter or a click outside applies, Esc cancels.", image = "d-node-round", alt = "The Round selected corners box with the radius, and the two top corners of the shape already rounded in the preview" },
+  { name = "Start point and direction", text = "In a closed contour you choose which node it starts from: that is where the laser will start. A ring marks it on the drawing.", how = "Select a single node and choose Set start in the Selection and actions menu. Reverse changes the direction of travel of the selected contours." },
+  { name = "Aligning an object to an angle", text = "Straightens a part that was imported crooked.", how = "Press A and point at one of its straight segments: the object rotates to the nearest 45° orientation. A click on the segment applies it." },
+]
+
+[[area.group]]
+id = "precision"
+title = "Precision"
+text = "Positions and sizes are typed in millimeters; snapping and guides help you draw it right the first time."
+image = "measurement"
+alt = "The Measure tool showing the minimum distance between two gear wheels"
+features = [
+  { name = "Numeric values", text = "Position, width and height of the selection are typed in the X, Y, W and H fields of the top bar. The nine dots choose the corner, side or center they refer to; the lock keeps the proportions; the two percentages scale the selection.", image = "d-numeric", alt = "The X, Y, W and H fields of the top bar, the scale percentages, the proportions lock and the nine reference dots" },
+  { name = "Snap", text = "Endpoints, midpoints, centers, intersections, perpendicular, tangent, grid, page edges and page center.", image = "d-snap", alt = "Snap settings: endpoints, centers, midpoints, intersections, object bounds, grid and rotation angles" },
+  { name = "Smart guides", text = "While you move an object, alignments with the edges, centers and nodes of nearby objects appear, along with equal gaps." },
+  { name = "Move artwork", keys = "M", text = "Moves the selection from one point to another, or by an exact distance.", how = "Select the objects and press M. With Two points you pick the start and the end point on the drawing, or type their coordinates; with By distance you type the offset. Create a copy leaves the original where it is; Keep tool active is for several moves in a row.", image = "d-move", alt = "The Move artwork panel: Two points or By distance, the start and end coordinates, Create a copy and Keep tool active" },
+  { name = "Measure", text = "Between two points, of one object, or the minimum distance between two objects: length, area, angle." },
+  { name = "Measuring a side", text = "Hover an outline to read the length of the stretch between two nodes; if it is straight, also its extent in X and Y and its angle.", pending = true, image = "d-side", alt = "One side of a part measured on the sheet: length and angle beside the stretch" },
+  { name = "Grid and rulers", text = "Adjustable grid spacing, rulers in millimeters, zoom and pan." },
+  { name = "Undo and Redo", text = "For every change to the document, including those made by the assistant." },
+]
+
+[[area]]
+slug = "editing"
+menu = "draw"
+scene = "modificare"
+title = "Editing and combining"
+short = "Booleans, offset, arrays, effects"
+summary = "Unite and subtract outlines, create parallel contours, round corners, repeat an element in an array and distort the drawing with effects you can always remove."
+
+[[area.group]]
+id = "combine"
+title = "Combining and trimming"
+text = "Boolean operations work on closed outlines; scissors and trim work on individual segments."
+image = "boolean"
+alt = "Boolean operations on two overlapping outlines: union, difference, intersection and exclusion"
+cards = true
+features = [
+  { name = "Boolean operations", text = "Make one outline out of two or more closed ones: their sum, their difference, the part they share or everything but that.", how = "Select the outlines and choose Object → Geometry → Boolean tools, or an entry of the right-click menu. In the panel pick Union, Difference, Intersection or Exclude; the result shows as a preview. Apply confirms it.", after = "“Keep original artwork” leaves the starting outlines on the sheet. The result is a path like any other, editable with its nodes.", image = "d-boolean-ops", alt = "Boolean tools panel: Union, Difference, Intersection, Exclude and the options to keep the originals" },
+  { name = "Scissors", text = "The “Trim shapes” tool removes, with one click, the span between two crossings.", how = "Pick the scissors in the left bar and hover a path: the span to be removed turns orange. Click to trim, then go on to another path. With Ctrl/⌘ the pieces stay separate, with Shift the removed span is kept. Esc exits.", after = "Each click is a change of its own: Ctrl/⌘+Z brings the span back.", image = "d-scissors", alt = "Scissors: the span of the circle that falls inside the slot is highlighted in orange, ready to be removed" },
+  { name = "Trim contours", text = "Trims one path where others cross it, letting you choose the span before confirming.", how = "Select the path to trim first, then the ones that cut it, and choose Object → Paths → Trim contours… Hover a span, click to keep the choice, then Apply. Esc cancels.", image = "d-trim", alt = "Trim shapes: the span of the slot inside the circle is pinned and the Apply button is active" },
+  { name = "Trim or extend", text = "Brings the end of an open path up to another path, lengthening or shortening it.", how = "Select the open path and the path that acts as boundary, then Object → Paths → Trim / extend to boundary… Choose the endpoint, Start or End: the preview shows the path reaching the boundary. Apply.", image = "d-extend", alt = "Trim or extend: the rod previewed as lengthened to the boundary line, with the choice of endpoint" },
+  { name = "Right-click menu", text = "The commands used most often are one click away from the object.", how = "Right-click an object: Duplicate, Linked clone, Linear array, Deform / effects, Offset, Round corners, the Boolean tools, Trim shapes, Manual bridges and Measure. Greyed entries do not apply to the selection.", image = "d-context", alt = "The right-click menu on a circle, with the available entries and the greyed ones" },
+  { name = "Join paths", text = "Several open paths whose ends coincide become a single path.", how = "Select at least two open paths and choose Object → Paths → Join paths… Check the preview and press Apply." },
+  { name = "Split path", text = "Breaks a path at an exact point.", how = "Select one object and choose Object → Paths → Split path… Click the path where you want it, or adjust “Segment position”, then Apply." },
+  { name = "Convert to path", text = "A shape, a text or a drawing made with a tool becomes a path to edit node by node.", how = "Object → Paths → Convert to editable path. “Convert polyline to smooth curve…” replaces a polyline with a curve through its nodes, after a confirmation.", after = "After the conversion the object no longer reopens the panel of the tool it was made with." },
+]
+
+[[area.group]]
+id = "offset"
+title = "Offset and corners"
+text = "Parallel contours at an exact distance, and four ways to finish a corner: round, chamfer, inverse round and dogbone relief."
+image = "offset"
+alt = "The Offset panel: distance, side and corner style, with the parallel contour previewed on the drawing"
+cards = true
+features = [
+  { name = "Offset", text = "A parallel contour at an exact distance, outside, inside or on both sides.", how = "Select the object and choose Object → Geometry → Offset… Type the Distance, pick the direction (Outward, Inward, Both) and the corner style (Round, Bevel, Miter). Number and Step give several contours at once. Apply.", after = "“Keep original artwork” preserves the starting outline. For a contour that follows the shape when it changes, use the Linked offset.", image = "d-offset-panel", alt = "Offset panel: distance, number and step, direction, corner style and options" },
+  { name = "Round", text = "Rounds only the corners you choose, with an exact radius.", how = "Select the object and choose Object → Geometry → Round corners… Pick the Round shape, type the Radius and tick the corners in the list; All and Clear selection choose them in bulk. Apply.", image = "d-corner-round", alt = "Corners panel with the Round shape, the radius and the list of chosen corners" },
+  { name = "Chamfer", text = "The corner is cut straight, between the two points where a round of the same radius would touch.", how = "In the same panel pick the Chamfer shape; radius and corner list work the same way.", pending = true, image = "d-chamfer", alt = "Corners panel with the Chamfer shape and the corners of the bracket cut straight" },
+  { name = "Inverse round", text = "The arc of the round is flipped and scoops the corner inwards.", how = "In the same panel pick the Inverse round shape.", pending = true, image = "d-corner-inverse", alt = "Corners panel with the Inverse round shape" },
+  { name = "Dogbone", text = "The circular relief that lets a square joint go all the way into the corner.", how = "In the same panel pick the Dogbone shape. It applies only between two straight sides.", pending = true, image = "d-dogbone", alt = "Corners panel with its four shapes, round, chamfer, inverse round and dogbone, and the list of chosen corners" },
+  { name = "Offset presets", text = "The combinations you use often are saved and recalled from the Preset menu at the top of the Offset panel." },
+]
+
+[[area.group]]
+id = "copies"
+title = "Copies and patterns"
+text = "A linked copy follows its original: edit that, and every copy updates. Arrays lay out many of them in rows, in a circle or along a path."
+image = "pattern"
+alt = "The Pattern along path panel: a rosette made by repeating a motif along a circle"
+cards = true
+features = [
+  { name = "Linear array", text = "Rows and columns of copies at a constant pitch.", how = "Select the object and choose Object → Copies and links → Linear array… Type Columns and Rows; between copies you give either the Free space between edges or the Pitch. The copies show in orange as you type. Apply.", after = "The array stays linked: “Edit link…” reopens the panel, and changing the original changes every copy.", image = "d-linear", alt = "Linear array: four columns and two rows of stars previewed, with free space and pitch in the panel" },
+  { name = "Radial array", text = "Copies around a centre, at an angle step.", how = "Object → Copies and links → Radial array… Type the Copies and the Angle step, move the centre with “Centre relative to source” and choose the Start angle. “Rotate copies” turns them around the centre or leaves them upright.", image = "d-radial", alt = "Radial array: six stars around a centre, with copies, angle step and centre in the panel" },
+  { name = "Path array", text = "An object repeated along a line or a curve.", how = "Select the object and choose Object → Copies and links → Path array… In “Choose guide…” pick the curve that acts as guide. Choose Fixed count or Fixed spacing, the start and end offsets, and “Align to tangent” to turn the copies along the curve.", after = "“Reverse path” starts from the other end; the Extra translation moves the copies away from the guide.", image = "d-path-array", alt = "Path array: six stars laid along a curve and turned to follow its tangent" },
+  { name = "Linked offset", text = "A parallel contour that updates when the shape changes.", how = "Object → Copies and links → Linked offset… Type the Distance; the Step gives several contours. Choose the Corners and, for an open path, “Close open path”.", image = "d-linked-offset", alt = "Linked offset: a rounded contour 2 mm around a star" },
+  { name = "Blend", text = "Generates the in-between shapes from one outline to another.", how = "Select two shapes and choose Object → Geometry → Interpolate between two shapes. Type how many “Intermediate shapes” you want. The two shapes need the same number of contours, all open or all closed.", pending = true, image = "d-blend", alt = "Five in-between shapes generated from a circle to a star" },
+  { name = "Pattern along path", text = "A motif repeated and bent to follow the curve, like a frieze.", how = "Select the motif and the path and choose Object → Geometry → Pattern along path. Choose the layout (Fill the path, Single copy, Original size), the gap between copies and the distance from the path. “Swap pattern and path” exchanges the roles.", pending = true },
+  { name = "Linked clone", text = "A single copy that follows every change to the shape of its original, keeping its own position and rotation.", how = "Object → Copies and links → Linked clone…, or right-click. Give the offset of the result and press Apply." },
+  { name = "Edit link", text = "Reopens the panel of a linked copy to change its values.", how = "Select a linked result and choose “Edit link…”. “Select original” takes you to the source, “Select guide” to the guide." },
+  { name = "Make independent", text = "Detaches the copies from the original, when they have to become drawings of their own.", how = "Select the linked result and choose “Make independent”. It is a single change: one Undo takes it back.", after = "A linked result cannot change shape on its own: to use nodes or scissors on a copy, make it independent first." },
+  { name = "Duplicate", text = "A plain copy, with no link to the original.", keys = "Ctrl/⌘+D" },
+]
+
+[[area.group]]
+id = "effects"
+title = "Effects and distortions"
+text = "Effects are applied in sequence on top of the drawing without touching the original: each step can be changed, switched off or removed."
+image = "effects-gallery"
+alt = "The effects gallery: scale and skew, perspective, envelopes, bends, simplify, grid, roughen, woven knot, mirror, rotated copies, living hinge"
+cards = true
+features = [
+  { name = "Envelopes", text = "The drawing fills a four-corner frame, or one whose edges are bent by handles.", how = "In the gallery pick “Four-corner envelope” or “Curved envelope” and drag the handles on the sheet. The ready-made shapes (arc, wave, fan, bulge, pinch) start from an envelope already set up.", image = "d-envelope", alt = "Curved envelope on a petal of the rosette, with handles on its edge and the options of the effect" },
+  { name = "16-point grid", text = "Distorts freely by moving the points of a 4 × 4 grid.", how = "Drag the handles on the sheet: the corner ones move the vertices, the others bend the sides and the inside. The coordinates of the 16 points can also be typed.", pending = true, image = "d-lattice", alt = "A rectangle distorted by the 16-point grid, with its handles to drag" },
+  { name = "Simplify", text = "Reduces the nodes while staying within the deviation you choose.", how = "Type the maximum deviation and the angle beyond which a corner must be kept. The original drawing stays: a span changes only if its nodes decrease.", pending = true, image = "d-simplify", alt = "The Simplify effect on a star, with maximum deviation and corners to keep" },
+  { name = "Roughen", text = "Breaks the outline and moves its nodes at random, for an irregular edge.", how = "Set the node step and the maximum displacement; “Variant” changes the random drawing, “Smooth curves” softens it.", pending = true, image = "d-roughen", alt = "A circle whose outline the Roughen effect has made irregular" },
+  { name = "Woven knot", text = "At every crossing it breaks the stroke that passes underneath, for woven motifs.", how = "It needs a drawing that crosses itself. Type the width of the gap; “Swap over and under” exchanges the passes.", pending = true, image = "d-knot", alt = "Woven knot: overlapping stars with the stroke broken where it passes underneath" },
+  { name = "Mirror", text = "Adds the reflection of the drawing across an axis.", how = "Drag the centre of the axis or its end on the sheet, or type position and angle. “Keep the original” keeps the starting drawing too.", pending = true, image = "d-mirror", alt = "A petal reflected across an axis, with the position and angle of the axis in the panel" },
+  { name = "Rotated copies", text = "Repeats the drawing around a centre, like a rosette.", how = "Type the number of copies and the angle between them, or “Spread over a full turn”. “Mirror every other copy” alternates reflections.", pending = true, image = "d-rotate-copies", alt = "Rotated copies: a petal repeated around a centre" },
+  { name = "Living hinge", text = "Adds the staggered cuts that make a rigid panel bend.", how = "It needs a closed outline. Set the cut length, the bridge between two cuts, the distance between rows and the direction. The values have to be tried on the material.", pending = true, image = "d-hinge", alt = "A rectangular panel with the staggered cuts of a living hinge" },
+  { name = "The effect sequence", text = "Effects add up one after the other, up to 64, and their order matters.", how = "Select one vector object and choose Object → Geometry → Deform / effects… “Add effect” opens the gallery. In the sequence you drag an effect to move it (Alt+Up and Alt+Down from the keyboard), switch it off with its checkbox or remove it. Apply confirms.", after = "The starting drawing stays intact: reopen the panel to change a value; “Show original” displays it under the result." },
+  { name = "Scale, skew, perspective", text = "Transformations with exact values, or by moving the four corners as in a perspective view.", how = "“Affine / shear” has the scale, shear and move fields in X and Y. “Perspective” puts a handle on each corner." },
+  { name = "Bends", text = "Wraps the drawing on an arc or makes it follow an open curve.", how = "“Circular bend” asks for radius, start angle and sweep. “Bend along open guide” follows a smooth, continuous curve: corners and cusps are refused without touching the original." },
+  { name = "Create independent contours", text = "Turns the result of an effect into a real path, editable with its nodes.", how = "In the Effects panel press “Create independent contours” once the preview is valid. The object carrying the effect stays as it is." },
+]
+
+[[area.group]]
+id = "arrange"
+title = "Transforming and arranging"
+text = "Move, scale, rotate, align and distribute, with the handles or by typing values."
+image = "arrangement"
+alt = "The Align and distribute panel: alignment, distribution, exact spacing and matching sizes"
+cards = true
+features = [
+  { name = "Position and size", text = "The fields at the top show the position and size of the selection, and change them.", how = "Type X, Y, width and height in millimetres, or a scale percentage. The padlock locks the proportions. The nine-point grid picks the reference: the corner, side or centre that stays still.", image = "d-transform", alt = "The X, Y, width, height and percentage fields, with the proportion padlock and the reference grid" },
+  { name = "Align and distribute", text = "Lines objects up and evens out their distances.", how = "Select at least two objects and open “Align and distribute”. The reference is the selection bounds, the Page or an object you choose. Six buttons align edges and centres; Distribute works on centres or with equal gaps and needs at least three objects.", after = "“Move selection as a block” takes the whole selection to the reference without changing its inner arrangement.", image = "d-align", alt = "Align and distribute panel: reference, horizontal and vertical alignment, distribution by centres or equal gaps" },
+  { name = "Exact spacing", text = "An exact distance between objects, row by row.", how = "Type the horizontal or vertical gap in millimetres and press the button beside it. In each row the leftmost object stays still, in each column the topmost. “Single line” puts every object in one line.", pending = true, image = "d-gap", alt = "Exact spacing: a distance in millimeters between objects, horizontal and vertical" },
+  { name = "Match dimensions", text = "The same width or the same height for all the chosen objects.", how = "Select the model object first, then the others, and press one of the two buttons at the bottom of the panel." },
+  { name = "Handles", text = "Drag a handle to scale the selection: the opposite side stays still.", how = "“Rotate with handles”, in the Object menu, adds rotation by hand. Right-click the rotation centre to move or reset it." },
+  { name = "Rotate and mirror", text = "90° turns and reflections with one command; any other angle by typing it.", how = "Object → Transform: Rotate 90° clockwise or counterclockwise, Mirror horizontally or vertically. The rotation button in the top bar takes an angle, absolute or relative, and 15° steps." },
+  { name = "Moving with the arrows", text = "Each press moves the selection by 1 mm.", keys = "← → ↑ ↓", how = "With Shift the step becomes 10 mm, with Ctrl 0.1 mm." },
+  { name = "Groups", text = "Several objects move and transform as one.", how = "Object → Arrange → Group selection; “Ungroup selection” removes one level and keeps nested groups. “Enter group” lets you edit a single element." },
+  { name = "Cut, copy, paste", text = "The clipboard takes objects from one Page to another.", keys = "Ctrl/⌘+X · C · V", how = "Besides objects copied in the program, Paste accepts an image, SVG text or SVG, PDF, PNG and JPEG files copied from the system." },
+  { name = "Select all", text = "Picks every object of the active Page; dragging a box on the sheet picks the ones it wholly contains.", keys = "Ctrl/⌘+A" },
+]
+
+[[area]]
+slug = "text-and-symbols"
+menu = "draw"
+scene = "testo-e-simboli"
+title = "Text, codes and symbols"
+short = "Lettering, batches from CSV, QR, icons"
+summary = "Text to engrave or cut, batches of name tags from a list of data, QR codes and barcodes, ready-made symbols."
+
+[[area.group]]
+id = "text"
+title = "Text"
+text = "Type straight onto the sheet: text stays editable until you convert it to a path."
+image = "text"
+alt = "The Text panel: font, height, spacing, bend and alignment"
+cards = true
+features = [
+  { name = "Typing on the sheet", text = "Pick the Text tool, click the sheet and type: the letters appear where they will stay.", keys = "Cmd/Ctrl+Enter · Esc", how = "“Create text…”, then a click on the sheet. Type there or in the Text box of the panel; Enter starts a new line.", after = "Text stays text: “Edit text” reopens the same panel with everything as it was." },
+  { name = "Your computer’s fonts", text = "The installed fonts, with bold, italic and uppercase.", how = "On the “Normal” tab choose Font and Style; the three buttons beside them give Bold, Italic and Uppercase.", after = "When the font lacks the requested style the panel says so instead of faking it." },
+  { name = "Single-line fonts", text = "The laser follows one line per letter instead of its outline, so engraving text takes far less time.", how = "The “Single line” tab of the same panel.", after = "These fonts have one style and no outlines to weld: both options switch off." },
+  { name = "Browse fonts", text = "A list previewing your own text, search by name, and loading fonts from a file.", how = "“Browse fonts…”: search, tick “Only fonts compatible with the current text”, load a file with “Load font…”, confirm with “Use this font”.", after = "The preview gives the size in millimetres and the characters the font lacks. The drawing changes only when you confirm the text panel.", image = "d-fonts", alt = "Browse fonts window: the list previewing the text and the outline of the chosen font" },
+  { name = "Size and alignment", text = "Letter height in millimetres, line height, spacing, horizontal and vertical alignment.", how = "The “Height”, “Line height” and “Horizontal spacing” fields; “Fit” sets the line height to that of the text, accents and descenders included.", after = "When the text grows larger than the page the panel warns that it will run past the edges." },
+  { name = "Circular bend", text = "Bends the text into an arc with a single value in degrees.", how = "The “Circular bend” field of the Text panel.", after = "The letters follow the arc and keep their own curves. It works on a single line." },
+  { name = "Text on a path", text = "The text follows a line or a curve you have drawn.", how = "Select one text and one path, then “Text on path…”: alignment at Start, Center or End, start offset, baseline offset, extra spacing, “Reverse path”.", after = "The source path stays as it is. “Detach from path” recreates the straight text.", image = "d-text-path", alt = "Text on path panel: the straight text and, previewed, the same text along a curve" },
+  { name = "Weld overlapping outlines", text = "Letters that touch become one outline: once cut, the word stays in one piece.", how = "The “Weld overlapping outlines” box at the bottom of the Text panel.", after = "The font itself is not altered: untick the box and the letters are separate again." },
+  { name = "Text presets", text = "Font, sizes and alignment saved under a name, recalled for the next piece of text.", how = "The “Preset” menu at the top of the panel: “Save as…”, then update, rename, duplicate, delete; import from and export to a file carry them to another computer.", after = "Until you pick a preset the menu shows the custom entry.", image = "d-text-presets", alt = "The Preset menu of the Text panel open, with the entries to save, rename, import and export" },
+]
+
+[[area.group]]
+id = "series"
+title = "Serial text"
+text = "Set up one tag as a template, import a list and get one tag per row, already laid out on the pages."
+cards = true
+features = [
+  { name = "Starting from one tag", text = "Prepare a single piece, with its text and, if you like, a frame and icons: the series repeats it, changing the text.", how = "Select the text and the objects that belong in every copy, then “Serial text…”. Four tabs: Data, Template, Layout, Review.", after = "Each value replaces the whole text: no placeholders needed. On the right the preview shows the item of the chosen row.", image = "d-series", alt = "Serial text window, Data tab: three rows of values and the preview of the second row’s item" },
+  { name = "Typing the data", text = "Values are typed into a table, one row per piece.", how = "“Data” tab: type in the blank row and another one appears. “Fields…” adds columns, the “Include” tick leaves a row out without deleting it.", after = "Completely empty rows produce no copies." },
+  { name = "Importing CSV or TSV", text = "The list comes from a spreadsheet exported as text.", how = "“Add or import values…” → “Import CSV / TSV…”: choose the separator (comma, semicolon, tab) and the encoding, then check the field mapping.", after = "The original data stays available in the project. When the file cannot be read, the message says to check file, encoding and separator." },
+  { name = "Serial numbers", text = "A generated numbering instead of a hand-typed list.", how = "In “Add or import values…”, the number sequence: Start, Step, Count, Digits, Prefix and Suffix.", after = "The numbers fill the chosen field, one row each." },
+  { name = "Quantity", text = "A column of the list says how many copies to make of each row.", how = "The “Quantity” box on the Data tab.", after = "The review summary counts included rows, copies and pages." },
+  { name = "Long text", text = "Decide what happens when a name is longer than the space.", how = "“Template” tab, text options: “Keep size”, “Wrap” or “Reduce to fit”, with the area’s width and height, minimum text height and maximum lines.", after = "A value that does not fit the limits stops the series and names the row and the object to fix." },
+  { name = "Layout", text = "One page per piece, or several pieces in a grid on the same page.", how = "“Layout” tab: “One Page per item” or “Matrix on Pages” with columns, rows, gaps, margin and filling order.", after = "The whole grid must fit the page: gaps and margins never shrink the artwork." },
+  { name = "Review and creation", text = "Before creating the copies the app checks the whole series, not just the sample.", how = "“Check complete series”, then “Create N copies”. “Save model only” keeps template and data in the project without creating anything.", after = "The generated pages are added, the starting artwork stays, and a single Undo removes everything.", image = "d-series-check", alt = "Review tab of Serial text: rows, copies and pages counted, and the page preview with three tags" },
+  { name = "Updating a series", text = "When the data changes, you see what will change before the existing copies are touched.", how = "“Review series update…” lists added, removed, changed and unchanged items.", after = "For each copy you edited by hand you choose: replace it with the generated version, or keep it and unlink it from the series." },
+]
+
+[[area.group]]
+id = "codes"
+title = "Codes"
+text = "QR codes and barcodes generated at the size you need, ready to engrave."
+image = "qr"
+alt = "The QR / Barcode panel: content, width, error correction and quiet zone"
+cards = true
+features = [
+  { name = "QR code", text = "A QR code at the size you need, from the text or address you type.", how = "Code tool, a click on the sheet: Content, Error correction from Low (L) to High (H), Version, Quiet zone, and the size given as Overall width or Module width.", after = "Below the fields you read the final size, the module side in millimetres and the QR version." },
+  { name = "Barcode", text = "Code 128, for serial numbers and labels.", how = "The same panel, with “Bar height” and the module width.", after = "It is previewed on the sheet while you change the values.", image = "d-barcode", alt = "A barcode placed on a tag" },
+  { name = "Readable caption", text = "Under the code you can put the content in plain text, or a caption of your own.", how = "The “Human-readable caption” box: “Use encoded content” or “Caption text”, with “Text height”.", after = "The caption uses a vector font shipped with the app, the same on every computer." },
+  { name = "Already on a fill layer", text = "The code is created ready to engrave, with no extra steps.", how = "The “Fill layer” menu: one of the job’s Fill layers, or “New Fill layer”.", after = "On confirmation a line says which layer it went to." },
+  { name = "Code presets", text = "Sizes and options saved under a name, to make the same code on another piece.", how = "The “Preset” menu at the top of the panel: save as, update, rename, duplicate, delete, import and export.", after = "Code presets are kept apart from text presets.", image = "d-code-presets", alt = "The Preset menu of the QR / Barcode panel open, with a QR code previewed on the sheet" },
+]
+
+[[area.group]]
+id = "symbols"
+title = "Symbols"
+text = "Ready-made shapes and icons, searched by name and dropped onto the sheet."
+image = "symbols"
+alt = "The Symbols window with the collection that ships with the app"
+cards = true
+features = [
+  { name = "Built-in collection", text = "Ten basic shapes ship with the app: arrow, lightning, cross, diamond, hexagon, ring, star, tag and more.", how = "The “Symbols” window: the “SparkLine Originals” collection is in the list on the left.", after = "Nothing needs downloading." },
+  { name = "Searching", text = "Find an icon by name across every installed collection, or in just one.", how = "The search field and “Search”; “Selected collection only” narrows it to the highlighted collection.", after = "Search uses the original English names and runs on your computer, with no online request." },
+  { name = "Inserting", text = "The symbol lands on the sheet as an editable path.", keys = "Esc", how = "Pick the symbol and press “Insert”; then move it and click where it belongs. Esc cancels.", after = "It goes on a Line layer and must sit wholly inside the page: when either is missing, the app says so." },
+  { name = "Icon libraries", text = "More icon collections are added, updated and removed from the same window.", how = "“Manage libraries…”: for each library the number of icons, the licence and the size, with “Add”, “Update” and “Remove”.", after = "An installed library stays available offline." },
+  { name = "Your own SVG files", text = "A drawing of yours becomes a symbol to reuse.", how = "“Manage libraries…”, then “Import SVG…”.", after = "When the file holds no usable vector geometry, the import reports it instead of inserting an empty symbol." },
+]
+
+[[area]]
+slug = "images"
+menu = "draw"
+scene = "immagini"
+title = "Images"
+short = "Photos to engrave, tracing"
+summary = "Photos and drawings prepared for engraving, or traced into paths to cut."
+
+[[area.group]]
+id = "adjust"
+title = "Adjusting"
+text = "Adjust brightness, contrast and threshold and see right away how the image will engrave."
+image = "image"
+alt = "The Image panel with brightness, contrast, gamma, threshold and dithering"
+features = [
+  { name = "Tones", text = "Brightness, contrast, gamma, threshold and invert." },
+  { name = "Comparison", text = "View the original, the result or the two side by side." },
+  { name = "Crop and orientation", text = "Crop in pixels, flip and rotate." },
+]
+
+[[area.group]]
+id = "dithering"
+title = "Dithering"
+text = "A laser cannot make gray: it is either on or off. Dithering turns shades into dots that are closer together or farther apart."
+features = [
+  { name = "Four methods", text = "Floyd–Steinberg, Atkinson, Stucki and ordered 4 × 4." },
+  { name = "Image layer", text = "Line interval, overscan at the sides and bidirectional scanning.", image = "d-layer-image", alt = "Settings of an Image layer: speed, power, line interval, tones and dithering" },
+  { name = "Test cards", text = "Try grayscale, dithering and interval on your material with the calibration tests." },
+]
+
+[[area.group]]
+id = "vectorize"
+title = "Tracing"
+text = "From an image to paths, to cut or line-engrave what used to be a picture made of pixels."
+features = [
+  { name = "Outlines", text = "The edge of the dark areas, with smooth curves, pixel corners or polygons." },
+  { name = "Centerline", text = "For line art: a single line down the middle of each stroke." },
+  { name = "Colored regions", text = "Reduces the image to a few colors, which you can correct; each color becomes a layer." },
+  { name = "Borders traced once", text = "Where two colors meet, the border is traced only once, so the laser does not pass over it twice." },
+]
+
+[[area]]
+slug = "files"
+menu = "draw"
+scene = "importare"
+title = "Opening, importing, exporting"
+short = "LightBurn, SVG, PDF, G-code"
+summary = "Opens LightBurn projects, imports SVG, PDF and images, exports G-code, SVG and PDF. Every import lists what came in and what was left out."
+
+[[area.group]]
+id = "projects"
+title = "Projects"
+text = "A project is one .spark file: it holds one or more Jobs, each with its pages. The “Jobs and pages” page explains how they work."
+features = [
+  { name = "Jobs and pages", text = "Several Jobs and several pages in the same project: arrange, duplicate and rename them." },
+  { name = "LightBurn projects", text = "Opens .lbrn and .lbrn2 files; anything that is not handled is reported on opening." },
+  { name = ".spark format", text = "Projects are saved as .spark. Those from earlier versions are converted with “Save as”." },
+  { name = "Crash recovery", text = "After an unexpected quit you can recover what you were doing, or discard it." },
+]
+
+[[area.group]]
+id = "import"
+title = "Importing"
+text = "Before it enters the drawing, a file goes through a review window: you see what is coming in and map its colors to layers."
+image = "import-svg"
+alt = "Reviewing an SVG import: missing fonts, unsupported effects, colors to map to layers"
+features = [
+  { name = "SVG", text = "Map the file’s colors to cut layers and choose whether to keep its page." },
+  { name = "PDF", text = "Choose the pages and import the vector paths." },
+  { name = "Images", text = "PNG and JPG land on the sheet ready to be adjusted and engraved." },
+  { name = "SVG gradients", text = "A shape filled with a gradient comes in as an image of the shape, to engrave like any other image; the outline drawn in the file stays a vector.", pending = true },
+  { name = "Paste from other programs", text = "An image, an SVG drawing or files copied elsewhere are pasted onto the active page, where the pointer is, with the same checks as an import.", pending = true },
+  { name = "Outlines from FreeCAD", text = "The 2D outlines of an .FCStd file, without modifying the source project." },
+  { name = "Import report", text = "Missing fonts, unsupported effects and elements left out are listed. The scale never changes without notice." },
+]
+
+[[area.group]]
+id = "export"
+title = "Exporting"
+text = "G-code for the machine; SVG and PDF for other programs."
+features = [
+  { name = "G-code", text = "The same toolpath you see in the preview, written to a file." },
+  { name = "SVG", text = "The active page, with its groups and drawing order." },
+  { name = "PDF", text = "The selection, one page, one job or the whole project.", image = "d-export-pdf", alt = "Export PDF: selection, active page, active job or the whole project" },
+  { name = "Preview picture", text = "A picture of the planned job, to attach or archive." },
+]
+
+# --------------------------------------------------------------- Generate
+
+[[area]]
+slug = "boxes"
+menu = "make"
+scene = "scatole"
+title = "Boxes and cartons"
+short = "Joints, compartments, lids, cartons"
+summary = "Finger-jointed boxes with compartments and lids, and folding cartons: enter the dimensions and get the parts to cut."
+
+[[area.group]]
+id = "box"
+title = "Finger-jointed box"
+text = "Enter the dimensions and the real thickness of the material: the panels come out with fingers and fit clearance already worked out."
+image = "box-3d"
+alt = "The Box Designer: dimensions on the left, the assembled box in three dimensions on the right"
+features = [
+  { name = "Dimensions", text = "Inner or outer; or give the size of the compartments and the box is sized to match." },
+  { name = "Joints", text = "Fingers calculated on the real thickness, with the fit clearance you choose." },
+  { name = "Sloped rim", text = "The front lower than the back, for display stands and trays.", image = "d-box-slope", alt = "3D view of a box with its front lower than its back, and its compartments" },
+  { name = "Tilted floor", text = "The floor rises toward the back, while walls and dividers stay vertical." },
+  { name = "Oversize panels", text = "A panel larger than the sheet is split into parts to join." },
+  { name = "Holes and slots", text = "Openings and slots in the panels." },
+]
+
+[[area.group]]
+id = "compartments"
+title = "Compartments and lids"
+text = "The inside is laid out in plan view by dragging the dividers; the lid comes in six styles."
+image = "box-lid"
+alt = "The Lid tab with the six lid styles and the compartment plan"
+features = [
+  { name = "Compartments", text = "A grid of dividers you drag; every cell shows its size." },
+  { name = "Six lids", text = "Drop-on, cap, raised on supports, rimmed, tabbed, or an inner panel resting on the dividers." },
+  { name = "Handles", text = "Rounded, trapezoidal, double-curve or knob." },
+]
+
+[[area.group]]
+id = "views"
+title = "Views and assembly"
+text = "Before cutting, look at the box assembled in 3D and laid flat."
+features = [
+  { name = "3D view", text = "The assembled box, with see-through walls and a lid you can lift." },
+  { name = "2D parts and joints", text = "The parts laid flat and a close-up of every joint, full screen if you like.", image = "d-box-pieces", alt = "The parts of a box laid flat, each with its code" },
+  { name = "Part codes", text = "Every part carries a code; you can add the references on the parts and an assembly page." },
+  { name = "Joint test piece", text = "A small sample to find the right clearance before cutting the whole box." },
+  { name = "Straight to nesting", text = "The generated parts go directly to nesting on the sheet." },
+]
+
+[[area.group]]
+id = "cartons"
+title = "Folding cartons"
+text = "Tuck-end cartons and shipping boxes in paperboard and corrugated board, with cuts and creases on separate layers."
+image = "carton"
+alt = "A paperboard carton in the folded view, halfway closed"
+features = [
+  { name = "Six models", text = "Two tuck-end cartons, a sleeve and three shipping boxes (the FEFCO 0201, 0200 and 0203 packaging styles)." },
+  { name = "Folded view", text = "A slider takes the carton from the flat sheet to the closed box." },
+  { name = "Creases", text = "Light engraving or perforation, on a layer of their own with its own power." },
+  { name = "Suggested values", text = "Tabs and flaps proposed for the type of board." },
+]
+
+[[area.group]]
+id = "presets"
+title = "Presets and history"
+text = "The settings of a box that worked can be saved and reused."
+features = [
+  { name = "Presets", text = "Save the settings under a name, export them and import them from a file." },
+  { name = "History", text = "Recently generated boxes are kept in a list.", image = "d-box-history", alt = "List of the latest generated boxes, with date, sizes and compartments" },
+]
+
+[[area]]
+slug = "nesting"
+menu = "make"
+scene = "nesting"
+title = "Nesting"
+short = "Less material, shared cuts"
+summary = "Lays the parts out on the sheet by their true shape and butts straight edges together: a shared edge is cut once per pass."
+
+[[area.group]]
+id = "layout"
+title = "Layout"
+text = "Pick the parts and how many copies you need: the app works out how to fit them on the sheet."
+image = "nesting"
+alt = "The Nesting window: settings on the left, the proposed layout of an alphabet of letters on the right"
+features = [
+  { name = "Irregular outlines", text = "Each part is placed by its true shape, not by its bounding rectangle." },
+  { name = "Goal", text = "Ask for the least material, or for as many shared cuts as possible." },
+  { name = "Rotations", text = "None, or in steps of 90, 45 or 15 degrees." },
+  { name = "Distances", text = "Gap between parts and margin from the edge of the page." },
+  { name = "Quantity", text = "Number of copies per part or per group." },
+  { name = "Fill sheet", text = "As many copies as fit on the page.", image = "d-nesting-fill", alt = "Fill sheet on three letters: twelve copies of each in the layout preview" },
+]
+
+[[area.group]]
+id = "shared-cuts"
+title = "Concavities and shared cuts"
+text = "Using concavities saves material; sharing cuts saves machine time."
+features = [
+  { name = "Parts in concavities", text = "One outline tucks into the concavities of another, instead of sitting beside it." },
+  { name = "Shared cuts", text = "The straight edges of two parts are butted together: the shared edge is cut once per pass." },
+  { name = "Saving estimate", text = "Millimeters of shared cut and time saved, shown before you apply." },
+  { name = "Parts in holes", text = "Small parts are placed inside the holes of large ones." },
+  { name = "Inner objects", text = "Holes and engravings inside a part move with it." },
+]
+
+[[area.group]]
+id = "review"
+title = "Review"
+text = "The layout is a proposal: you look at it, and apply it only if it is right."
+features = [
+  { name = "Verified proposals", text = "Before showing a layout, the app checks it again with a separate calculation." },
+  { name = "Search with a limit", text = "Set the maximum search time, and stop it sooner if you like." },
+  { name = "More pages", text = "When one sheet is not enough, new pages are added; the originals stay where they are." },
+  { name = "Unplaced parts", text = "Whatever does not fit is listed separately." },
+  { name = "Keep-out zones", text = "Exclude the parts of the sheet that are already used or flawed." },
+]
+
+# -------------------------------------------------------------------- Cut
+
+[[area]]
+slug = "processing"
+menu = "cut"
+scene = "lavorazione"
+title = "Preparing the job"
+short = "Layers, materials, preview, tests"
+summary = "Speed, power and passes for each layer, saved materials, path order and a preview that shows what the machine will do."
+
+[[area.group]]
+id = "layers"
+title = "Layers and stages"
+text = "Each color of the drawing is a layer with its own cut settings: for example, red objects are cut and blue ones are engraved."
+image = "layer-fill"
+alt = "The settings of a fill layer: speed, power, line interval and direction"
+cards = true
+features = [
+  { name = "One color, one layer", text = "An object’s color says which processing it belongs to: change the color and you change the processing.", how = "Select the objects and click a color in the palette at the bottom: it becomes the active color and the selected objects move to that layer. With nothing selected, the chosen color is the one of the next objects you draw.", image = "d-layer-palette", alt = "The color palette below the sheet, with the layers in use highlighted" },
+  { name = "Layer panel", text = "Every layer of the job in one table, with the values that matter at a glance.", how = "Each row shows color, mode, speed and power. The two checkboxes decide whether the layer is processed (“Processing output”) and whether it is visible on the sheet (“Show artwork”, which does not change the output). Below the table you adjust Speed, Power, Passes and Interval of the selected layer.", after = "The arrows on the right move the layer in the processing order; the bin deletes a layer that holds no objects.", image = "d-layer-panel", alt = "The Preparation panel: four layers with mode, speed and power, and the fields of the selected layer" },
+  { name = "Three modes", text = "Line to cut or score an outline, fill to engrave a surface, image for photos.", how = "Pick the mode from the menu in the layer’s row: Line, Fill or Image." },
+  { name = "Speed, power, passes", text = "Each stage has its own values; global passes repeat all the stages of the layer.", how = "Right-click the layer’s row → “Edit layers…” opens the “Cut Settings Editor”: the layers on the left; on the right the name, “Global passes” and, for each stage, Mode, Speed, Power and Passes. Apply confirms, Cancel leaves everything as it was." },
+  { name = "Several stages", text = "The same layer can engrave and then cut, in ordered stages.", how = "In the Cut Settings Editor the “+” next to the tabs adds a stage. The gear on the tab duplicates, deletes or moves it; tabs can also be dragged into a new order. “Output” switches a stage off without deleting it." },
+  { name = "Fill", text = "In rows or in concentric outlines, with angle, cross hatch and rows in both directions.", how = "In a fill stage choose the Pattern, Scan or Offset, then the line interval and the angle. “Cross hatch” repeats the rows at ninety degrees, “Bidirectional” engraves on the way out and on the way back, “Overscan” lets the head turn around outside the engraved zone." },
+  { name = "Outlines that touch", text = "In row fill an object whose outlines touch or overlap, such as a flower with its petals joined at the centre, is engraved by the layer’s fill rule.", how = "The rule is chosen in the fill stage: “Even / odd” or “Non-zero winding”.", pending = true },
+  { name = "Copy the settings", text = "A layer’s settings can be copied to another one, with no retyping.", how = "Right-click the layer’s row → “Copy processing settings”; then right-click the destination layer → “Paste processing settings”." },
+  { name = "Reference layers", text = "A reference layer shows its objects on the sheet but never sends them to the machine: use it for footprints, jigs and notes." },
+  { name = "Starting values", text = "The settings each color gets in new projects are decided once.", how = "Settings → “Layer defaults” lists the starting values for Line, Fill and Image. From the layer editor, the Preset menu offers “Make Default”, “Make Default for All” and “Reset to Default”.", image = "d-layer-defaults", alt = "Layer defaults: speed, power, passes and interval for line, fill and image" },
+]
+
+[[area.group]]
+id = "materials"
+title = "Materials and recipes"
+text = "The settings that work on a material are saved under its name and thickness."
+cards = true
+features = [
+  { name = "Material library", text = "Material, thickness and recipe, with search.", how = "In the Preparation panel open the “Materials” tab: choose the Library and search by material, thickness or recipe name. Recipes are grouped by material and thickness.", after = "“Manage materials…” creates, renames and deletes libraries and sets the reference machine of each.", image = "d-materials", alt = "The Materials tab: the Atelier library, one recipe selected and the Apply and Apply & Link buttons" },
+  { name = "Recipes", text = "Save a layer’s settings and apply them again; if you later change the recipe, the layers that use it say so.", how = "To save: “Manage materials…” → “Save from layer…”, then name, material and thickness. To use: select the recipe, choose the Destination and press “Apply”, which copies the values, or “Apply & Link”, which keeps the tie to the recipe.", after = "A linked layer shows its state: current, locally modified or with an update available. “Refresh” takes the recipe’s values again, “Unlink” drops the tie." },
+  { name = "Import and export", text = "Libraries travel between computers, with a check for conflicts.", how = "In “Manage materials…” use “Export…” to save a library to a file and “Import…” to read one. Before importing you review the content: as a new library or merged into the selected one and, for recipes with the same name, “Keep existing”, “Replace” or “Keep both”." },
+]
+
+[[area.group]]
+id = "cutting"
+title = "Cutting details"
+text = "The adjustments that decide whether a part comes out to size, stays in place and shows no mark where the cut began."
+cards = true
+features = [
+  { name = "Kerf offset", text = "Shifts the path to allow for the width of the beam, so the part comes out at the drawn size.", how = "In the Cut Settings Editor, in the Line stage, type the value in “Kerf offset”. The right value for your material is measured with the “Kerf” card of Tests and calibration.", image = "d-layer-line", alt = "Settings of a Line layer: kerf offset, lead in, lead out, overcut, perforation and tabs" },
+  { name = "Lead in and lead out", text = "The laser starts and stops off the outline, leaving no mark on the part.", how = "In the Line stage set the length of “Lead in” and “Lead out” in millimetres; at zero the cut starts right on the outline.", image = "d-layer-cut-options", alt = "The cut options of a Line stage: lead in, lead out, overcut, perforation and tabs" },
+  { name = "Overcut", text = "The cut continues past the closing point, so the outline comes away clean.", how = "In the Line stage type in “Overcut” how many millimetres the cut should run past its starting point." },
+  { name = "Perforation", text = "Cut and skip: a dashed line, for folds and tear-offs.", how = "Tick “Perforation mode” in the Line stage and set “Cut” and “Skip”." },
+  { name = "Tabs", text = "Short uncut spans that hold the part in the sheet, with their own width and power.", how = "In the Line stage choose “Tabs / Bridges”: Disabled, Automatic or Manual. With automatic ones you say how many and how wide; “Bridge power” is the power used along the bridge." },
+  { name = "Manual bridges", text = "Place the bridges by hand, where the part really needs holding.", how = "Select the path and choose Object → Paths → Manual bridges…, or the same entry of the right-click menu. Click the outline to add an anchor, click near a marker to remove it; “Clear anchors” deletes them all. Apply confirms.", after = "The anchors apply when the layer’s tabs are set to “Manual”.", image = "d-bridges", alt = "Manual bridges: two anchors marked in orange on the outline of a slot" },
+]
+
+[[area.group]]
+id = "order"
+title = "Path order"
+text = "The app decides the cutting order: less travel, and holes before the part comes loose from the sheet."
+image = "optimization"
+alt = "The path optimization panel: shared cuts, order of execution and the result in millimeters"
+cards = true
+features = [
+  { name = "Path optimization", text = "One panel to decide the cutting order, with the result worked out before you apply it.", how = "Press “Optimization…” in the Machine panel. Tick “Optimize path order” and choose the preferences: the result at the bottom updates with each choice. “Apply to current Job” confirms, Cancel leaves the order as it was.", after = "The order of layers, repeats, stages and passes stays fixed: optimization reorders the paths inside them.", image = "d-optimization-options", alt = "Path optimization: shared edges, order of execution, travel and entry into contours" },
+  { name = "Inner shapes first", text = "Holes are cut before the outline that contains them.", how = "Tick “Cut inner shapes first”. If a cut-out would come loose before a cut inside it, the Preview says so." },
+  { name = "Less travel", text = "Reduces the moves with the laser off and the changes of direction.", how = "“Reduce travel moves” shortens the idle moves, “Reduce direction changes” makes them more regular. “Direction order” makes the job proceed from one side of the sheet to the other." },
+  { name = "Shared cuts", text = "Edges shared by two parts are cut once per pass.", how = "Tick “Cut shared edges once per pass” and, if the parts do not meet exactly, raise the “Adjacency tolerance”. It works on closed Line jobs that are compatible with each other." },
+  { name = "Groups and priorities", text = "The order can follow the groups of the drawing or a priority given to the objects.", how = "“Prefer group continuity” finishes one group before moving to the next. “Use object priorities” runs the objects with the higher value first." },
+  { name = "Entry point", text = "The app chooses where each closed outline starts, and which way round it goes.", how = "Open “Entry into contours”: “Choose best starting point”, “Choose best direction”, “Prefer corners” to hide the start in a corner, and the preference for entries that reduce reversals." },
+  { name = "The result in numbers", text = "Millimetres of cut and of travel, before and after optimization.", how = "“Draft result” shows cut and travel before and after, the millimetres removed by shared edges and the number of motions.", image = "d-optimization-result", alt = "Draft result: cut and travel before and after, with the millimetres removed" },
+]
+
+[[area.group]]
+id = "preview"
+title = "Preview"
+text = "Play the job back before it runs. The preview shows the same toolpath that is exported as G-code or run on the machine."
+image = "preview"
+alt = "The Preview: laser path, travel moves, time per layer and the playback bar"
+cards = true
+features = [
+  { name = "Playback", text = "Forwards, backwards, at variable speed or one motion at a time.", how = "Press “Preview” in the Machine panel. “Play” runs the job through time; the Position slider goes to any instant and “Playback speed” speeds it up. The double arrows jump to the start of the previous or next motion, the barred ones to the beginning and the end.", after = "Above the slider you read whether the laser is on or off at that point and which pass is running. A click on the drawing jumps to the instant the machine passes there.", image = "d-preview-playback", alt = "The Preview playback bar: position in time, transport controls and speed" },
+  { name = "Travel moves", text = "Moves with the laser off are drawn and counted.", how = "Dashed lines are the idle moves. The “Travel” row of the list gives their time and length; its checkbox hides them from the drawing." },
+  { name = "Layers and estimated time", text = "Time and millimetres for each layer, and the total for the job.", how = "On the right each layer has its time and its length; below, “Estimated time” and the total millimetres of cut. The checkboxes hide a layer from the drawing without changing the processing.", after = "The time does not include machine acceleration: the real job takes a little longer.", image = "d-preview-totals", alt = "The Preview’s list of layers with times and lengths, the total and the choice of colors" },
+  { name = "Power view", text = "Colors follow the layers, or shades follow the power.", how = "Under “View” choose Colors: “Layer” or “Power”. It is a display only: the prepared power does not change.", image = "d-preview-power", alt = "The Preview with shades by power, at the end of the job" },
+  { name = "Save the image", text = "The preview can be saved as an image, with the colors, layers and travel moves you are looking at.", how = "The two buttons at the top right of the drawing: “Fit view” brings the whole job back into the window, “Save image…” writes it to a file." },
+  { name = "Errors that say where", text = "When a job cannot be prepared, the notice names the layer or object in the way and, where it can, what to do.", how = "If some objects have no processing, the notice offers “Select unassigned artwork”: it selects them, you choose the layer and try the Preview again.", pending = true },
+  { name = "Export G-code", text = "Straight from the preview, with nothing recomputed.", how = "“Export G-code…” opens the summary: machine profile, work area and the identity of the plan. “Choose file and export…” writes the file.", after = "With no device selected the export uses a generic GRBL profile with the area equal to the page, and says so." },
+]
+
+[[area.group]]
+id = "tests"
+title = "Test and calibration"
+text = "Ready-to-cut test cards, to find the right values for your material and your machine."
+image = "calibration"
+alt = "Test and calibration: a grid of samples with power across the columns and speed down the rows"
+cards = true
+features = [
+  { name = "Material", text = "Grids of speed, power, passes and interval, for engraving and for cutting.", how = "Open “Tests and calibration” from the last button of the left bar. In the Test tab choose the “Test type” and what varies across Columns and Rows, with minimum, maximum and count; “Use explicit value lists” takes hand-typed values separated by semicolons. The preview updates; Apply puts the card on one or more pages.", after = "Each sample is a layer with its own values, ready for Preview and processing like any drawing.", image = "d-calibration-sample", alt = "Preview of a test card: a grid of squares at different speeds and powers" },
+  { name = "Fixed settings", text = "The values that do not change from one sample to the next are typed once.", how = "In the “Processing” tab you set interval, angle, overscan, passes and bidirectional scan. Fields the test’s axes are already varying are greyed out.", image = "d-calibration-processing", alt = "Tests and calibration, Processing tab: the fixed settings next to the preview of the grid" },
+  { name = "Sample and labels", text = "Sample size, gap, headers and grid are set separately.", how = "In the “Sample” tab choose the size and gap of the samples, the page margin, the height, speed and power of the labels, and the language of the lettering." },
+  { name = "Test presets", text = "A configured test card is saved under a name and recalled when a new material arrives.", how = "The “Preset” menu at the top right: “Save as…”, “Update preset”, Rename, Duplicate, Delete, and “Import from file…” and “Export to file…” to hand it to another computer.", image = "d-calibration-presets", alt = "The Preset menu of Tests and calibration: save, update, import and export" },
+  { name = "Fit and dimensions", text = "Kerf, fit between two parts, smallest detail, dimensions, cut taper.", how = "Choose the “Fit and dimensions” family and the test type. After cutting, with the saved card open, “Results…” next to the title records for each sample the outcome, notes and the measurements of plug and opening, from which the app derives the kerf." },
+  { name = "Diagnostics", text = "Focus, scan alignment, overscan, repeatability, uniformity.", how = "Choose the “Diagnostics” family and the test type: each card isolates one fault of the machine, so you can tell what to adjust." },
+  { name = "Image", text = "Grayscale, dithering and line interval.", how = "In the Material family choose Grayscale, Dither or Image interval as the test type." },
+  { name = "From test card to recipe", text = "The sample that worked becomes a recipe in the material library.", how = "In “Results…” pick the sample and “Save as recipe…”: name, destination library, a new one if you like, and confirm. The test stays unchanged." },
+]
+
+[[area]]
+slug = "machine"
+menu = "cut"
+scene = "macchina"
+title = "Machine"
+short = "GRBL, frame, run"
+summary = "Connection to GRBL controllers, jogging, framing and running the job, with no separate G-code sender needed."
+
+[[area.group]]
+id = "devices"
+title = "Devices and connection"
+text = "A guided setup in three steps: connection, machine, check."
+image = "devices"
+alt = "Configure device, Machine step: work area, homing and axis orientation"
+cards = true
+features = [
+  { name = "Controllers", text = "Profiles for GRBL 1.1h, grblHAL and FluidNC, connected to the USB serial port.", how = "Open “Devices…” from the Machine menu, or “Manage devices…” in the Connection tab, and create a device. In the first step you name it and choose the serial port and the controller: Automatic recognises it on connection. Leave the DTR/RTS lines active, except for boards that restart when the port opens.", image = "d-device-connection", alt = "Device setup, first step: serial port, controller, baud rate and DTR/RTS lines" },
+  { name = "Area and axes", text = "Work area, automatic homing or a manual origin, axis orientation.", how = "In the second step type the width and height of the work area and choose how the machine finds its reference: automatic homing, a known reference set by hand, or no homing with a manual origin. “Where is X0 Y0?” names the physical corner of the zero." },
+  { name = "Review before saving", text = "The last step sums the device up, and saving it moves nothing.", how = "The third step lists port, controller, work area, positioning, homing, axis orientation and power range. “Save device” stores it; “Back” returns to correct it.", after = "Saving does not connect, home, move, unlock or fire the laser.", image = "d-device-review", alt = "Device setup, third step: the summary to review before saving" },
+  { name = "Connection", text = "The machine connects only when you ask.", how = "In the Connection tab of the Machine panel choose device and port, then press “Connect”. The status at the top says where it stands: opening, reading settings, checking state, then “Connected · ready”. “Disconnect” closes the port.", after = "The choice of device and port is remembered, but the connection never starts by itself.", image = "d-connection", alt = "The Connection tab connected to the simulator: status, port, recognised firmware and the Console, Macros and Diagnostics buttons" },
+  { name = "Controller check", text = "On connection it checks firmware, laser mode and minimum power.", how = "There is nothing to do: the check starts with the connection. If the controller does not come up ready, “Check again” reads it again without closing the port." },
+  { name = "Diagnostics", text = "What the app has read from the controller, in one window.", how = "“Diagnostics” in the Connection tab shows device, firmware, work and machine position, offset, power range, laser mode, homing and report units.", after = "“Record the next connection handshake” keeps the opening exchange in memory, to attach to a report: it adds no commands.", image = "d-diagnostics", alt = "The Diagnostics window on the simulator: firmware, positions, power range and modes" },
+  { name = "Connection errors explained", text = "Port not found, access denied, controller not answering: the message says which one it is.", how = "“Details” next to the status opens the cause and the protocol evidence. “Connection test…”, among the options next to Connect, checks the port and reports on it.", pending = true },
+  { name = "Built-in simulator", text = "A simulated GRBL controller, to try the app without connecting the machine.", how = "Among the options next to Connect choose “Connect to simulator”. Position, jogging, console and processing answer as with a machine, with no serial port opened." },
+]
+
+[[area.group]]
+id = "position"
+title = "Position and movement"
+text = "Jogging, work zero, saved positions and head parking."
+image = "parking"
+alt = "The Head parking window: the point, and when to go there"
+cards = true
+features = [
+  { name = "Jogging", text = "Arrows with an adjustable step, from a thousandth of a millimeter to a hundred.", how = "In the Position tab the four arrows move the head by one “Step” at the given “Speed”. With Shift the step counts ten times, with Ctrl a tenth. “Current” shows the position read from the controller.", image = "d-jog", alt = "The Position tab on the simulator: current position, Go to, saved positions, arrows, step and speed" },
+  { name = "Go to a coordinate", text = "The head goes to a point typed as numbers.", how = "Type X and Y next to “Go to” and press “Go”." },
+  { name = "Homing and work zero", text = "Homing the machine, and the origin the job starts from.", how = "The house button in the middle of the arrows starts homing. “Set origin…” makes the current position the work zero, “Clear origin…” removes it; both ask for confirmation." },
+  { name = "Saved positions", text = "Named points, to recall when you need them.", how = "Pick a point from the “Saved positions” menu to go there. “Manage…” opens the list: give a name, type X and Y or use “Save current” to take the head’s position.", after = "Positions belong to the device: change machine and they change with it.", image = "d-positions", alt = "Saved positions: three named points with their X and Y coordinates" },
+  { name = "Head parking", text = "One point per machine where the head goes with the laser off: at the end of a job, after a homing you asked for, or with “Go to parking”.", how = "“Parking” in the Position tab opens the window: choose the point, among Zero, Center, Opposite or “Use the current position”, and when to go there. In the Processing tab “Park at the end of the job” turns it on for the job.", pending = true },
+  { name = "Head and selection", text = "Move the head to an object in the drawing, or move the object to where the head is.", how = "With an object selected, “Move Laser to Selection” takes the head to the chosen reference point of the object; “Move Selection to Laser Position” does the opposite, without moving the machine." },
+]
+
+[[area.group]]
+id = "run"
+title = "Frame and run"
+text = "First check where the job will land on the material, then start it and follow it as it runs."
+image = "live"
+alt = "The “Live job” window halfway through a job: the strokes already done in full color, times, layers and the hold and stop controls"
+cards = true
+features = [
+  { name = "The Processing tab", text = "Preview, frame and start sit in one place, in the order you use them.", how = "With the machine connected and ready: “Preview” prepares and shows the job, “Frame” checks where it lands, “Start” runs it. Below you choose where it starts and what to process.", image = "d-run", alt = "The Processing tab on the simulator: Preview, Frame, Start, Hold, Stop, starting point and job origin" },
+  { name = "Frame", text = "The head traces the bounds of the job with the laser off, or at low power.", how = "Once the Preview is made, “Frame” opens the placement: the drawing with its bounding rectangle and its enclosing outline, and the position of the head. Set the speed and press “Rectangular Frame” or “Enclosing Frame”. “Move head” first takes it to a point chosen with a click or with X and Y.", after = "“Laser at low power” traces the frame with a visible beam, at 5% at most, after a separate confirmation.", image = "d-frame", alt = "Frame placement: the job with its bounding rectangle, its enclosing outline and the position of the head" },
+  { name = "Where it starts", text = "From the work zero or the current position; choose which of the nine points of the bounds sits on the origin.", how = "“Start from” picks the reference; the nine circles of “Job origin” say which point of the bounds falls on that reference, from the corners to the center." },
+  { name = "Selection only", text = "You can run just the selected objects.", how = "Select the objects and tick “Cut selected artwork only” before the Preview." },
+  { name = "Start, hold, stop", text = "With resume, and recovery after an interruption.", how = "“Start” sends the job the Preview verified. “Hold” suspends it and becomes “Resume”; “Stop” ends it and rechecks the controller’s state before going back to “Ready”." },
+  { name = "Progress", text = "While a job runs, the status line shows the percentage and the time left, worked out from the job’s times and not from the number of lines.", pending = true },
+  { name = "Live job", text = "The drawing of the job with the strokes already done in full color and the position of the head; times, layers and passes in the same window.", how = "While a job runs the Preview button becomes “Live”. On the right you read time elapsed, time left and expected finish time, programmed speed and power, meters engraved and travelled, and the state of each layer. “Follow the head” keeps the view on the point being worked; Hold and Stop are at the bottom.", after = "The strokes in full color are the ones the controller has acknowledged.", pending = true, image = "d-live-side", alt = "Live job, right column: times, speed and power, meters done and the state of the layers" },
+  { name = "Alarms and interruptions", text = "The controller’s alarm codes come with an explanation, and an interruption leaves a report.", how = "“Details” next to the status shows the last interruption: last phase observed, lines sent and acknowledged, original cause. “Copy report” puts it on the clipboard.", after = "Acknowledged lines say what the controller received, not what was engraved: look at the part." },
+]
+
+[[area.group]]
+id = "console"
+title = "Console and G-code"
+text = "For those who want to talk to the controller directly."
+image = "machine"
+alt = "The Machine panel connected to the simulator: status, console, macros and diagnostics"
+cards = true
+features = [
+  { name = "Console", text = "Read-only queries to the controller, with replies you can copy.", how = "“Console” in the Connection tab. The buttons send the most used queries: Position, Firmware, Settings, Modes, Offsets, Startup; or type the query and press “Send query”. “Copy console” puts the replies on the clipboard, “Clear” removes them.", after = "The console sends no motion commands: jogging and macros are there for those.", image = "d-console", alt = "The Console on the simulator: the query buttons and the controller’s reply" },
+  { name = "Macros", text = "Command sequences saved under a name; those that move the machine ask for confirmation.", how = "“Macros” in the Connection tab: give a name, type the commands and press “Save new macro”. Commands are checked on saving; a refused macro says why. “Run…” starts it, “Load” puts it back in the fields to edit.", image = "d-macros", alt = "Macros window: name, verified commands and the macros already saved" },
+  { name = "External G-code", text = "A file generated by another program is read and checked command by command before it runs.", how = "Choose the file: “Review external G-code” reads every command and shows motion and processing bounds, feed, power and dwells. Only then does “Run reviewed G-code” send it.", after = "If the file changes on disk during the review, it has to be reviewed again." },
+]
+
+# -------------------------------------------------------------- Assistant
+
+[[area]]
+slug = "assistant"
+menu = "ai"
+scene = "assistente"
+title = "AI assistant"
+short = "Chat on the drawing, with the service you choose"
+summary = "An optional panel that reads the drawing and runs the app’s own commands. It works with the service you choose, and the app is complete without it."
+
+[[area.group]]
+id = "chat"
+title = "Chat on the drawing"
+text = "Describe a change in plain language. The assistant carries it out with the app’s commands: you see it on the sheet and undo it like one of your own."
+image = "chat"
+alt = "A request to the assistant and its result: “Welcome” centered on the top tag, with the command to undo the change"
+features = [
+  { name = "Changes in plain language", text = "“Write Welcome in the middle of the top tag”: the assistant does it, you check." },
+  { name = "Same Undo", text = "It runs the same commands you would; one Undo takes its change back." },
+  { name = "Context", text = "It reads the drawing, the current selection, the pages and the layers." },
+  { name = "Attachments", text = "Images, SVG files, CSV or TSV data to use as reference." },
+  { name = "Dictation", text = "Speak instead of typing, where the system allows it." },
+]
+
+[[area.group]]
+id = "tasks"
+title = "Tasks and automations"
+text = "For a job in several steps the assistant states its plan and follows it, stopping where your review is needed."
+features = [
+  { name = "Task plan", text = "Every step has a status: to do, in progress, awaiting your review, applied." },
+  { name = "Resuming", text = "If you stop halfway, it picks up from the drawing as it is at that moment." },
+  { name = "Automations", text = "A request that worked can be saved under a name and run again." },
+  { name = "Scripts", text = "For calculations it uses Python scripts, run by an interpreter that ships with the app, in a separate process." },
+  { name = "Always stoppable", text = "A request can be canceled while it is running." },
+]
+
+[[area.group]]
+id = "connections"
+title = "Connections and privacy"
+text = "SparkLine Studio does not bundle an AI service: you connect the one you already use, and you pay whatever that service charges."
+image = "settings-ai"
+alt = "Settings, AI tab: list of connections, model and connection test"
+features = [
+  { name = "Your own API key", text = "For services compatible with the OpenAI or Anthropic APIs: enter the address and the key, which stays on your computer." },
+  { name = "Or a CLI", text = "Codex CLI or Claude CLI, if you already installed and set them up: it uses their sign-in, with no keys." },
+  { name = "Several connections", text = "Keep several, choose a default and test it with one button." },
+  { name = "Model and reasoning", text = "Choose the model among those detected, and the reasoning effort." },
+  { name = "Explicit consent", text = "The app asks you before sending the conversation to the service." },
+  { name = "History", text = "Conversations stay on your computer and can be deleted whenever you like." },
+  { name = "Errors explained", text = "Quota exceeded, model unavailable, no network: the message says which one it is and offers to retry." },
+]

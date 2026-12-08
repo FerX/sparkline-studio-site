@@ -1,0 +1,740 @@
+#!/usr/bin/env python3
+"""Build the SparkLine Studio presentation site into public.
+
+Standard library only. Content lives in content/<lang>/*.toml; styles,
+scripts and images in static/. The scripts only animate: every word a visitor
+reads comes from the content files, passed to them as a JSON block. Every internal link is relative, so the result works at a
+domain root and under a GitHub Pages project path alike.
+
+    python3 build.py            build
+    python3 build.py --serve    build, then serve on http://localhost:4173
+    python3 build.py --pending  build, then list the functions marked pending
+"""
+
+from __future__ import annotations
+
+import functools
+import hashlib
+import html
+import http.server
+import json
+import re
+import shutil
+import struct
+import sys
+import tomllib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "public"
+# The application revision the pages name: APP_REVISION is updated at each release.
+REVISION = (ROOT / "APP_REVISION").read_text("utf-8").strip()
+# The first language is served at the site root, the others under /<lang>/.
+# Adding a language takes a content/<lang>/ folder and its screenshots.
+LANGS = ["it", "en"]
+PORT = 4173
+# Public address of the site, without a trailing slash: when set, every page
+# declares its canonical address and its translations with absolute links.
+SITE_URL = ""
+# Screenshots live in static/img/screens/<lang>/<theme>/; each page declares
+# the real size of the picture it shows, read from the file.
+THEMES = ("dark", "light")
+
+e = html.escape
+
+
+def load(lang: str, name: str) -> dict:
+    return tomllib.loads((ROOT / "content" / lang / f"{name}.toml").read_text("utf-8"))
+
+
+def jpeg_size(path: Path) -> tuple[int, int]:
+    """Width and height of a JPEG, from its frame header."""
+    raw = path.read_bytes()
+    at = 2
+    while at < len(raw):
+        marker, length = raw[at + 1], struct.unpack(">H", raw[at + 2:at + 4])[0]
+        if marker in (0xC0, 0xC1, 0xC2):
+            height, width = struct.unpack(">HH", raw[at + 5:at + 9])
+            return width, height
+        at += 2 + length
+    raise ValueError(f"{path}: not a JPEG with a frame header")
+
+
+@functools.cache
+def stamped(path: str) -> str:
+    """A file under site/ with a mark of its contents, so that a browser never
+    shows an old style sheet, script or screenshot after the site changes."""
+    mark = hashlib.sha1((ROOT / path).read_bytes()).hexdigest()[:8]
+    return f"{path}?v={mark}"
+
+
+def data(strings: dict) -> str:
+    """Translated strings for the page scripts, as an inert JSON block."""
+    text = json.dumps(strings, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script id="strings" type="application/json">{text}</script>'
+
+
+THEME = (
+    '<script>document.documentElement.classList.add("js");'
+    'try{var t=localStorage.getItem("theme");'
+    'if(t)document.documentElement.dataset.theme=t}catch(e){}</script>'
+)
+THEME_ICON = (
+    '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">'
+    '<circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+    '<path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>'
+)
+
+
+class Site:
+    def __init__(self, lang: str) -> None:
+        self.lang = lang
+        self.t = load(lang, "site")
+        self.areas = load(lang, "areas")["area"]
+        self.base = "" if lang == LANGS[0] else f"{lang}/"
+        self.pages: dict[str, str] = {}
+        # Every language, this one included; filled in by build().
+        self.sites: list[Site] = [self]
+
+    # -- paths ------------------------------------------------------------
+
+    def path(self, key: str, slug: str = "") -> str:
+        """Output directory of a page, relative to OUT, with a trailing slash."""
+        if key == "home":
+            return self.base
+        directory = f"{self.base}{self.t['paths'][key]}/"
+        return f"{directory}{slug}/" if slug else directory
+
+    @staticmethod
+    def root(here: str) -> str:
+        return "../" * here.count("/") or "./"
+
+    def link(self, here: str, key: str, slug: str = "") -> str:
+        return self.root(here) + self.path(key, slug)
+
+    def page(self, key: str, area: int = -1) -> str:
+        """Path of a page named without words: areas go by position, not by slug."""
+        return self.path(key, self.areas[area]["slug"] if area >= 0 else "")
+
+    def languages(self, here: str, key: str, area: int) -> tuple[str, str, str]:
+        """The same page in the other languages: head links, then the switch of
+        the top bar (short) and the one of the footer (spelled out)."""
+        head, switch, named = "", "", ""
+        if SITE_URL:
+            head += f'<link rel="canonical" href="{SITE_URL}/{self.page(key, area)}">\n'
+        for site in self.sites:
+            target = site.page(key, area)
+            url = f"{SITE_URL}/{target}" if SITE_URL else self.root(here) + target
+            head += f'<link rel="alternate" hreflang="{site.lang}" href="{url}">\n'
+            if site is not self:
+                link = f'href="{self.root(here) + target}" hreflang="{site.lang}" lang="{site.lang}"'
+                switch += f'<a class="lang" {link} title="{e(site.t["language"])}">{site.lang.upper()}</a>'
+                named += f'<li><a class="chip small" {link}>{e(site.t["language"])}</a></li>'
+        return head, switch, named
+
+    # -- shared layout ----------------------------------------------------
+
+    def url(self, here: str, target: str) -> str:
+        """A link written in the content files: @name is one of the site's own
+        addresses, @name#part a place in that page, @file:path a file of the
+        repository as GitHub shows it; anything else is taken as it is."""
+        t = self.t
+        if target.startswith("@file:"):
+            return f'{t["source_url"]}/blob/main/{target[6:]}'
+        named = {
+            "@source": t["source_url"], "@releases": t["releases_url"], "@issues": t["issues_url"],
+            "@download": self.link(here, "download"), "@features": self.link(here, "features"),
+            "@status": self.link(here, "status"),
+        }
+        name, mark, part = target.partition("#")
+        if name in named:
+            return named[name] + mark + part
+        return target
+
+    def buttons(self, here: str, items: list[dict], main: bool = True) -> str:
+        """A row of buttons from the content files. In a main row the first one
+        is the action of the page; the others are small. A button that leaves the
+        site, or that leads further down the same page, says so with its arrow."""
+        links = ""
+        for i, b in enumerate(items):
+            target = self.url(here, b["href"])
+            kind = (" primary" if i == 0 and main else "") + (" small" if not main else "")
+            kind += " out" if target.startswith("http") else " down" if target.startswith("#") else ""
+            links += f'<a class="button{kind}" href="{e(target)}">{e(b["label"])}</a>'
+        return f'<p class="actions">{links}</p>'
+
+    def tour(self) -> list[tuple[str, int]]:
+        """Every page in reading order: home, the areas, the project, download.
+        A visitor who keeps pressing the button at the foot of a page sees them all."""
+        areas = [("features", index) for index in range(len(self.areas))]
+        return [("home", -1), *areas, ("status", -1), ("download", -1)]
+
+    def pager(self, here: str, key: str, area: int = -1) -> str:
+        """The foot of a page: where it stands in the tour, the way on and the way back."""
+        t, n = self.t, self.t["nav"]
+        stops = self.tour()
+        at = stops.index((key, area))
+
+        def turn(index: int, way: str, label: str) -> str:
+            """A pager button: what it does in small type, the name of the page
+            and, on the way forward, what the page is about."""
+            stop, number = stops[index]
+            if number >= 0:
+                a = self.areas[number]
+                name, about, url = a["title"], a["short"], self.link(here, "features", a["slug"])
+            elif stop == "home":
+                name, about, url = n["home"], "", self.link(here, "home")
+            else:
+                name, about, url = t[stop]["title"], t[stop]["short"], self.link(here, stop)
+            more = f"<em>{e(about)}</em>" if about and way == "go" else ""
+            return (
+                f'<a class="button turn {way}" href="{url}"><small>{e(label)}</small>'
+                f"<span>{e(name)}</span>{more}</a>"
+            )
+
+        back = turn(at - 1, "back", n["tour_previous"]) if at else ""
+        # After the last page the way on leads back to the start.
+        on = turn(at + 1, "go", n["tour_next"]) if at + 1 < len(stops) else turn(0, "go", n["tour_restart"])
+        count = n["tour_count"].replace("{n}", str(at + 1)).replace("{total}", str(len(stops)))
+        return (
+            f'<nav class="pager" aria-label="{e(n["tour_label"])}">'
+            f'<p class="fine pager-count">{e(count)}</p>{back}{on}</nav>'
+        )
+
+    def menubar(self, here: str, active: str) -> str:
+        """Top bar: one drop-down per menu, listing its areas and their groups."""
+        t, current = self.t, ' aria-current="page"'
+        items = []
+        for menu in t["menu"]:
+            areas = [a for a in self.areas if a["menu"] == menu["key"]]
+            on = any(a["slug"] == active for a in areas)
+            if len(areas) == 1:
+                slug = areas[0]["slug"]
+                items.append(
+                    f'<a class="item" href="{self.link(here, "features", slug)}"'
+                    f'{current if on else ""}>{e(menu["title"])}</a>'
+                )
+                continue
+            columns = ""
+            for a in areas:
+                url = self.link(here, "features", a["slug"])
+                groups = "".join(
+                    f'<li><a class="chip small" href="{url}#{g["id"]}">{e(g["title"])}</a></li>'
+                    for g in a["group"]
+                )
+                columns += (
+                    f'<div class="col"><a class="button entry" href="{url}"'
+                    f'{current if a["slug"] == active else ""}>'
+                    f'<strong>{e(a["title"])}</strong><small>{e(a["short"])}</small></a>'
+                    f'<ul class="groups">{groups}</ul></div>'
+                )
+            items.append(
+                f'<div class="menu"><button type="button" class="item{" on" if on else ""}" '
+                f'aria-expanded="false">{e(menu["title"])}</button>'
+                f'<div class="panel"><p class="panel-lead"><span>{e(menu["lead"])}</span>'
+                f'<a class="chip small go" href="{self.link(here, "features")}">{e(t["nav"]["all"])}</a></p>'
+                f'<div class="cols">{columns}</div></div></div>'
+            )
+        items.append(
+            f'<a class="item" href="{self.link(here, "status")}"{current if active == "status" else ""}>'
+            f"{e(t['nav']['status'])}</a>"
+        )
+        # On a wide screen Download is the button at the end of the bar.
+        items.append(
+            f'<a class="item narrow" href="{self.link(here, "download")}"'
+            f'{current if active == "download" else ""}>{e(t["nav"]["download"])}</a>'
+        )
+        return "".join(items)
+
+    def footer(self, here: str, active: str, languages: str) -> str:
+        """Bottom of every page: the same destinations as the top bar, as buttons."""
+        t = self.t
+        f = t["footer"]
+
+        def chip(label: str, url: str, on: bool = False, kind: str = "") -> str:
+            kind += " out" if url.startswith("http") else ""
+            mark = ' aria-current="page"' if on else ""
+            return f'<li><a class="chip small{kind}" href="{e(url)}"{mark}>{e(label)}</a></li>'
+
+        areas = "".join(
+            chip(a["title"], self.link(here, "features", a["slug"]), a["slug"] == active) for a in self.areas
+        ) + chip(t["nav"]["all"], self.link(here, "features"), active == "features", " go")
+        project = (
+            chip(t["nav"]["download"], self.link(here, "download"), active == "download")
+            + chip(t["nav"]["status_long"], self.link(here, "status"), active == "status")
+            + chip(f["source"], t["source_url"])
+            + chip(f["issues"], t["issues_url"])
+        )
+        return f"""<footer class="foot">
+<div class="foot-in">
+<div class="foot-brand">
+<a class="brand" href="{self.link(here, 'home')}"><img src="{self.root(here)}static/img/icon.png" width="26" height="26" alt="">{e(t['name'])}</a>
+<p>{e(f['line'])}</p>
+<p class="fine">{e(f['revision'].replace('{revision}', REVISION))}</p>
+</div>
+<nav aria-label="{e(t['nav']['features'])}"><h2>{e(t['nav']['features'])}</h2><ul>{areas}</ul></nav>
+<nav aria-label="{e(f['project'])}"><h2>{e(f['project'])}</h2><ul>{project}</ul>
+<h2>{e(f['language'])}</h2><ul>{languages}</ul></nav>
+</div>
+</footer>"""
+
+    def layout(
+        self,
+        here: str,
+        title: str,
+        description: str,
+        body: str,
+        active: str,
+        scripts: tuple[str, ...] = (),
+        strings: dict | None = None,
+        area: int = -1,
+    ) -> None:
+        """The frame around every page: top bar with the menus, page, footer."""
+        t, root = self.t, self.root(here)
+        key = "features" if area >= 0 else "home" if active == "missing" else active
+        alternates, switch, named = self.languages(here, key, area)
+        full_title = title if active == "home" else f"{title} · {t['name']}"
+        tags = "".join(
+            f'<script src="{root}{stamped("static/" + name)}"></script>\n' for name in ("chrome.js", *scripts)
+        )
+        # A preview picture needs an absolute address: only with a public one.
+        card = (
+            f'<meta property="og:image" content="{SITE_URL}/static/img/screens/{self.lang}/light/main.jpg">\n'
+            if SITE_URL else ""
+        )
+        base = f'<base href="{SITE_URL}/">\n' if SITE_URL and active == "missing" else ""
+        name = "404.html" if active == "missing" else here + "index.html"
+        self.pages[name] = f"""<!doctype html>
+<html lang="{self.lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{base}<title>{e(full_title)}</title>
+<meta name="description" content="{e(description)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{e(full_title)}">
+<meta property="og:description" content="{e(description)}">
+{card}{alternates if active != "missing" else ""}<link rel="icon" href="{root}static/img/icon.png">
+{THEME}
+<link rel="stylesheet" href="{root}{stamped('static/style.css')}">
+</head>
+<body>
+<a class="skip" href="#main">{e(t['skip'])}</a>
+<header class="top">
+<a class="brand" href="{self.link(here, 'home')}"><img src="{root}static/img/icon.png" width="26" height="26" alt="">{e(t['name'])}</a>
+<button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menubar">{e(t['nav']['open'])}</button>
+<nav class="menubar" id="menubar" aria-label="{e(t['nav']['label'])}">{self.menubar(here, active)}</nav>
+{switch}<button type="button" class="theme" id="theme" aria-label="{e(t['nav']['theme'])}" title="{e(t['nav']['theme'])}">{THEME_ICON}</button>
+<a class="button primary small wide-only" href="{self.link(here, 'download')}">{e(t['nav']['download'])}</a>
+</header>
+<main id="main">
+{body}
+</main>
+{self.footer(here, active, named)}
+<dialog class="lightbox" id="lightbox" aria-label="{e(t['features']['zoom'])}"><form method="dialog"><button class="close" aria-label="{e(t['nav']['close'])}">×</button></form><img alt=""></dialog>
+{data(strings) if strings else ''}
+{tags}</body>
+</html>
+"""
+
+    def overview(self, here: str) -> str:
+        """Every area with its groups, gathered by menu: the whole program at a glance."""
+        blocks, f = "", self.t["features"]
+        for menu in self.t["menu"]:
+            cards = ""
+            for a in self.areas:
+                if a["menu"] != menu["key"]:
+                    continue
+                url = self.link(here, "features", a["slug"])
+                groups = "".join(
+                    f'<li><a class="chip small" href="{url}#{g["id"]}">{e(g["title"])}</a></li>'
+                    for g in a["group"]
+                )
+                # The button names its page for a screen reader; its hit area is the whole card.
+                cards += (
+                    f'<article class="card"><h3>{e(a["title"])}</h3>'
+                    f'<p>{e(a["summary"])}</p><ul class="groups">{groups}</ul>'
+                    f'<a class="button small go card-go" href="{url}" '
+                    f'aria-label="{e(f["open"])}: {e(a["title"])}">{e(f["open"])}</a></article>'
+                )
+            blocks += (
+                f'<div class="family"><p class="layer">{e(menu["title"])} '
+                f'<span>— {e(menu["lead"])}</span></p><div class="cards">{cards}</div></div>'
+            )
+        return blocks
+
+    def shot(self, here: str, name: str, alt: str, caption: str = "", eager: bool = False,
+             small: bool = False) -> str:
+        """A real screenshot of the application; a click enlarges it in the page,
+        and a small button in its corner says so. A small one is the picture of a
+        single function, shown in a fixed frame beside its description.
+
+        One picture per site theme; the style sheet shows the one in use and the
+        browser never fetches the other, because a hidden lazy image is not loaded.
+        """
+        pictures, wide = "", False
+        for theme in THEMES:
+            path = f"static/img/screens/{self.lang}/{theme}/{name}.jpg"
+            width, height = jpeg_size(ROOT / path)
+            # A small picture fills a 3:2 frame from its top; a strip wider than
+            # the frame keeps its own shape instead of losing its sides.
+            wide = small and width > height * 1.55
+            src = self.root(here) + stamped(path)
+            # Only the dark picture can be eager: it is the one shown before the
+            # script has read the visitor's choice of theme.
+            loading = "" if eager and theme == THEMES[0] else ' loading="lazy"'
+            pictures += (
+                f'<a class="{theme}" href="{src}" title="{e(self.t["features"]["zoom"])}">'
+                f'<img src="{src}" width="{width}" height="{height}" alt="{e(alt)}"{loading}>'
+                f'<span class="chip small zoom" aria-hidden="true">'
+                f'{"" if small else e(self.t["features"]["zoom_short"])}</span></a>'
+            )
+        note = f'<figcaption aria-hidden="true">{e(caption)}</figcaption>' if caption else ""
+        kind = " thumb wide" if wide else " thumb" if small else ""
+        return f'<figure class="shot{kind}">{pictures}{note}</figure>'
+
+    @staticmethod
+    def head(title: str, lead: str, before: str = "", plain: bool = True, after: str = "", note: str = "") -> str:
+        return f"""<section class="page-head{' plain' if plain else ''}">
+<div>
+{before}<h1>{e(title)}</h1>
+<p class="lead">{e(lead)}</p>
+{note}</div>
+{after}</section>"""
+
+    # -- pages ------------------------------------------------------------
+
+    def home(self) -> None:
+        t, here = self.t, self.path("home")
+        h = t["home"]
+        by_slug = {a["slug"]: a for a in self.areas}
+        total = len(h["step"])
+
+        def step(index: int, s: dict, last: bool) -> str:
+            label = h["step_label"].replace("{n}", str(index)).replace("{total}", str(total))
+            parts = [
+                f'<p class="layer">{e(label)} · {e(s["label"])}</p>',
+                f'<h3>{e(s["title"])}</h3>',
+            ]
+            parts += [f"<p>{e(text)}</p>" for text in s["text"]]
+            if s.get("controls"):
+                ranges = {"w": (60, 140, 5, 100), "d": (40, 110, 5, 70), "h": (20, 60, 5, 40), "n": (1, 3, 1, 2)}
+                parts.append('<form class="controls">' + "".join(
+                    f'<label><span>{e(h["controls"][key])} <output id="o-{key}"></output></span>'
+                    f'<input type="range" id="i-{key}" min="{lo}" max="{hi}" step="{by}" value="{value}"></label>'
+                    for key, (lo, hi, by, value) in ranges.items()
+                ) + '</form><p class="readout" id="summary"></p>')
+            parts += [
+                f'<p class="readout" id="{name}"{" aria-live=polite" if name == "nest-out" else ""}></p>'
+                for name in s.get("readouts", [])
+            ]
+            if s.get("links"):
+                links = "".join(
+                    f'<a class="chip go" href="{self.link(here, "features", slug)}">'
+                    f'{e(by_slug[slug]["title"])}</a>'
+                    for slug in s["links"]
+                )
+                parts.append(f'<p class="fine more-label">{e(h["links_label"])}</p><p class="more">{links}</p>')
+            inner = f'<div class="pin">{"".join(parts)}</div>' if last else "".join(parts)
+            return (
+                f'<section class="step{" last" if last else ""}" id="s{index}" data-layer="{index}">'
+                f"{inner}</section>"
+            )
+
+        steps = "".join(step(i, s, i == total) for i, s in enumerate(h["step"], 1))
+        # One button per step beside the stage: where the story is, and a way to jump.
+        stepper = "".join(
+            f'<a class="chip small" href="#s{i}"><b>{i}</b><span>{e(s["label"])}</span></a>'
+            for i, s in enumerate(h["step"], 1)
+        )
+        facts = "".join(
+            f'<div><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p></div>' for x in h["fact"]
+        )
+        highlights = ""
+        for index, x in enumerate(h["highlight"]):
+            points = "".join(f"<li>{e(point)}</li>" for point in x["points"])
+            highlights += (
+                f'<section class="after highlight{" flip" if index % 2 else ""}"><div class="highlight-text">'
+                f'<p class="layer">{e(x["label"])}</p><h2>{e(x["title"])}</h2>'
+                f'<p class="lead">{e(x["text"])}</p><ul class="ticks">{points}</ul>'
+                f'<p class="actions"><a class="button go" href="{self.link(here, "features", x["area"])}">'
+                f'{e(x["link"])}</a></p>'
+                f'</div>{self.shot(here, x["image"], x["alt"])}</section>\n'
+            )
+        principles = "".join(
+            f'<article class="feature"><h3>{e(p["title"])}</h3><p>{e(p["text"])}</p></article>'
+            for p in h["principle"]
+        )
+        faq = "".join(
+            f'<details><summary>{e(x["q"])}</summary><p>{e(x["a"])}</p></details>' for x in h["faq"]
+        )
+        o = h["open"]
+        opened = "".join(
+            f'<article class="feature"><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p></article>'
+            for x in o["item"]
+        )
+        body = f"""<section class="hero">
+<p class="tag">{e(h['tag'])}</p>
+<div class="engrave" id="engrave"><h1>{e(h['title'])}</h1><span class="scan" aria-hidden="true"></span></div>
+<p class="lead">{e(h['lead'])}</p>
+{self.buttons(here, h['actions'])}
+<p class="fine">{e(h['under'])}</p>
+{self.shot(here, h['image'], h['image_alt'], eager=True)}
+</section>
+<section class="facts">{facts}</section>
+<div class="story" id="{e(h['story_id'])}">
+<div class="stage-col"><div class="stage-sticky">
+<div class="stage-head"><p class="caption" id="caption" aria-hidden="true"></p>
+<nav class="stepper" id="stepper" aria-label="{e(h['steps_label'])}">{stepper}</nav></div>
+<div class="stage" id="stage" role="img" aria-label="{e(h['stage_label'])}"><div class="scene" id="scene"></div></div>
+</div></div>
+<div class="steps">
+<section class="step intro" id="s0" data-layer="0">
+<p class="layer">{e(h['story_layer'])}</p>
+<h2>{e(h['story_title'])}</h2>
+<p class="lead">{e(h['story_lead'])}</p>
+<p class="fine">{e(h['fine'])}</p>
+</section>
+{steps}
+</div>
+</div>
+{highlights}<section class="after" id="{e(h['areas_id'])}">
+<p class="layer">{e(h['areas_layer'])}</p>
+<h2>{e(h['areas_title'])}</h2>
+<p class="lead wide">{e(h['areas_lead'])}</p>
+{self.overview(here)}
+</section>
+<section class="after">
+<p class="layer">{e(h['principles_layer'])}</p>
+<h2>{e(h['principles_title'])}</h2>
+<div class="features">{principles}</div>
+</section>
+<section class="after open">
+<p class="layer">{e(o['layer'])}</p>
+<h2>{e(o['title'])}</h2>
+<p class="lead wide">{e(o['lead'])}</p>
+<div class="features">{opened}</div>
+{self.buttons(here, o['actions'])}
+</section>
+<section class="after faq">
+<p class="layer">{e(h['faq_layer'])}</p>
+<h2>{e(h['faq_title'])}</h2>
+{faq}
+</section>
+<section class="after closing">
+<h2>{e(h['closing_title'])}</h2>
+<p class="lead wide">{e(h['closing_text'])}</p>
+{self.buttons(here, h['closing_actions'])}
+</section>
+{self.pager(here, "home")}"""
+        title = f"{t['name']} — {h['title']}"
+        self.layout(here, title, h["description"], body, "home", ("story.js",), h["strings"])
+
+    def features(self) -> None:
+        t, here = self.t, self.path("features")
+        f = t["features"]
+        body = f"""{self.head(f['title'], f['lead'])}
+<section class="section">{self.overview(here)}</section>"""
+        self.layout(here, f["title"], f["description"], body, "features")
+
+    def area(self, index: int) -> None:
+        t, a = self.t, self.areas[index]
+        here = self.path("features", a["slug"])
+        f = t["features"]
+        menu = next(m for m in t["menu"] if m["key"] == a["menu"])
+
+        def row(x: dict, cards: bool) -> str:
+            """One function: its name, with the key that calls it, what it is
+            for, how it is used and what can be changed afterwards. In a group
+            of cards the picture comes first; in a list it follows the text."""
+            key = f' <kbd>{e(x["keys"])}</kbd>' if x.get("keys") else ""
+            use = "".join(
+                f"<dt>{e(f[label])}</dt><dd>{e(x[label])}</dd>" for label in ("how", "after") if x.get(label)
+            )
+            words = (
+                f"<strong>{e(x['name'])}{key}</strong><span>{e(x['text'])}</span>"
+                + (f'<dl class="use">{use}</dl>' if use else "")
+            )
+            picture = self.shot(here, x["image"], x["alt"], small=True) if x.get("image") else ""
+            return f"<li>{picture}{words}</li>" if cards else f"<li>{words}{picture}</li>"
+
+        sections = ""
+        for g in a["group"]:
+            # A group of cards shows its functions two to a row, picture first.
+            cards = bool(g.get("cards"))
+            rows = "".join(row(x, cards) for x in g["features"])
+            picture = self.shot(here, g["image"], g["alt"], g["alt"]) if g.get("image") else ""
+            sections += (
+                f'<section class="group" id="{g["id"]}">'
+                f'<h2>{e(g["title"])}</h2><p class="lead wide">{e(g["text"])}</p>'
+                f'{picture}<ul class="specs{" cards" if cards else ""}">{rows}</ul></section>\n'
+            )
+        toc = "".join(f'<a class="chip" href="#{g["id"]}">{e(g["title"])}</a>' for g in a["group"])
+        # The index of the page stays in view under the top bar; chrome.js marks
+        # the group being read.
+        local = (
+            f'<nav class="local" aria-label="{e(f["toc"])}"><span class="fine">{e(f["toc"])}</span>'
+            f'<div class="more">{toc}</div></nav>\n'
+        )
+        before = (
+            f'<p class="crumb"><a class="chip small back" href="{self.link(here, "features")}">'
+            f'{e(t["nav"]["all"])}</a><span class="layer">{e(menu["title"])}</span></p>\n'
+        )
+        scene = (
+            f'<figure class="sheet" data-scene="{a["scene"]}" role="img" '
+            f'aria-label="{e(f["scene_label"])}: {e(a["title"])}" title="{e(f["scene_replay"])}">'
+            f'<figcaption class="fine">{e(f["scene_fine"])}</figcaption></figure>\n'
+        )
+
+        body = f"""{self.head(a['title'], a['summary'], before, plain=False, after=scene)}
+{local}{sections}{self.pager(here, "features", index)}"""
+        self.layout(here, a["title"], a["summary"], body, a["slug"], ("scenes.js",), t["scenes"], area=index)
+
+    def simple(self, key: str) -> None:
+        """A text page: heading, lead, then titled blocks of paragraphs, rows,
+        commands and links."""
+        t, here = self.t, self.path(key)
+        p = t[key]
+        blocks = []
+        for block in p["block"]:
+            parts = [f"<h2>{e(block['title'])}</h2>"]
+            if "lead" in block:
+                parts.append(f'<p class="lead">{e(block["lead"])}</p>')
+            parts += [f"<p>{e(text)}</p>" for text in block.get("text", [])]
+            if "row" in block:
+                rows = "".join(
+                    f"<tr><th scope=\"row\">{e(r['name'])}</th>"
+                    f"<td>{e(r['text'].replace('{revision}', REVISION))}</td></tr>"
+                    for r in block["row"]
+                )
+                parts.append(f'<div class="table"><table>{rows}</table></div>')
+            if "code" in block:
+                # chrome.js shows the button where the browser can copy.
+                parts.append(
+                    f'<div class="code"><button type="button" class="chip small copy" hidden '
+                    f'data-done="{e(t["nav"]["copied"])}">{e(t["nav"]["copy"])}</button>'
+                    f'<pre><code>{e(chr(10).join(block["code"]))}</code></pre></div>'
+                )
+            if "links" in block:
+                parts.append(self.buttons(here, block["links"], main=False))
+            mark = f' class="group" id="{e(block["id"])}"' if "id" in block else ""
+            blocks.append(f"<section{mark}>{''.join(parts)}</section>")
+        # A long text page gets the same index as an area page: jump or scroll.
+        named = [block for block in p["block"] if "id" in block]
+        local = ""
+        if len(named) > 3:
+            toc = "".join(
+                f'<a class="chip" href="#{e(b["id"])}">{e(b.get("short", b["title"]))}</a>' for b in named
+            )
+            label = t["features"]["toc"]
+            local = (
+                f'<nav class="local" aria-label="{e(label)}"><span class="fine">{e(label)}</span>'
+                f'<div class="more">{toc}</div></nav>\n'
+            )
+        lead = p["lead"].replace("{revision}", REVISION)
+        note = self.buttons(here, p["actions"]) if "actions" in p else ""
+        if "under" in p:
+            note += f'<p class="fine">{e(p["under"].replace("{revision}", REVISION))}</p>'
+        body = f"""{self.head(p['title'], lead, note=note)}
+{local}<div class="prose">{''.join(blocks)}</div>
+{self.pager(here, key)}"""
+        self.layout(here, p["title"], lead, body, key)
+
+    def missing(self) -> None:
+        """The page a wrong address gets; the first language only."""
+        m = self.t["missing"]
+        body = self.head(m["title"], m["lead"], note=self.buttons("", m["actions"]))
+        self.layout("", m["title"], m["lead"], body, "missing")
+
+    def build(self) -> dict[str, str]:
+        self.home()
+        self.features()
+        for index in range(len(self.areas)):
+            self.area(index)
+        self.simple("download")
+        self.simple("status")
+        if self.lang == LANGS[0]:
+            self.missing()
+        return self.pages
+
+
+def check_links(pages: dict[str, str]) -> list[str]:
+    """Every relative href and src must resolve to a generated file."""
+    problems = []
+    for page, text in pages.items():
+        folder = (OUT / page).parent
+        for target in re.findall(r'(?:href|src)="([^"]+)"', text):
+            if target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            resolved = (folder / re.split("[?#]", target)[0]).resolve()
+            if resolved.is_dir():
+                resolved = resolved / "index.html"
+            if not resolved.is_file():
+                problems.append(f"{page}: {target}")
+    return problems
+
+
+def build() -> int:
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    shutil.copytree(ROOT / "static", OUT / "static")
+    (OUT / ".nojekyll").write_text("", "utf-8")
+    pages: dict[str, str] = {}
+    sites = [Site(lang) for lang in LANGS]
+    problems = []
+    for site in sites:
+        site.sites = sites
+        # Pages are paired across languages by position: the structure must match.
+        if [len(a["group"]) for a in site.areas] != [len(a["group"]) for a in sites[0].areas]:
+            problems.append(f"content/{site.lang}/areas.toml: areas and groups differ from {LANGS[0]}")
+        pages.update(site.build())
+    for page, text in pages.items():
+        target = OUT / page
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, "utf-8")
+    problems += check_links(pages)
+    for problem in problems:
+        print(f"broken link — {problem}", file=sys.stderr)
+    print(f"{len(pages)} pages written to {OUT.relative_to(ROOT.parent)}")
+    # The Download button leads to the releases of the repository: a reminder
+    # that the packages must be there before the site goes public.
+    print(f"Download leads to {sites[0].t['releases_url']}: publish the packages there first")
+    # The pages make no difference between tested and untested functions:
+    # this line is the reminder of what still awaits the operator's test.
+    pending = [
+        f"{a['title']}: {x['name']}"
+        for a in load(LANGS[0], "areas")["area"] for g in a["group"] for x in g["features"]
+        if x.get("pending")
+    ]
+    if pending:
+        print(f"{len(pending)} described functions are still marked pending in areas.toml"
+              + (":" if "--pending" in sys.argv[1:] else " (list them with --pending)"))
+        if "--pending" in sys.argv[1:]:
+            print("\n".join(f"  {line}" for line in pending))
+    return 1 if problems else 0
+
+
+class Preview(http.server.SimpleHTTPRequestHandler):
+    """The local preview never lets the browser keep a page: a rebuilt site is
+    what the next reload shows."""
+
+    def end_headers(self) -> None:
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+
+def main() -> int:
+    status = build()
+    if status == 0 and "--serve" in sys.argv[1:]:
+        handler = functools.partial(Preview, directory=str(OUT))
+        print(f"http://localhost:{PORT}/  (Ctrl+C to stop)")
+        with http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler) as server:
+            try:
+                server.serve_forever()
+            except KeyboardInterrupt:
+                pass
+    return status
+
+
+if __name__ == "__main__":
+    sys.exit(main())

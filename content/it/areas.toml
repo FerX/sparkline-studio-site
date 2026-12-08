@@ -1,0 +1,821 @@
+# One [[area]] per page under /funzioni/, in menu order. `menu` names the
+# top-bar menu the area belongs to (see [[menu]] in site.toml). `scene` is the
+# animated sheet of the page head (a key of static/scenes.js).
+#
+# Every area is split in [[area.group]]: `id` is the anchor used by the menus,
+# `image` a real screenshot in static/img/screens/<lang>/<theme>/ (without
+# extension) and `alt` its description, shown under the picture as well.
+# `pending = true` marks a function delivered but still awaiting the operator's
+# test. The pages do not show it: `build.py --pending` lists them, as a check
+# before publishing.
+#
+# The other languages keep the same areas and groups in the same order: pages
+# are paired across languages by position.
+#
+# Words: «tagli condivisi» for the lines two parts have in common, cut «una
+# volta per passata»; «incastro» only for the joints of a box; «giro di
+# contorno» for the machine's dry run around the job; «Job» and «pagina» as
+# the application names them («lavoro» only as an everyday word).
+# Source: docs/research/sito-inventario-funzioni-2026-12-07.md
+
+# ---------------------------------------------------------------- Job e pagine
+
+[[area]]
+slug = "job-e-pagine"
+menu = "plan"
+scene = "pagine"
+title = "Job e pagine"
+short = "Più lavori e più fogli in un progetto"
+summary = "Un progetto tiene insieme più lavori, chiamati Job, ciascuno con le sue impostazioni di lavorazione e le sue pagine. Una pagina è un foglio di materiale: quello che metti in macchina."
+
+[[area.group]]
+id = "struttura"
+title = "Progetto, Job, pagine"
+text = "Un progetto è un file. Dentro ci sono uno o più Job; ogni Job ha i suoi livelli di lavorazione e una o più pagine, una accanto all’altra."
+image = "workspace"
+alt = "Un progetto con tre Job, uno per materiale: ogni Job è una riga, con le sue pagine in fila"
+features = [
+  { name = "Job", text = "Un gruppo di fogli che si lavorano allo stesso modo, per esempio lo stesso materiale. Ogni Job ha i propri livelli, con velocità e potenze sue." },
+  { name = "Pagina", text = "Un foglio, con il suo nome e le sue misure. Anteprima, G-code ed esecuzione riguardano sempre la pagina attiva: un foglio alla volta." },
+  { name = "Quando basta una pagina in più", text = "Stesso materiale e stesse impostazioni, ma i pezzi non stanno su un foglio solo: aggiungi una pagina al Job." },
+  { name = "Quando serve un altro Job", text = "Un altro materiale o altre impostazioni: crea un Job nello stesso progetto, con i suoi livelli." },
+]
+
+[[area.group]]
+id = "area"
+title = "Tutto sulla stessa area"
+text = "Job e pagine stanno insieme sull’area di disegno: allontanando la vista li vedi tutti, e lavori su una pagina alla volta."
+features = [
+  { name = "Aggiungere", text = "Il «+» in fondo a una riga aggiunge una pagina a quel Job; il «+» sotto l’ultima riga crea un Job." },
+  { name = "Duplicare, rinominare, eliminare", text = "Dal menu di ogni Job e di ogni pagina; il nome si cambia nelle loro impostazioni. Un progetto ha sempre almeno un Job, un Job almeno una pagina." },
+  { name = "Disponi Job e Pagine", text = "Rimette in ordine l’area: un Job per riga, una pagina per colonna. Si spostano le pagine, non gli oggetti che contengono." },
+  { name = "Menu Lavori / Pagine", text = "Passi a un Job o a una pagina scegliendoli per nome." },
+]
+
+[[area.group]]
+id = "pagine"
+title = "Le pagine"
+text = "Ogni pagina ha un nome e le misure del suo foglio; nello stesso Job possono stare fogli di misure diverse."
+image = "page-settings"
+alt = "Le impostazioni di una pagina: nome, larghezza e altezza"
+features = [
+  { name = "Impostazioni Pagina", text = "Nome, larghezza e altezza del foglio." },
+  { name = "Cambiare misura", text = "Allargando una pagina le successive del Job si spostano; i disegni restano dove sono nella loro pagina." },
+  { name = "Pagine che si aprono da sole", text = "Il nesting apre nuove pagine quando un foglio non basta; il testo in serie può mettere un elemento per pagina." },
+  { name = "File importati", text = "Un SVG può arrivare su una pagina sua, con le misure del file." },
+]
+
+[[area.group]]
+id = "job"
+title = "I Job"
+text = "Un Job ha un nome, il formato delle sue pagine, le sue note e i suoi livelli di lavorazione."
+image = "job-settings"
+alt = "Le impostazioni di un Job: nome, formato delle pagine e note"
+features = [
+  { name = "Formato pagina", text = "Puoi fissare le misure delle nuove pagine del Job e applicarle a tutte quelle che ha già. Senza misure fisse, una pagina nuova copia quella attiva." },
+  { name = "Note del Job", text = "Materiale, messa a fuoco, cose da ricordare. Restano nel progetto e non vengono mai inviate alla macchina.", pending = true },
+  { name = "Livelli propri", text = "Cambiare velocità o potenza in un Job non tocca gli altri." },
+  { name = "Ordine dei percorsi", text = "Anche l’ottimizzazione dei percorsi si sceglie Job per Job." },
+]
+
+[[area.group]]
+id = "spostare"
+title = "Spostare oggetti e Job"
+text = "Gli oggetti passano da una pagina all’altra; un Job intero si porta in un altro progetto."
+features = [
+  { name = "Sposta selezione in una Pagina", text = "Scegli la pagina di destinazione e se mantenere le coordinate della pagina o la posizione sull’area." },
+  { name = "Da un Job all’altro", text = "I livelli usati dagli oggetti spostati arrivano nel Job di destinazione come livelli a sé, senza toccare quelli che ci sono già." },
+  { name = "Oggetti senza pagina", text = "Puoi tenere da parte degli oggetti fuori da ogni pagina; per lavorarli vanno riportati su una pagina." },
+  { name = "Esporta un Job", text = "Scrive un Job in un file a parte, con le sue note. Il progetto aperto non cambia.", pending = true },
+  { name = "Importa Job da un progetto", text = "Aggiunge al progetto aperto i Job di un altro file, ciascuno con i suoi livelli. Un solo Annulla li toglie tutti.", pending = true },
+]
+
+# ---------------------------------------------------------------- Disegna
+
+[[area]]
+slug = "disegnare"
+menu = "draw"
+scene = "disegnare"
+title = "Disegnare"
+short = "Forme, linee, curve e nodi"
+summary = "Diciannove strumenti per forme, cerchi, linee, archi e curve, con misure esatte in millimetri, e uno strumento nodi per rifinire qualunque tracciato. Per ognuno: a che cosa serve, come si usa, che cosa si cambia dopo."
+
+# `cards = true` shows the functions of a group two to a row, each under its
+# picture. `keys` is the key that calls a function, `how` the way it is used,
+# `after` what can be changed once it is drawn.
+
+[[area.group]]
+id = "forme"
+title = "Forme"
+cards = true
+text = "Sette strumenti nella famiglia Forme della barra a sinistra. Si disegnano trascinando; subito dopo, il pannello a destra mostra le misure della forma e le cambia senza ridisegnare. Nelle immagini i numeri blu segnano dove si preme (1) e dove si rilascia (2): fanno parte del disegno d’esempio, non dell’interfaccia."
+image = "shapes"
+alt = "La finestra con la famiglia Forme aperta: a sinistra la colonna dei sette strumenti, a destra il pannello del rettangolo appena disegnato"
+features = [
+  { name = "Rettangolo", keys = "R", text = "Per pannelli, targhe, cornici e ogni pezzo squadrato.", how = "Premi su un angolo, trascina fino all’angolo opposto e rilascia. Con Shift i lati restano uguali e ottieni un quadrato.", after = "Nel pannello scrivi larghezza e altezza in millimetri. Posizione e misure restano poi nei campi della barra in alto.", image = "d-tool-rectangle", alt = "Lo strumento Rettangolo acceso nella barra, un rettangolo di 72 × 48 mm sulla pagina e il pannello con larghezza e altezza" },
+  { name = "Angoli arrotondati", text = "Un raggio sugli angoli del rettangolo o del poligono, deciso dal pannello della forma appena disegnata.", how = "Spunta Angoli arrotondati e scrivi il raggio. Nel rettangolo fai clic su un angolo del disegnino per arrotondarlo o riportarlo a spigolo: ogni angolo si sceglie da solo.", after = "Nel poligono il raggio vale per tutti gli angoli, e il poligono arrotondato diventa un tracciato ordinario. Se il raggio non entra nella forma, il programma dice qual è il massimo.", pending = true, image = "d-tool-rounded", alt = "Il pannello del rettangolo con Angoli arrotondati attivo: il raggio in millimetri e i quattro angoli da scegliere con un clic" },
+  { name = "Triangolo", text = "Un triangolo equilatero: è lo strumento Poligono già impostato su tre lati.", how = "Premi al centro, trascina fino a un vertice e rilascia: la distanza dà la grandezza, la direzione l’orientamento. Shift blocca la direzione a passi di 45°.", after = "Nel pannello cambi il numero dei lati e scrivi la lunghezza esatta del lato.", image = "d-tool-triangle", alt = "Lo strumento Triangolo acceso nella barra, un triangolo sulla pagina e il pannello con tre lati e la lunghezza del lato" },
+  { name = "Poligono", text = "Un poligono regolare con il numero di lati che vuoi. Parte da cinque.", how = "Premi al centro, trascina fino a un vertice e rilascia. Shift blocca la direzione a passi di 45°.", after = "Lati e Lunghezza lato restano nel pannello: cambi un numero e la forma si aggiorna sulla pagina.", image = "d-tool-polygon", alt = "Lo strumento Poligono acceso nella barra, un pentagono sulla pagina e il pannello con cinque lati e la lunghezza del lato" },
+  { name = "Esagono", text = "Sei lati uguali: per sottobicchieri, piastrelle e pezzi che si affiancano senza vuoti.", how = "Premi al centro, trascina fino a un vertice e rilascia. Shift blocca la direzione a passi di 45°.", after = "La lunghezza del lato si scrive nel pannello: serve quando l’esagono deve combaciare con altri.", image = "d-tool-hexagon", alt = "Lo strumento Esagono acceso nella barra, un esagono sulla pagina e il pannello con sei lati e la lunghezza del lato" },
+  { name = "Ottagono", text = "Otto lati uguali: per basi, cornici e targhe con gli angoli tagliati.", how = "Premi al centro, trascina fino a un vertice e rilascia. Shift blocca la direzione a passi di 45°.", after = "Lati e Lunghezza lato restano nel pannello, come per ogni poligono.", image = "d-tool-octagon", alt = "Lo strumento Ottagono acceso nella barra, un ottagono sulla pagina e il pannello con otto lati e la lunghezza del lato" },
+  { name = "Stella", text = "Una stella con le punte che vuoi, da tre in su. Parte da cinque.", how = "Premi al centro, trascina fino a una punta e rilascia. Shift blocca la direzione a passi di 45°.", after = "Nel pannello: Punte e Raggio interno, in percentuale del raggio delle punte. Più è basso, più la stella è affilata.", image = "d-tool-star", alt = "Una stella a cinque punte sulla pagina: 1 è il centro, dove si preme, 2 la punta, dove si rilascia" },
+  { name = "Stella doppia", text = "Punte lunghe e punte corte alternate, come in una rosa dei venti.", how = "Premi al centro, trascina fino a una punta lunga e rilascia. Shift blocca la direzione a passi di 45°.", after = "Nel pannello: Coppie di punte, Raggio interno e Raggio punte corte, in percentuale. Sotto leggi le punte totali.", image = "d-tool-dual-star", alt = "Una stella doppia con cinque punte lunghe e cinque corte: 1 è il centro, 2 una punta lunga" },
+]
+
+[[area.group]]
+id = "cerchi"
+title = "Cerchi ed ellissi"
+cards = true
+text = "Tre modi di disegnare un cerchio e tre di disegnare un’ellisse: scegli quello che parte dalle misure che conosci. Nelle immagini i numeri segnano i punti nell’ordine in cui si danno."
+features = [
+  { name = "Cerchio", text = "Dal centro: quando sai dove va il centro, per esempio per un foro.", how = "Premi sul centro, trascina e rilascia: la distanza è il raggio.", after = "Nel pannello scrivi Raggio o Diametro in millimetri.", image = "d-tool-circle", alt = "Un cerchio sulla pagina: 1 è il centro, dove si preme, 2 il punto sul bordo dove si rilascia" },
+  { name = "Cerchio dagli estremi del diametro", text = "Quando il cerchio deve stare fra due punti opposti, per esempio fra due bordi.", how = "Premi su un estremo del diametro, trascina fino all’altro e rilascia.", after = "Raggio e Diametro restano nel pannello, come per il cerchio dal centro.", image = "d-tool-circle-diameter", alt = "Un cerchio con il suo diametro: 1 e 2 sono i due estremi, dove si preme e dove si rilascia" },
+  { name = "Cerchio per tre punti", text = "Quando conosci tre punti del bordo: per far passare il cerchio da tre fori o ricalcare un arco.", how = "Tre clic su tre punti della circonferenza; il terzo chiude il cerchio. Tre punti allineati non bastano: il programma ne chiede un altro. Esc annulla la costruzione in corso.", after = "Il risultato è un cerchio come gli altri: posizione e misure si cambiano dai campi della barra in alto.", image = "d-tool-circle-three", alt = "Un cerchio che passa per tre punti numerati sul bordo, nell’ordine dei clic" },
+  { name = "Ellisse", keys = "E", text = "Dentro un riquadro: quando conosci l’ingombro, larghezza per altezza.", how = "Premi su un angolo del riquadro, trascina fino all’angolo opposto e rilascia. Con Shift larghezza e altezza restano uguali e ottieni un cerchio.", after = "Nel pannello scrivi larghezza e altezza in millimetri.", image = "d-tool-ellipse", alt = "Un’ellisse dentro il suo riquadro: 1 e 2 sono gli angoli opposti, dove si preme e dove si rilascia" },
+  { name = "Ellisse dagli estremi dell’asse maggiore", text = "Per un’ellisse inclinata: disegni l’asse lungo nella direzione che vuoi.", how = "Nel pannello scegli il rapporto fra asse minore e asse maggiore. Poi premi su un estremo dell’asse maggiore, trascina fino all’altro e rilascia. Shift vincola l’angolo.", after = "Il rapporto si sceglie prima di disegnare: vale per ogni ellisse fatta con questo strumento, finché non lo cambi.", image = "d-tool-ellipse-axis", alt = "Un’ellisse inclinata con il suo asse maggiore: 1 e 2 sono i due estremi dell’asse" },
+  { name = "Ellisse da centro e assi", text = "Quando conosci il centro e la lunghezza dei due assi.", how = "Tre clic: il centro, l’estremo del primo asse, poi un punto di lato che fissa l’altro asse. Esc annulla la costruzione in corso.", after = "Il risultato è un’ellisse come le altre: si sposta, si scala e si ruota.", image = "d-tool-ellipse-center", alt = "Un’ellisse con i due semiassi: 1 è il centro, 2 l’estremo del primo asse, 3 l’estremo dell’altro" },
+]
+
+[[area.group]]
+id = "linee"
+title = "Linee, archi e curve"
+cards = true
+text = "Per i profili che non si ottengono da una forma. Questi strumenti lavorano a clic: ogni clic fissa un punto, e il pannello a destra offre le opzioni dello strumento e i pulsanti Applica e Annulla."
+features = [
+  { name = "Linea", keys = "L", text = "Un segmento fra due punti.", how = "Clic sull’inizio, clic sulla fine. Shift vincola la direzione a passi di 45°: orizzontale, verticale o diagonale.", after = "Doppio clic sulla linea con lo strumento Seleziona per riaprirla e scrivere le coordinate dei due punti.", image = "d-tool-line", alt = "Una linea sulla pagina: 1 e 2 sono i due clic, inizio e fine" },
+  { name = "Polilinea", text = "Una spezzata di segmenti consecutivi, aperta o chiusa: per i profili a spigoli.", how = "Un clic per ogni punto. Doppio clic o Invio termina; C, o il pulsante Chiudi tracciato, la richiude sul primo punto. Shift vincola ogni tratto a passi di 45°.", after = "Doppio clic per riaprirla e correggere le coordinate di ogni punto.", image = "d-tool-polyline", alt = "Una polilinea di quattro segmenti: i numeri da 1 a 5 sono i clic, nell’ordine" },
+  { name = "Arco per tre punti", text = "Un arco di cerchio di cui conosci gli estremi e un punto di passaggio.", how = "Tre clic: l’inizio, un punto intermedio, la fine.", after = "Doppio clic per riaprirlo e correggere i tre punti.", image = "d-tool-arc-three", alt = "Un arco che passa per tre punti: 1 l’inizio, 2 il punto intermedio, 3 la fine" },
+  { name = "Arco dal centro", text = "Un arco di cui conosci il centro: per raccordi e settori.", how = "Tre clic: il centro, l’inizio, la fine. Nel pannello scegli la Direzione, orario o antiorario: decide da che parte gira l’arco.", after = "Doppio clic per riaprirlo: i tre punti e la direzione restano modificabili.", image = "d-tool-arc-center", alt = "Un arco con i due raggi che lo delimitano: 1 è il centro, 2 l’inizio, 3 la fine" },
+  { name = "Curva di Bézier", keys = "B", text = "Un tracciato libero di nodi e maniglie: per i profili disegnati a mano.", how = "Un clic crea un nodo angoloso; premi e trascina per tirare fuori le maniglie e avere un nodo morbido. Doppio clic o Invio termina; C chiude il tracciato.", after = "Nodi e maniglie si ritoccano uno per uno con lo strumento nodi.", image = "d-tool-bezier", alt = "Una curva di Bézier con quattro nodi numerati: ai nodi 2 e 3 le maniglie tirate fuori trascinando" },
+  { name = "B-spline", text = "Una curva morbida che passa per tutti i punti che indichi, senza maniglie da regolare.", how = "Un clic per ogni punto di passaggio. Doppio clic o Invio termina; C chiude la curva. Con Periodica / chiusa, nel pannello, la curva si richiude su sé stessa senza spigoli: servono almeno tre punti.", after = "Doppio clic per riaprirla e spostare i punti scrivendone le coordinate.", image = "d-tool-bspline", alt = "Una B-spline che passa per cinque punti numerati, nell’ordine dei clic" },
+]
+
+[[area.group]]
+id = "gesti"
+title = "Gesti e tasti comuni"
+text = "Valgono per tutti gli strumenti di disegno."
+features = [
+  { name = "Dove sono gli strumenti", text = "Nella barra a sinistra ogni famiglia ha un pulsante: Forme, Cerchi ed ellissi, Linee e polilinee, Archi, Curve. Il pulsante apre accanto la colonna dei suoi strumenti. Forme, linee e curve sono anche nel menu Disegna.", image = "d-rail", alt = "La barra a sinistra con il pulsante Forme acceso e, accanto, la colonna dei sette strumenti della famiglia" },
+  { name = "Tasti rapidi", text = "V Seleziona, R Rettangolo, E Ellisse, L Linea, B Curva di Bézier, H Sposta vista, F adatta la pagina alla finestra. Tenendo premuto Spazio trascini la vista senza cambiare strumento." },
+  { name = "Lo strumento resta attivo", text = "Finita una forma puoi disegnarne subito un’altra. Esc annulla il disegno in corso e riporta a Seleziona." },
+  { name = "Shift", text = "Nel rettangolo e nell’ellisse tiene uguali larghezza e altezza. Con linee, polilinee, poligoni e stelle vincola la direzione a passi di 45°." },
+  { name = "Snap mentre disegni", text = "Ogni punto si aggancia al disegno che c’è già, secondo le opzioni di snap accese: estremi, punti medi, centri, intersezioni. Tenendo Ctrl o ⌘ lo snap si inverte per quel punto: si spegne se è acceso, si accende se è spento." },
+  { name = "Campi numerici", text = "In ogni campo scrivi il valore e premi Invio, oppure usi ↑ e ↓: con Shift il passo vale dieci volte, con Ctrl un decimo." },
+  { name = "Riaprire un disegno", text = "Una linea, una polilinea, un poligono, una stella, un arco o una curva restano disegni: i loro punti e le loro opzioni tornano quando vuoi.", how = "Doppio clic sull’oggetto con Seleziona, oppure «Modifica punti del disegno»: a destra compaiono le coordinate di ogni punto, da correggere scrivendo. Applica, Invio o un clic fuori confermano; Annulla o Esc lasciano tutto com’era.", image = "d-reopen", alt = "Una polilinea riaperta con un doppio clic: a destra le coordinate X e Y dei suoi cinque punti, con Chiudi tracciato, Annulla e Applica" },
+  { name = "Da spezzata a curva", text = "«Converti polilinea in curva morbida» sostituisce una polilinea fatta di soli segmenti con una curva che passa per gli stessi nodi." },
+  { name = "Sul livello attivo", text = "Ogni forma nasce sulla pagina attiva e sul livello di lavorazione attivo: prende il suo colore e le sue impostazioni di taglio o incisione." },
+]
+
+[[area.group]]
+id = "nodi"
+title = "Nodi"
+text = "Con Modifica nodi lavori sui punti di qualunque tracciato: li sposti, li aggiungi, li togli, ne cambi il tipo. Selezioni uno o più oggetti e premi il secondo pulsante della barra: accanto si apre la colonna dei comandi. Ogni comando ha il suo tasto: punti un nodo o un segmento e lo premi. Le modifiche valgono subito; Ctrl o ⌘+Z ne annulla una. Esc ferma il gesto in corso, poi lascia il comando, poi esce dallo strumento."
+image = "node-tool"
+alt = "Lo strumento Modifica nodi aperto su tre tracciati: la colonna dei comandi accanto alla barra, i nodi quadrati sui contorni e le maniglie delle curve"
+cards = true
+features = [
+  { name = "Selezionare e spostare", text = "I nodi sono i quadratini sul tracciato, i pallini sono le maniglie delle curve. L’anello segna il nodo da cui comincia un contorno chiuso.", how = "Clic su un nodo per selezionarlo, trascina per spostarlo; Shift vincola il trascinamento. Shift-clic aggiunge un nodo alla selezione, Ctrl-clic lo aggiunge o lo toglie. Trascinando nel vuoto apri una finestra di selezione: verso destra prende ciò che contiene, verso sinistra anche ciò che attraversa. Tab e Shift+Tab passano al nodo successivo e al precedente.", image = "d-node-select", alt = "La colonna dei comandi dei nodi e una sagoma con i suoi nodi: quadratini sui punti, pallini sulle maniglie, un anello sul nodo iniziale" },
+  { name = "Curvare un segmento", text = "Trascini un tratto e lo pieghi: le maniglie nascono da sole.", how = "Con il primo comando della colonna premi su un segmento e trascina. L raddrizza il segmento puntato, S lo converte in curva.", image = "d-node-bend", alt = "Il lato superiore di una sagoma piegato ad arco trascinandolo, con le due maniglie nate dal gesto" },
+  { name = "Tipi di nodo", text = "Angolare, morbido o simmetrico: nel simmetrico le due maniglie restano opposte e uguali.", how = "C rende angolare il nodo puntato, S lo rende morbido. Il menu Selezione e azioni applica Angolo, Morbido o Simmetrico a tutti i nodi selezionati; lì trovi anche Punti medi, Elimina e Dividi.", after = "Dal riquadro dei valori precisi le maniglie si aggiungono, si ritraggono, si rendono indipendenti, morbide o simmetriche.", image = "d-node-selection", alt = "Il menu Selezione e azioni: tutti i nodi, selezione inversa, per contorni, successivo e precedente; Angolo, Morbido e Simmetrico per i nodi selezionati; Inverti e Imposta inizio per i contorni" },
+  { name = "Inserire nodi", text = "Un nodo in più dove serve, per avere un punto da spostare o un angolo da creare.", how = "I inserisce un nodo nel punto del segmento che stai puntando, M nel suo punto medio. Punti medi, nel menu Selezione e azioni, lo fa per ogni segmento che esce dai nodi selezionati.", image = "d-node-insert", alt = "Un nodo nuovo a metà del lato superiore della sagoma" },
+  { name = "Eliminare e spezzare", text = "Eliminare un nodo ricuce il tracciato fra i due vicini; eliminare un segmento apre il percorso. Prima del clic vedi i tratti rimossi in rosso tratteggiato e il raccordo in blu.", how = "D elimina il nodo o il segmento puntato, B spezza il tracciato in quel nodo. Canc o Backspace elimina i nodi selezionati.", image = "d-node-delete", alt = "Anteprima dell’eliminazione di un nodo: in rosso tratteggiato i due tratti che spariscono, in blu il tratto che li sostituisce" },
+  { name = "Tagliare ed estendere", text = "Togli il tratto di un segmento che il programma evidenzia in rosso, oppure allunghi un’estremità aperta fino a un altro tratto.", how = "T: punti un segmento e fai clic sull’anteprima rossa. E: fai clic su un’estremità aperta, poi punti il tratto che fa da limite; il tratto blu mostra l’aggiunta e un clic sul limite la conferma.", image = "d-node-extend", alt = "Estensione di un’estremità aperta: il tratto blu la prolunga fino all’arco scelto come limite" },
+  { name = "Unire e chiudere", text = "Due estremità aperte diventano un nodo solo, oppure si collegano con un segmento rettilineo; un contorno aperto si chiude. Se le estremità sono di due oggetti, i due diventano uno.", how = "Selezioni le due estremità e apri Unisci: scegli quale oggetto resta, poi Collega con un segmento rettilineo, Fondi in A, Fondi nel punto medio o Fondi in B. Chiudi fa lo stesso fra inizio e fine di ogni contorno aperto selezionato.", image = "d-node-join", alt = "Il riquadro Unisci le estremità selezionate: le estremità A e B con le coordinate, l’oggetto che resta e i quattro modi di unirle" },
+  { name = "Valori precisi", text = "Scrivi le coordinate del nodo selezionato, oppure uno spostamento in X e Y per tutti i nodi selezionati. Anche le maniglie si scrivono, come lunghezza e angolo.", how = "Selezioni i nodi e apri Valori precisi dei nodi: Posizione o Spostamento, Maniglia in ingresso o in uscita. Invio o un clic fuori conferma, Esc annulla.", image = "d-node-values", alt = "Il riquadro Valori precisi dei nodi con le coordinate X e Y del nodo selezionato e la scelta fra posizione, spostamento e maniglie" },
+  { name = "Allineare e distribuire nodi", text = "I nodi selezionati si allineano a sinistra, al centro, a destra, in alto o in basso, e si distribuiscono a spazi uguali in X o in Y: i due nodi estremi restano fermi.", how = "Selezioni almeno due nodi per allineare, tre per distribuire, e scegli dai due menu della barra in alto. Il riferimento è la selezione oppure un nodo che fissi tu.", image = "d-node-align", alt = "Tre nodi selezionati e il menu Allinea nodi selezionati: a sinistra, al centro, a destra, in alto, in basso, su entrambe le coordinate" },
+  { name = "Raccordo sul posto", text = "Arrotonda gli angoli dei nodi selezionati senza uscire dallo strumento; il disegno mostra il risultato mentre scrivi.", how = "Selezioni i nodi angolari, premi R e scrivi il raggio. Invio o un clic fuori applica, Esc annulla.", image = "d-node-round", alt = "Il riquadro Arrotonda angoli selezionati con il raggio, e i due angoli superiori della sagoma già arrotondati in anteprima" },
+  { name = "Punto di partenza e verso", text = "In un contorno chiuso scegli da quale nodo comincia: è da lì che partirà il laser. Un anello lo segna sul disegno.", how = "Selezioni un solo nodo e scegli Imposta inizio nel menu Selezione e azioni. Inverti cambia il verso di percorrenza dei contorni selezionati." },
+  { name = "Allineare un oggetto a un angolo", text = "Raddrizza un pezzo importato storto.", how = "Premi A e punti un suo segmento rettilineo: l’oggetto ruota fino all’orientamento a 45° più vicino. Un clic sul segmento applica." },
+]
+
+[[area.group]]
+id = "precisione"
+title = "Precisione"
+text = "Posizioni e dimensioni si scrivono in millimetri; snap e guide aiutano a disegnare giusto al primo colpo."
+image = "measurement"
+alt = "Lo strumento Misura con la distanza minima fra due ruote dentate"
+features = [
+  { name = "Valori numerici", text = "Posizione, larghezza e altezza della selezione si scrivono nei campi X, Y, W e H della barra in alto. I nove punti scelgono l’angolo, il lato o il centro a cui si riferiscono; il lucchetto blocca le proporzioni; le due percentuali scalano la selezione.", image = "d-numeric", alt = "I campi X, Y, W e H della barra in alto, le percentuali di scala, il lucchetto delle proporzioni e i nove punti di riferimento" },
+  { name = "Snap", text = "Estremi, punti medi, centri, intersezioni, perpendicolare, tangente, griglia, bordi e centro della pagina.", image = "d-snap", alt = "Impostazioni dello snap: estremi, centri, punti medi, intersezioni, ingombri degli oggetti, griglia e angoli di rotazione" },
+  { name = "Guide automatiche", text = "Mentre sposti un oggetto compaiono gli allineamenti con bordi, centri e nodi degli oggetti vicini, e gli spazi uguali." },
+  { name = "Sposta oggetti", keys = "M", text = "Sposta la selezione da un punto a un altro, oppure di una distanza esatta.", how = "Selezioni gli oggetti e premi M. Con Due punti scegli sul disegno il punto iniziale e quello finale, o ne scrivi le coordinate; con Distanza scrivi lo spostamento. Crea una copia lascia l’originale dov’è; Mantieni lo strumento attivo serve per più spostamenti di seguito.", image = "d-move", alt = "Il pannello Sposta oggetti: Due punti o Distanza, le coordinate di inizio e fine, Crea una copia e Mantieni lo strumento attivo" },
+  { name = "Misura", text = "Fra due punti, di un oggetto, o la distanza minima fra due oggetti: lunghezza, area, angolo." },
+  { name = "Misura di un lato", text = "Passando su un contorno leggi la lunghezza del tratto fra due nodi; se è diritto, anche quanto si estende in X e in Y e il suo angolo.", pending = true, image = "d-side", alt = "Il lato di un pezzo misurato sul foglio: lunghezza e angolo accanto al tratto" },
+  { name = "Griglia e righelli", text = "Passo della griglia regolabile, righelli in millimetri, zoom e panoramica." },
+  { name = "Annulla e Ripristina", text = "Per ogni operazione sul documento, comprese quelle fatte dall’assistente." },
+]
+
+[[area]]
+slug = "modificare"
+menu = "draw"
+scene = "modificare"
+title = "Modificare e combinare"
+short = "Booleane, offset, copie, effetti"
+summary = "Unisci e sottrai sagome, crea contorni paralleli, raccorda gli angoli, ripeti un elemento in serie e deforma il disegno con effetti che si possono sempre togliere."
+
+[[area.group]]
+id = "combinare"
+title = "Combinare e ritagliare"
+text = "Le operazioni booleane lavorano su sagome chiuse; forbici e ritaglio lavorano sui singoli tratti."
+image = "boolean"
+alt = "Operazioni booleane fra due sagome sovrapposte: unione, differenza, intersezione ed esclusione"
+cards = true
+features = [
+  { name = "Operazioni booleane", text = "Da due o più sagome chiuse ne ricavi una: la somma, la differenza, la parte in comune o tutto tranne quella.", how = "Seleziona le sagome e scegli Oggetti → Geometria → Operazioni booleane, oppure una voce del clic destro. Nel pannello scegli Unione, Differenza, Intersezione o Esclusione; il risultato compare in anteprima. Applica lo conferma.", after = "«Mantieni gli originali» lascia sul foglio le sagome di partenza. Il risultato è un tracciato come gli altri, da modificare con i nodi.", image = "d-boolean-ops", alt = "Pannello Operazioni booleane: Unione, Differenza, Intersezione, Esclusione e le opzioni per tenere gli originali" },
+  { name = "Forbici", text = "Lo strumento «Ritaglia forme» toglie con un clic il tratto compreso fra due incroci.", how = "Scegli le forbici nella barra a sinistra e passa su un tracciato: il tratto che verrà tolto diventa arancione. Clic per ritagliare, poi continua su un altro tracciato. Con Ctrl/⌘ i pezzi restano separati, con Shift il tratto tolto viene conservato. Esc esce.", after = "Ogni clic è una modifica a sé: Ctrl/⌘+Z ripristina il tratto.", image = "d-scissors", alt = "Forbici: il tratto del cerchio che cade dentro l’asola è evidenziato in arancione, pronto da togliere" },
+  { name = "Ritaglia contorni", text = "Ritaglia un tracciato dove altri lo attraversano, scegliendo il tratto con calma prima di confermare.", how = "Seleziona prima il tracciato da ritagliare, poi quelli che lo tagliano, e scegli Oggetti → Percorsi → Ritaglia contorni… Passa su un tratto, fai clic per fissare la scelta, poi Applica. Esc annulla.", image = "d-trim", alt = "Ritaglia forme: il tratto dell’asola dentro il cerchio è fissato e il pulsante Applica è attivo" },
+  { name = "Accorcia o estendi", text = "Porta l’estremità di un tratto aperto fino a un altro tracciato, allungandolo o accorciandolo.", how = "Seleziona il tratto aperto e il tracciato che fa da limite, poi Oggetti → Percorsi → Ritaglia / estendi al limite… Scegli l’estremità, Inizio o Fine: l’anteprima mostra il tratto che arriva al limite. Applica.", image = "d-extend", alt = "Accorcia o estendi: l’asta allungata in anteprima fino alla linea di limite, con la scelta dell’estremità" },
+  { name = "Menu del clic destro", text = "I comandi usati più spesso sono a un clic dall’oggetto.", how = "Clic destro su un oggetto: Duplica, Clone collegato, Serie lineare, Deforma / effetti, Offset, Arrotonda angoli, le booleane, Ritaglia forme, Ponticelli manuali e Misura. Le voci in grigio non si applicano alla selezione.", image = "d-context", alt = "Il menu del clic destro su un cerchio, con le voci disponibili e quelle in grigio" },
+  { name = "Unisci percorsi", text = "Più tratti aperti le cui estremità coincidono diventano un tracciato solo.", how = "Seleziona almeno due tratti aperti e scegli Oggetti → Percorsi → Unisci percorsi… Controlla l’anteprima e premi Applica." },
+  { name = "Dividi percorso", text = "Spezza un tracciato in un punto preciso.", how = "Seleziona un solo oggetto e scegli Oggetti → Percorsi → Dividi percorso… Fai clic sul tracciato nel punto voluto, oppure correggi «Posizione sul segmento», poi Applica." },
+  { name = "Converti in percorso", text = "Una forma, un testo o un disegno fatto con uno strumento diventa un tracciato da modificare nodo per nodo.", how = "Oggetti → Percorsi → Converti in percorso modificabile. «Converti polilinea in curva morbida…» sostituisce una spezzata con una curva che passa per i suoi nodi, dopo una conferma.", after = "Dopo la conversione l’oggetto non riapre più il pannello dello strumento con cui è nato." },
+]
+
+[[area.group]]
+id = "offset"
+title = "Offset e angoli"
+text = "Contorni paralleli a distanza esatta, e quattro modi di lavorare un angolo: raccordo, smusso, raccordo inverso e scarico per gli incastri."
+image = "offset"
+alt = "Il pannello Offset: distanza, lato e forma degli angoli, con il contorno parallelo in anteprima sul disegno"
+cards = true
+features = [
+  { name = "Offset", text = "Un contorno parallelo a distanza esatta, fuori, dentro o da entrambi i lati.", how = "Seleziona l’oggetto e scegli Oggetti → Geometria → Offset… Scrivi la Distanza, scegli la Direzione (Esterno, Interno, Entrambi) e lo Stile angoli (Arrotondato, Smussato, Appuntito). Con Numero e Passo ottieni più contorni in una volta. Applica.", after = "«Mantieni gli originali» conserva la sagoma di partenza. Per un contorno che segue la forma quando cambia, usa l’Offset collegato.", image = "d-offset-panel", alt = "Pannello Offset: distanza, numero e passo, direzione, stile degli angoli e opzioni" },
+  { name = "Raccordo", text = "Arrotonda con un raggio preciso solo gli angoli che scegli.", how = "Seleziona l’oggetto e scegli Oggetti → Geometria → Arrotonda angoli… Scegli la forma Raccordo, scrivi il Raggio e spunta gli angoli nell’elenco; Tutti e Nessuno li scelgono in blocco. Applica.", image = "d-corner-round", alt = "Pannello Angoli con la forma Raccordo, il raggio e l’elenco degli angoli scelti" },
+  { name = "Smusso", text = "L’angolo viene tagliato dritto, fra i due punti in cui toccherebbe un raccordo con lo stesso raggio.", how = "Nello stesso pannello scegli la forma Smusso; raggio ed elenco degli angoli funzionano allo stesso modo.", pending = true, image = "d-chamfer", alt = "Pannello Angoli con la forma Smusso e gli angoli della staffa tagliati dritti" },
+  { name = "Raccordo inverso", text = "L’arco del raccordo viene rovesciato e scava l’angolo verso l’interno.", how = "Nello stesso pannello scegli la forma Raccordo inverso.", pending = true, image = "d-corner-inverse", alt = "Pannello Angoli con la forma Raccordo inverso" },
+  { name = "Osso di cane", text = "Lo scarico circolare (dog-bone) che permette a un incastro squadrato di entrare fino in fondo all’angolo.", how = "Nello stesso pannello scegli la forma Osso di cane. Vale solo fra due lati dritti.", pending = true, image = "d-dogbone", alt = "Pannello Angoli con le quattro forme, raccordo, smusso, raccordo inverso e osso di cane, e l’elenco degli angoli scelti" },
+  { name = "Preset di offset", text = "Le combinazioni che usi spesso si salvano e si richiamano dal menu Preset in cima al pannello Offset." },
+]
+
+[[area.group]]
+id = "copie"
+title = "Copie e motivi"
+text = "Una copia collegata segue l’originale: modifichi quello e tutte le copie si aggiornano. Le serie ne dispongono molte in riga, in cerchio o lungo un percorso."
+image = "pattern"
+alt = "Il pannello Motivo lungo percorso: un rosone ottenuto ripetendo un motivo lungo un cerchio"
+cards = true
+features = [
+  { name = "Serie lineare", text = "Righe e colonne di copie a passo costante.", how = "Seleziona l’oggetto e scegli Oggetti → Copie e collegamenti → Serie lineare… Scrivi Colonne e Righe; fra una copia e l’altra indichi lo Spazio libero fra i bordi oppure il Passo. Le copie compaiono in arancione mentre scrivi. Applica.", after = "La serie resta collegata: «Modifica collegamento…» riapre il pannello, e cambiando l’originale cambiano tutte le copie.", image = "d-linear", alt = "Serie lineare: quattro colonne e due righe di stelle in anteprima, con spazio libero e passo nel pannello" },
+  { name = "Serie circolare", text = "Copie attorno a un centro, a passo angolare.", how = "Oggetti → Copie e collegamenti → Serie circolare… Scrivi le Copie e il Passo angolare, sposta il centro con «Centro rispetto alla sorgente» e scegli l’Angolo iniziale. «Ruota le copie» le orienta verso il centro oppure le lascia dritte.", image = "d-radial", alt = "Serie circolare: sei stelle attorno a un centro, con copie, passo angolare e centro nel pannello" },
+  { name = "Copie lungo percorso", text = "Un oggetto ripetuto lungo una linea o una curva.", how = "Seleziona l’oggetto e scegli Oggetti → Copie e collegamenti → Copie lungo percorso… In «Scegli percorso…» indica la curva che fa da guida. Scegli Numero fisso o Passo fisso, le distanze iniziale e finale, e «Segui tangente» per orientare le copie lungo la curva.", after = "«Inverti percorso» parte dall’altro capo; lo Spostamento aggiuntivo allontana le copie dalla guida.", image = "d-path-array", alt = "Copie lungo percorso: sei stelle disposte lungo una curva e orientate secondo la tangente" },
+  { name = "Offset collegato", text = "Un contorno parallelo che si aggiorna quando cambia la forma.", how = "Oggetti → Copie e collegamenti → Offset collegato… Scrivi la Distanza; con il Passo ottieni più contorni. Scegli gli Angoli e, per un tratto aperto, «Chiudi percorso aperto».", image = "d-linked-offset", alt = "Offset collegato: un contorno arrotondato a 2 mm attorno a una stella" },
+  { name = "Interpolazione", text = "Genera le forme intermedie fra due sagome.", how = "Seleziona due forme e scegli Oggetti → Geometria → Interpolazione fra due forme. Scrivi quante «Forme intermedie» vuoi. Le due forme devono avere lo stesso numero di contorni, tutti aperti o tutti chiusi.", pending = true, image = "d-blend", alt = "Cinque forme intermedie generate fra un cerchio e una stella" },
+  { name = "Motivo lungo percorso", text = "Un motivo ripetuto e piegato per seguire la curva, come un fregio.", how = "Seleziona il motivo e il percorso e scegli Oggetti → Geometria → Motivo lungo percorso. Scegli la disposizione (Riempi il percorso, Una sola copia, Misura originale), lo spazio fra le copie e la distanza dal percorso. «Scambia motivo e percorso» inverte i ruoli.", pending = true },
+  { name = "Clone collegato", text = "Una copia singola che segue l’originale in ogni modifica della forma, tenendo la propria posizione e rotazione.", how = "Oggetti → Copie e collegamenti → Clone collegato…, oppure clic destro. Indica lo spostamento del risultato e premi Applica." },
+  { name = "Modifica collegamento", text = "Riapre il pannello di una copia collegata per cambiarne i valori.", how = "Seleziona un risultato collegato e scegli «Modifica collegamento…». «Seleziona originale» ti porta alla sorgente, «Seleziona percorso» alla guida." },
+  { name = "Rendi indipendente", text = "Stacca le copie dall’originale, quando devono diventare disegni a sé.", how = "Seleziona il risultato collegato e scegli «Rendi indipendente». È una sola modifica: un Annulla la ritira.", after = "Un risultato collegato non cambia forma da solo: per usare nodi o forbici su una copia va prima reso indipendente." },
+  { name = "Duplica", text = "Una copia semplice, senza collegamento con l’originale.", keys = "Ctrl/⌘+D" },
+]
+
+[[area.group]]
+id = "effetti"
+title = "Effetti e deformazioni"
+text = "Gli effetti si applicano in sequenza sopra il disegno senza toccare l’originale: ogni passo si può cambiare, spegnere o togliere."
+image = "effects-gallery"
+alt = "La galleria degli effetti: scala e inclina, prospettiva, inviluppi, curvature, semplifica, griglia, irruvidisci, nodo intrecciato, specchio, copie ruotate, cerniera flessibile"
+cards = true
+features = [
+  { name = "Inviluppi", text = "Il disegno riempie una cornice a quattro angoli, o una con i bordi curvati dalle maniglie.", how = "Nella galleria scegli «Inviluppo a quattro angoli» o «Inviluppo curvo» e trascina le maniglie sul foglio. Le forme pronte (Arco, Onda, Ventaglio, Rigonfiamento, Strozzatura) partono da un inviluppo già impostato.", image = "d-envelope", alt = "Inviluppo curvo su un petalo del rosone, con le maniglie sul bordo e le opzioni dell’effetto" },
+  { name = "Griglia 16 punti", text = "Deforma liberamente spostando i punti di una griglia 4 × 4.", how = "Trascina le maniglie sul foglio: quelle d’angolo spostano i vertici, le altre curvano i lati e l’interno. Le coordinate dei 16 punti si possono anche scrivere.", pending = true, image = "d-lattice", alt = "Un rettangolo deformato dalla griglia di 16 punti, con le maniglie da trascinare" },
+  { name = "Semplifica", text = "Riduce i nodi restando entro lo scostamento che scegli.", how = "Scrivi lo «Scostamento massimo» e l’angolo oltre il quale uno spigolo va conservato. Il disegno originale resta: un tratto cambia solo se i nodi diminuiscono.", pending = true, image = "d-simplify", alt = "L’effetto Semplifica su una stella, con scostamento massimo e spigoli da conservare" },
+  { name = "Irruvidisci", text = "Spezza il contorno e sposta i nodi a caso, per un bordo irregolare.", how = "Regola il passo dei nodi e lo spostamento massimo; «Variante» cambia il disegno casuale, «Curve morbide» lo ammorbidisce.", pending = true, image = "d-roughen", alt = "Un cerchio con il contorno reso irregolare dall’effetto Irruvidisci" },
+  { name = "Nodo intrecciato", text = "A ogni incrocio interrompe il tratto che passa sotto, per i motivi a intreccio.", how = "Serve un disegno che si incrocia. Scrivi la larghezza dell’interruzione; «Inverti sopra e sotto» scambia i passaggi.", pending = true, image = "d-knot", alt = "Nodo intrecciato: stelle sovrapposte con il tratto interrotto dove passa sotto" },
+  { name = "Specchio", text = "Aggiunge il riflesso del disegno rispetto a un asse.", how = "Trascina sul foglio il centro dell’asse o la sua estremità, oppure scrivi posizione e angolo. «Mantieni l’originale» tiene anche il disegno di partenza.", pending = true, image = "d-mirror", alt = "Un petalo riflesso rispetto a un asse, con posizione e angolo dell’asse nel pannello" },
+  { name = "Copie ruotate", text = "Ripete il disegno attorno a un centro, come un rosone.", how = "Scrivi il numero di copie e l’angolo fra una e l’altra, oppure «Distribuisci sul giro completo». «Specchia una copia sì e una no» alterna i riflessi.", pending = true, image = "d-rotate-copies", alt = "Copie ruotate: un petalo ripetuto attorno a un centro" },
+  { name = "Cerniera flessibile", text = "Aggiunge i tagli sfalsati che rendono pieghevole un pannello rigido.", how = "Serve un contorno chiuso. Regola lunghezza del taglio, ponte fra due tagli, distanza fra le file e direzione. I valori vanno provati sul materiale.", pending = true, image = "d-hinge", alt = "Un pannello rettangolare con i tagli sfalsati della cerniera flessibile" },
+  { name = "La sequenza degli effetti", text = "Gli effetti si sommano uno dopo l’altro, fino a 64, e l’ordine conta.", how = "Seleziona un solo oggetto vettoriale e scegli Oggetti → Geometria → Deforma / effetti… «Aggiungi effetto» apre la galleria. Nella sequenza trascini un effetto per spostarlo (da tastiera Alt+Su e Alt+Giù), lo spegni con la sua spunta o lo togli. Applica conferma.", after = "Il disegno di partenza resta intatto: riapri il pannello per cambiare un valore, «Mostra originale» lo fa vedere sotto il risultato." },
+  { name = "Scala, inclina, prospettiva", text = "Trasformazioni con valori esatti, oppure spostando i quattro angoli come in una vista prospettica.", how = "«Affine / inclinazione» ha i campi di scala, inclinazione e spostamento in X e Y. «Prospettiva» mette una maniglia su ogni angolo." },
+  { name = "Curvature", text = "Avvolge il disegno su un arco o gli fa seguire una curva aperta.", how = "«Curvatura circolare» chiede raggio, angolo iniziale e ampiezza. «Curvatura su guida aperta» segue una curva morbida e continua: spigoli e cuspidi vengono rifiutati senza toccare l’originale." },
+  { name = "Crea contorni indipendenti", text = "Dal risultato di un effetto ricava un tracciato vero, da modificare con i nodi.", how = "Nel pannello Effetti premi «Crea contorni indipendenti» quando l’anteprima è valida. L’oggetto con l’effetto resta com’è." },
+]
+
+[[area.group]]
+id = "disporre"
+title = "Trasformare e disporre"
+text = "Sposta, scala, ruota, allinea e distribuisci, con le maniglie o scrivendo i valori."
+image = "arrangement"
+alt = "Il pannello Allinea e distribuisci: allineamenti, distribuzione, spaziatura precisa e dimensioni uniformi"
+cards = true
+features = [
+  { name = "Posizione e misure", text = "I campi in alto mostrano posizione e misure della selezione, e le cambiano.", how = "Scrivi X, Y, larghezza e altezza in millimetri, oppure una percentuale di scala. Il lucchetto blocca le proporzioni. La griglia a nove punti sceglie il riferimento: l’angolo, il lato o il centro che resta fermo.", image = "d-transform", alt = "I campi X, Y, larghezza, altezza e percentuale, con il lucchetto delle proporzioni e la griglia dei riferimenti" },
+  { name = "Allinea e distribuisci", text = "Mette in riga gli oggetti e ne pareggia le distanze.", how = "Seleziona almeno due oggetti e apri «Allinea e distribuisci». Il Riferimento è l’ingombro della selezione, la pagina o un oggetto che scegli. Sei pulsanti allineano bordi e centri; Distribuisci lavora sui centri o a spazi uguali e chiede almeno tre oggetti.", after = "«Sposta selezione come blocco» porta l’intera selezione sul riferimento senza cambiarne la disposizione interna.", image = "d-align", alt = "Pannello Allinea e distribuisci: riferimento, allineamenti orizzontali e verticali, distribuzione per centri o a spazi uguali" },
+  { name = "Spaziatura precisa", text = "Una distanza esatta fra gli oggetti, riga per riga.", how = "Scrivi lo spazio orizzontale o verticale in millimetri e premi il pulsante accanto. In ogni riga resta fermo l’oggetto più a sinistra, in ogni colonna quello più in alto. «Un’unica fila» mette tutti gli oggetti su una fila sola.", pending = true, image = "d-gap", alt = "Spaziatura precisa: una distanza in millimetri fra gli oggetti, in orizzontale e in verticale" },
+  { name = "Uniforma dimensioni", text = "Stessa larghezza o stessa altezza per tutti gli oggetti scelti.", how = "Seleziona per primo l’oggetto che fa da modello, poi gli altri, e premi uno dei due pulsanti in fondo al pannello." },
+  { name = "Maniglie", text = "Trascina una maniglia per scalare la selezione: il lato opposto resta fermo.", how = "«Ruota con le maniglie», nel menu Oggetti, aggiunge la rotazione a mano. Con il clic destro sul centro di rotazione lo sposti o lo ripristini." },
+  { name = "Ruota e specchia", text = "Rotazioni di 90° e riflessi con un comando; ogni altro angolo scrivendolo.", how = "Oggetti → Trasforma: Ruota di 90° in senso orario o antiorario, Specchia orizzontalmente o verticalmente. Il pulsante di rotazione nella barra in alto accetta un angolo, assoluto o relativo, e passi di 15°." },
+  { name = "Spostare con le frecce", text = "Ogni pressione sposta la selezione di 1 mm.", keys = "← → ↑ ↓", how = "Con Shift il passo diventa 10 mm, con Ctrl 0,1 mm." },
+  { name = "Gruppi", text = "Più oggetti si spostano e si trasformano come uno solo.", how = "Oggetti → Disponi → Raggruppa selezione; «Separa gruppo» toglie un livello e conserva i sottogruppi. «Entra nel gruppo» permette di modificare un solo elemento." },
+  { name = "Taglia, copia, incolla", text = "Gli appunti portano gli oggetti da una pagina all’altra.", keys = "Ctrl/⌘+X · C · V", how = "Oltre agli oggetti copiati nel programma, Incolla accetta un’immagine, testo SVG o file SVG, PDF, PNG e JPEG copiati dal sistema." },
+  { name = "Seleziona tutto", text = "Sceglie tutti gli oggetti della pagina attiva; trascinando un riquadro sul foglio scegli quelli che contiene per intero.", keys = "Ctrl/⌘+A" },
+]
+
+[[area]]
+slug = "testo-e-simboli"
+menu = "draw"
+scene = "testo-e-simboli"
+title = "Testo, codici e simboli"
+short = "Scritte, serie da CSV, QR, icone"
+summary = "Scritte da incidere o da tagliare, targhette in serie da un elenco di dati, codici QR e a barre, simboli pronti."
+
+[[area.group]]
+id = "testo"
+title = "Testo"
+text = "Scrivi direttamente sul foglio: il testo resta modificabile finché non lo converti in tracciato."
+image = "text"
+alt = "Il pannello Testo: carattere, altezza, spaziature, curvatura e allineamenti"
+cards = true
+features = [
+  { name = "Scrivere sul foglio", text = "Scegli lo strumento Testo, fai clic sul foglio e scrivi: le lettere compaiono dove resteranno.", keys = "Cmd/Ctrl+Enter · Esc", how = "«Crea testo…», poi un clic sul foglio. Scrivi lì oppure nel riquadro Testo del pannello; Invio va a capo.", after = "Il testo resta testo: «Modifica testo» riapre lo stesso pannello con tutto com’era." },
+  { name = "Caratteri del computer", text = "I font installati, con grassetto, corsivo e maiuscolo.", how = "Nella scheda «Normale» scegli Carattere e Stile; i tre pulsanti accanto danno Grassetto, Corsivo e Maiuscolo.", after = "Se il carattere non ha lo stile chiesto il pannello lo dice, invece di imitarlo." },
+  { name = "Caratteri a linea singola", text = "Il laser percorre una sola linea per lettera invece del contorno: l’incisione di una scritta dura molto meno.", how = "Scheda «Linea singola» dello stesso pannello.", after = "Questi caratteri hanno un solo stile e nessun contorno da unire: le due opzioni si spengono." },
+  { name = "Sfoglia font", text = "Un elenco con la tua scritta in anteprima, la ricerca per nome e il caricamento di font da file.", how = "«Sfoglia font…»: cerchi, spunti «Solo font compatibili con il testo», carichi un file con «Carica font…», confermi con «Usa questo font».", after = "L’anteprima dà le dimensioni in millimetri e i caratteri che mancano al font. Il disegno cambia solo quando confermi il pannello del testo.", image = "d-fonts", alt = "Finestra Sfoglia font: l’elenco con la scritta in anteprima e il contorno del carattere scelto" },
+  { name = "Misure e allineamento", text = "Altezza delle lettere in millimetri, altezza della riga, spaziatura, allineamento orizzontale e verticale.", how = "Campi «Altezza», «Altezza riga» e «Spaziatura orizzontale»; «Adatta» porta l’altezza riga a quella del testo, accenti e discendenti compresi.", after = "Se la scritta diventa più grande della pagina il pannello avvisa che uscirà dai bordi." },
+  { name = "Curvatura circolare", text = "Piega la scritta ad arco con un solo valore in gradi.", how = "Campo «Curvatura circolare» del pannello Testo.", after = "Le lettere seguono l’arco conservando le proprie curve. Vale per una sola riga." },
+  { name = "Testo su percorso", text = "La scritta segue una linea o una curva che hai disegnato.", how = "Selezioni un testo e un percorso, poi «Testo su percorso…»: allineamento a Inizio, Centro o Fine, distanza iniziale, distanza dalla linea di base, spaziatura aggiuntiva, «Inverti percorso».", after = "Il percorso di partenza resta com’è. «Distacca dal percorso» ricrea la scritta diritta.", image = "d-text-path", alt = "Pannello Testo su percorso: la scritta diritta e, in anteprima, la stessa scritta lungo una curva" },
+  { name = "Unisci contorni sovrapposti", text = "Le lettere che si toccano diventano un solo contorno: tagliata, la scritta resta in un pezzo.", how = "Casella «Unisci contorni sovrapposti» in fondo al pannello Testo.", after = "Il carattere non viene modificato: tolta la spunta, le lettere tornano separate." },
+  { name = "Preset del testo", text = "Carattere, misure e allineamenti salvati con un nome, da richiamare alla scritta successiva.", how = "Menu «Preset» in cima al pannello: «Salva con nome…», poi aggiorna, rinomina, duplica, elimina; «Importa da file…» ed «Esporta su file…» li portano su un altro computer.", after = "Finché non scegli un preset il menu mostra «Personalizzato».", image = "d-text-presets", alt = "Il menu Preset del pannello Testo aperto, con le voci per salvare, rinominare, importare ed esportare" },
+]
+
+[[area.group]]
+id = "serie"
+title = "Testo in serie"
+text = "Prepari una targhetta modello, importi un elenco e ottieni una targhetta per riga, già disposta sulle pagine."
+cards = true
+features = [
+  { name = "Partire da una targhetta", text = "Prepari un pezzo solo, con la scritta e, se vuoi, cornice e icone: la serie lo ripete cambiando il testo.", how = "Selezioni il testo e gli oggetti che devono stare in ogni copia, poi «Testo in serie…». Quattro schede: Dati, Modello, Disposizione, Controllo.", after = "Ogni valore sostituisce tutta la scritta: non servono segnaposto. A destra l’anteprima mostra l’elemento della riga scelta.", image = "d-series", alt = "Finestra Testo in serie, scheda Dati: tre righe di valori e l’anteprima dell’elemento della seconda riga" },
+  { name = "Scrivere i dati", text = "I valori si scrivono in una tabella, una riga per pezzo.", how = "Scheda «Dati»: scrivi nella riga vuota e ne compare un’altra. «Campi…» aggiunge colonne, la spunta «Includi» esclude una riga senza cancellarla.", after = "Le righe completamente vuote non producono copie." },
+  { name = "Importare da CSV o TSV", text = "L’elenco arriva da un foglio di calcolo esportato come testo.", how = "«Aggiungi o importa valori…» → «Importa CSV / TSV…»: scegli separatore (virgola, punto e virgola, tabulazione) e codifica, poi controlli gli abbinamenti dei campi.", after = "I dati originali restano consultabili nel progetto. Se il file non si legge, il messaggio dice di controllare file, codifica e separatore." },
+  { name = "Numeri di serie", text = "Una numerazione generata al posto di un elenco scritto a mano.", how = "In «Aggiungi o importa valori…», la numerazione: Inizio, Passo, Numero, Cifre, Prefisso e Suffisso.", after = "I numeri riempiono il campo scelto, una riga ciascuno." },
+  { name = "Quantità", text = "Una colonna dell’elenco dice quante copie fare di ogni riga.", how = "Casella «Quantità» nella scheda Dati.", after = "Il riepilogo del controllo conta righe incluse, copie e pagine." },
+  { name = "Testi lunghi", text = "Decidi che cosa succede quando un nome è più lungo dello spazio.", how = "Scheda «Modello», opzioni del testo: «Mantieni dimensioni», «A capo» o «Riduci per adattare», con larghezza e altezza dell’area, altezza minima del testo e righe massime.", after = "Un valore che non rientra nei limiti ferma la serie e indica riga e oggetto da correggere." },
+  { name = "Disposizione", text = "Una pagina per pezzo, oppure più pezzi a griglia sulla stessa pagina.", how = "Scheda «Disposizione»: «Una pagina per elemento» oppure «Griglia sulle pagine» con colonne, righe, distanze, margine e ordine di riempimento.", after = "L’intera griglia deve entrare nella pagina: spazi e margini non rimpiccioliscono il disegno." },
+  { name = "Controllo e creazione", text = "Prima di creare le copie il programma controlla tutta la serie, non solo il campione.", how = "«Controlla tutta la serie», poi «Crea N copie». «Salva solo il modello» tiene modello e dati nel progetto senza creare nulla.", after = "Le pagine generate si aggiungono, il disegno di partenza resta, e un solo Annulla toglie tutto.", image = "d-series-check", alt = "Scheda Controllo di Testo in serie: righe, copie e pagine contate, e l’anteprima della pagina con tre targhette" },
+  { name = "Aggiornare una serie", text = "Se i dati cambiano, vedi che cosa cambierà prima di toccare le copie già fatte.", how = "«Controlla aggiornamento serie…» elenca elementi nuovi, rimossi, modificati e invariati.", after = "Per ogni copia ritoccata a mano scegli: sostituirla con la versione generata, oppure conservarla e scollegarla dalla serie." },
+]
+
+[[area.group]]
+id = "codici"
+title = "Codici"
+text = "Codici QR e a barre generati alla misura che serve, pronti per l’incisione."
+image = "qr"
+alt = "Il pannello QR / Codice a barre: contenuto, larghezza, correzione degli errori e margine"
+cards = true
+features = [
+  { name = "Codice QR", text = "Un QR alla misura che serve, dal testo o dall’indirizzo che scrivi.", how = "Strumento codici, un clic sul foglio: Contenuto, Correzione errori da Bassa (L) ad Alta (H), Versione, Margine libero, e la misura data come Larghezza totale o Larghezza modulo.", after = "Sotto i campi leggi le dimensioni finali, il lato del modulo in millimetri e la versione del QR." },
+  { name = "Codice a barre", text = "Code 128, per numeri di serie ed etichette.", how = "Lo stesso pannello, con «Altezza barre» e la larghezza del modulo.", after = "Compare sul foglio in anteprima mentre cambi i valori.", image = "d-barcode", alt = "Un codice a barre posato su una targhetta" },
+  { name = "Testo leggibile", text = "Sotto il codice puoi mettere il contenuto in chiaro, o una didascalia tua.", how = "Casella «Testo leggibile»: «Usa il contenuto del codice» oppure «Testo della didascalia», con «Altezza testo».", after = "La didascalia usa un carattere vettoriale incluso nel programma, uguale su ogni computer." },
+  { name = "Già su un livello di riempimento", text = "Il codice nasce pronto per l’incisione, senza passaggi in più.", how = "Menu «Livello di riempimento»: uno dei livelli Riempimento del lavoro, oppure «Nuovo livello di riempimento».", after = "Alla conferma una riga dice su quale livello è finito." },
+  { name = "Preset dei codici", text = "Misure e opzioni salvate con un nome, per rifare lo stesso codice su un altro pezzo.", how = "Menu «Preset» in cima al pannello: salva con nome, aggiorna, rinomina, duplica, elimina, importa ed esporta.", after = "I preset dei codici sono separati da quelli del testo.", image = "d-code-presets", alt = "Il menu Preset del pannello QR / Codice a barre aperto, con un QR in anteprima sul foglio" },
+]
+
+[[area.group]]
+id = "simboli"
+title = "Simboli"
+text = "Forme e icone pronte, da cercare per nome e posare sul foglio."
+image = "symbols"
+alt = "La finestra Simboli con la raccolta inclusa nel programma"
+cards = true
+features = [
+  { name = "Raccolta inclusa", text = "Dieci forme di base già nel programma: freccia, fulmine, croce, rombo, esagono, anello, stella, targhetta e altre.", how = "Finestra «Simboli»: la raccolta «SparkLine Originals» è nell’elenco a sinistra.", after = "Non serve scaricare nulla." },
+  { name = "Cercare", text = "Trovi un’icona per nome fra tutte le raccolte installate, o in una sola.", how = "Campo di ricerca e «Cerca»; «Solo raccolta selezionata» restringe alla raccolta evidenziata.", after = "La ricerca usa i nomi originali in inglese e lavora sul computer, senza richieste in rete." },
+  { name = "Inserire", text = "Il simbolo arriva sul foglio come tracciato modificabile.", keys = "Esc", how = "Scegli il simbolo e premi «Inserisci»; poi lo sposti e fai clic dove deve stare. Esc annulla.", after = "Va su un livello Linea e deve stare tutto dentro la pagina: se manca una delle due cose, il programma lo dice." },
+  { name = "Librerie di icone", text = "Altre raccolte di icone si aggiungono, si aggiornano e si tolgono dalla stessa finestra.", how = "«Gestisci librerie…»: per ogni libreria numero di icone, licenza e dimensione, con «Aggiungi», «Aggiorna» e «Rimuovi».", after = "Una libreria installata resta disponibile senza rete." },
+  { name = "I tuoi SVG", text = "Un disegno tuo diventa un simbolo da riusare.", how = "«Gestisci librerie…», poi «Importa SVG…».", after = "Se il file non contiene geometria vettoriale utilizzabile, l’importazione lo segnala invece di inserire un simbolo vuoto." },
+]
+
+[[area]]
+slug = "immagini"
+menu = "draw"
+scene = "immagini"
+title = "Immagini"
+short = "Foto da incidere, vettorizzazione"
+summary = "Foto e disegni preparati per l’incisione, oppure trasformati in tracciati da tagliare."
+
+[[area.group]]
+id = "regolare"
+title = "Regolare"
+text = "Regoli luminosità, contrasto e soglia e vedi subito come verrà incisa l’immagine."
+image = "image"
+alt = "Il pannello Immagine con luminosità, contrasto, gamma, soglia e retinatura"
+features = [
+  { name = "Toni", text = "Luminosità, contrasto, gamma, soglia e inversione." },
+  { name = "Confronto", text = "Guardi l’originale, il risultato o i due affiancati." },
+  { name = "Ritaglio e orientamento", text = "Ritaglio in pixel, riflessione e rotazione." },
+]
+
+[[area.group]]
+id = "retinatura"
+title = "Retinatura"
+text = "Un laser non fa i grigi: accende o spegne. La retinatura (dithering) traduce le sfumature in punti più o meno fitti."
+features = [
+  { name = "Quattro metodi", text = "Floyd–Steinberg, Atkinson, Stucki e ordinato 4 × 4." },
+  { name = "Livello Immagine", text = "Intervallo fra le righe, oltrepassamento ai lati (overscan) e scansione nei due sensi.", image = "d-layer-image", alt = "Impostazioni di un livello Immagine: velocità, potenza, intervallo fra le righe, toni e retinatura" },
+  { name = "Provini", text = "Scala di grigi, retinatura e intervallo si provano sul materiale con i test di calibrazione." },
+]
+
+[[area.group]]
+id = "vettorizzare"
+title = "Vettorizzare"
+text = "Da un’immagine a tracciati, per tagliare o incidere a linea quello che era una figura fatta di pixel."
+features = [
+  { name = "Contorni", text = "Il bordo delle zone scure, con curve morbide, spigoli dei pixel o poligoni." },
+  { name = "Linea centrale", text = "Per i disegni a tratto: una sola linea al centro di ogni segno." },
+  { name = "Regioni colorate", text = "Riduce l’immagine a pochi colori, che puoi correggere; ogni colore diventa un livello." },
+  { name = "Confini tracciati una volta", text = "Dove due colori si toccano il confine viene tracciato una volta sola, così il laser non ci passa due volte." },
+]
+
+[[area]]
+slug = "file"
+menu = "draw"
+scene = "importare"
+title = "Aprire, importare, esportare"
+short = "LightBurn, SVG, PDF, G-code"
+summary = "Apre i progetti LightBurn, importa SVG, PDF e immagini, esporta G-code, SVG e PDF. A ogni importazione elenca quello che è entrato e quello che è rimasto fuori."
+
+[[area.group]]
+id = "progetti"
+title = "Progetti"
+text = "Un progetto è un file .spark: contiene uno o più Job, ciascuno con le sue pagine. Come funzionano è spiegato nella pagina «Job e pagine»."
+features = [
+  { name = "Job e pagine", text = "Più Job e più pagine nello stesso progetto: si dispongono, si duplicano, si rinominano." },
+  { name = "Progetti LightBurn", text = "Apre i file .lbrn e .lbrn2; quello che non viene gestito è dichiarato all’apertura." },
+  { name = "Formato .spark", text = "I progetti si salvano in .spark. Quelli di versioni precedenti si convertono con «Salva con nome»." },
+  { name = "Recupero del lavoro", text = "Dopo una chiusura imprevista puoi recuperare quello che stavi facendo, o scartarlo." },
+]
+
+[[area.group]]
+id = "importare"
+title = "Importare"
+text = "Prima di entrare nel disegno, un file passa da una finestra di controllo: vedi che cosa arriva e associ i colori ai livelli."
+image = "import-svg"
+alt = "Il controllo dell’importazione di un SVG: caratteri mancanti, effetti non gestiti, colori da associare ai livelli"
+features = [
+  { name = "SVG", text = "Associ i colori del file ai livelli di lavorazione e scegli se tenere la sua pagina." },
+  { name = "PDF", text = "Scegli le pagine e importi i tracciati vettoriali." },
+  { name = "Immagini", text = "PNG e JPG entrano nel foglio pronti per essere regolati e incisi." },
+  { name = "Sfumature SVG", text = "Una forma riempita con una sfumatura entra come immagine della forma, da incidere come le altre immagini; il contorno disegnato nel file resta vettoriale.", pending = true },
+  { name = "Incolla da altri programmi", text = "Un’immagine, un disegno SVG o dei file copiati altrove si incollano sulla pagina attiva, dove si trova il puntatore, con gli stessi controlli dell’importazione.", pending = true },
+  { name = "Contorni da FreeCAD", text = "I contorni 2D di un file .FCStd, senza modificare il progetto di origine." },
+  { name = "Rapporto di importazione", text = "Caratteri mancanti, effetti non gestiti ed elementi lasciati fuori vengono elencati. La scala non cambia mai senza avviso." },
+]
+
+[[area.group]]
+id = "esportare"
+title = "Esportare"
+text = "G-code per la macchina; SVG e PDF per gli altri programmi."
+features = [
+  { name = "G-code", text = "Lo stesso percorso che vedi in anteprima, scritto su file." },
+  { name = "SVG", text = "La pagina attiva, con i gruppi e l’ordine del disegno." },
+  { name = "PDF", text = "La selezione, una pagina, un lavoro o tutto il progetto.", image = "d-export-pdf", alt = "Esporta PDF: selezione, pagina attiva, Job attivo o intero progetto" },
+  { name = "Immagine dell’anteprima", text = "Una figura della lavorazione prevista, da allegare o archiviare." },
+]
+
+# ----------------------------------------------------------------- Genera
+
+[[area]]
+slug = "scatole"
+menu = "make"
+scene = "scatole"
+title = "Scatole e cartoni"
+short = "Incastri, scomparti, coperchi, astucci"
+summary = "Scatole a incastri con scomparti e coperchi, e cartoni da piegare: dai le misure e ottieni i pezzi da tagliare."
+
+[[area.group]]
+id = "scatola"
+title = "Scatola a incastri"
+text = "Dai le misure e lo spessore vero del materiale: i pannelli escono con i denti e il gioco di montaggio già calcolati."
+image = "box-3d"
+alt = "Progettazione scatole: le misure a sinistra, la scatola montata in tre dimensioni a destra"
+features = [
+  { name = "Misure", text = "Interne o esterne; oppure dai la misura degli scomparti e la scatola si dimensiona di conseguenza." },
+  { name = "Incastri", text = "Denti calcolati sullo spessore reale, con il gioco di montaggio che scegli." },
+  { name = "Bordo in pendenza", text = "Il fronte più basso del retro, per espositori e vaschette.", pending = true, image = "d-box-slope", alt = "Vista 3D di una scatola con il fronte più basso del retro e gli scomparti" },
+  { name = "Fondo inclinato", text = "Il fondo sale verso il retro, mentre pareti e divisori restano verticali.", pending = true },
+  { name = "Pannelli fuori misura", text = "Un pannello più grande del foglio viene diviso in parti da unire." },
+  { name = "Fori e asole", text = "Aperture e asole nei pannelli." },
+]
+
+[[area.group]]
+id = "scomparti"
+title = "Scomparti e coperchi"
+text = "L’interno si disegna in pianta trascinando i divisori; il coperchio si sceglie fra sei tipi."
+image = "box-lid"
+alt = "La scheda Coperchio con i sei tipi di coperchio e la pianta degli scomparti"
+features = [
+  { name = "Scomparti", text = "Una griglia di divisori da trascinare; ogni vano mostra la sua misura." },
+  { name = "Sei coperchi", text = "Appoggiato, a cappuccio, rialzato su supporti, con bordo, con linguette, oppure un pannello interno che poggia sui divisori." },
+  { name = "Maniglie", text = "Arrotondata, trapezoidale, a doppia curva o a pomello." },
+]
+
+[[area.group]]
+id = "viste"
+title = "Viste e montaggio"
+text = "Prima di tagliare, la scatola si guarda montata in 3D e smontata sul piano."
+features = [
+  { name = "Vista 3D", text = "La scatola montata, con pareti trasparenti e coperchio sollevabile." },
+  { name = "Pezzi 2D e incastri", text = "I pezzi stesi sul piano e il dettaglio di ogni incastro, anche a tutto schermo.", image = "d-box-pieces", alt = "I pezzi di una scatola stesi sul piano, ciascuno con la sua sigla" },
+  { name = "Sigle dei pezzi", text = "Ogni pezzo porta una sigla; puoi aggiungere i riferimenti sui pezzi e una pagina di montaggio." },
+  { name = "Provino dell’incastro", text = "Un campione piccolo per trovare il gioco giusto prima di tagliare tutta la scatola." },
+  { name = "Subito in nesting", text = "I pezzi generati passano direttamente alla disposizione sul foglio." },
+]
+
+[[area.group]]
+id = "cartoni"
+title = "Cartoni da piegare"
+text = "Astucci e scatole americane in cartoncino e cartone ondulato, con i tagli e le pieghe su livelli separati."
+image = "carton"
+alt = "Un astuccio in cartoncino nella vista piegata, a metà della chiusura"
+features = [
+  { name = "Sei modelli", text = "Due astucci, una fascia e tre scatole americane (i modelli FEFCO 0201, 0200 e 0203 degli imballaggi).", pending = true },
+  { name = "Vista piegata", text = "Un cursore porta il cartone dal foglio steso alla scatola chiusa.", pending = true },
+  { name = "Pieghe", text = "Incisione leggera o tratteggio, su un livello a parte con la sua potenza.", pending = true },
+  { name = "Valori consigliati", text = "Linguette e alette proposte in base al tipo di cartone.", pending = true },
+]
+
+[[area.group]]
+id = "preset"
+title = "Preset e storico"
+text = "Le impostazioni di una scatola riuscita si salvano per riusarle."
+features = [
+  { name = "Preset", text = "Salvi le impostazioni con un nome, le esporti e le importi da file." },
+  { name = "Storico", text = "Le ultime scatole generate si richiamano da un elenco.", image = "d-box-history", alt = "Elenco delle ultime scatole generate, con data, misure e scomparti" },
+]
+
+[[area]]
+slug = "nesting"
+menu = "make"
+scene = "nesting"
+title = "Nesting"
+short = "Meno materiale, tagli condivisi"
+summary = "Dispone i pezzi sul foglio secondo la loro sagoma e accosta i lati dritti: quelli in comune si tagliano una volta per passata."
+
+[[area.group]]
+id = "disposizione"
+title = "Disposizione"
+text = "Scegli i pezzi e quante copie ne servono: il programma cerca come farli stare sul foglio."
+image = "nesting"
+alt = "La finestra Nesting: le impostazioni a sinistra, a destra la disposizione proposta per un alfabeto di lettere"
+features = [
+  { name = "Sagome irregolari", text = "Ogni pezzo viene disposto secondo la sua forma vera, non secondo il rettangolo che lo contiene." },
+  { name = "Obiettivo", text = "Chiedi di usare meno materiale, oppure di mettere in comune più tagli possibile." },
+  { name = "Rotazioni", text = "Nessuna, oppure a passi di 90, 45 o 15 gradi." },
+  { name = "Distanze", text = "Spazio fra i pezzi e margine dal bordo della pagina." },
+  { name = "Quantità", text = "Numero di copie per pezzo o per gruppo." },
+  { name = "Riempi il foglio", text = "Tante copie quante ne entrano nella pagina.", image = "d-nesting-fill", alt = "Riempi il foglio su tre lettere: dodici copie per tipo nell’anteprima della disposizione" },
+]
+
+[[area.group]]
+id = "tagli-condivisi"
+title = "Rientranze e tagli condivisi"
+text = "Sfruttare le rientranze risparmia materiale; mettere in comune i tagli risparmia tempo di macchina."
+features = [
+  { name = "Pezzi nelle rientranze", text = "Una sagoma entra nelle rientranze di un’altra, invece di starle accanto.", pending = true },
+  { name = "Tagli condivisi", text = "I lati dritti di due pezzi vengono accostati: il lato in comune si taglia una volta per passata.", pending = true },
+  { name = "Stima del risparmio", text = "Millimetri di taglio in comune e tempo risparmiato, mostrati prima di applicare.", pending = true },
+  { name = "Pezzi nei fori", text = "I fori dei pezzi grandi ospitano quelli piccoli." },
+  { name = "Oggetti interni", text = "Fori e incisioni dentro un pezzo si spostano insieme a lui." },
+]
+
+[[area.group]]
+id = "controllo"
+title = "Controllo"
+text = "La disposizione è una proposta: la guardi, e la applichi solo se va bene."
+features = [
+  { name = "Proposte verificate", text = "Prima di mostrarla, il programma ricontrolla la disposizione con un calcolo separato." },
+  { name = "Ricerca con limite", text = "Imposti il tempo massimo di ricerca, e puoi fermarla prima." },
+  { name = "Più pagine", text = "Quando il foglio non basta si aprono nuove pagine; gli originali restano dove sono." },
+  { name = "Pezzi non collocati", text = "Quello che non entra viene elencato a parte." },
+  { name = "Zone da evitare", text = "Escludi le parti di foglio già usate o difettose." },
+]
+
+# ----------------------------------------------------------------- Taglia
+
+[[area]]
+slug = "lavorazione"
+menu = "cut"
+scene = "lavorazione"
+title = "Preparare la lavorazione"
+short = "Livelli, materiali, anteprima, test"
+summary = "Velocità, potenza e passaggi per ogni livello, materiali salvati, ordine dei percorsi e un’anteprima che mostra quello che farà la macchina."
+
+[[area.group]]
+id = "livelli"
+title = "Livelli e fasi"
+text = "Ogni colore del disegno è un livello con la sua lavorazione: per esempio gli oggetti rossi si tagliano e quelli blu si incidono."
+image = "layer-fill"
+alt = "Le impostazioni di un livello a riempimento: velocità, potenza, intervallo fra le righe e direzione"
+cards = true
+features = [
+  { name = "Un colore, un livello", text = "Il colore di un oggetto dice a quale lavorazione appartiene: cambi colore e cambi lavorazione.", how = "Seleziona gli oggetti e fai clic su un colore della tavolozza in basso: il colore diventa quello attivo e gli oggetti selezionati passano a quel livello. Senza selezione, il colore scelto è quello dei prossimi oggetti che disegni.", image = "d-layer-palette", alt = "La tavolozza dei colori sotto il foglio, con i livelli in uso evidenziati" },
+  { name = "Pannello dei livelli", text = "Tutti i livelli del lavoro in una tabella, con i valori che contano a colpo d’occhio.", how = "Ogni riga mostra colore, modalità, velocità e potenza. Le due caselle decidono se il livello viene lavorato («Attiva lavorazione») e se è visibile sul foglio («Mostra disegno», che non cambia la lavorazione). Sotto la tabella correggi Velocità, Potenza, Passaggi e Intervallo del livello selezionato.", after = "Le frecce a destra spostano il livello nell’ordine di lavorazione; il cestino elimina un livello che non contiene oggetti.", image = "d-layer-panel", alt = "Il pannello Preparazione: quattro livelli con modalità, velocità e potenza, e i campi del livello selezionato" },
+  { name = "Tre modalità", text = "Linea per tagliare o marcare un contorno, riempimento per incidere una superficie, immagine per le foto.", how = "Scegli la modalità dal menu nella riga del livello: Linea, Riempimento o Immagine." },
+  { name = "Velocità, potenza, passaggi", text = "Ogni fase ha i suoi valori; i passaggi globali ripetono tutte le fasi del livello.", how = "Clic destro sulla riga del livello → «Modifica livelli…» apre «Impostazioni lavorazione»: a sinistra i livelli, a destra nome, «Passaggi globali» e, per ogni fase, Modalità, Velocità, Potenza e Passaggi. Applica conferma, Annulla lascia tutto com’era." },
+  { name = "Più fasi", text = "Lo stesso livello può incidere e poi tagliare, in fasi ordinate.", how = "In «Impostazioni lavorazione» il «+» accanto alle schede aggiunge una fase. L’ingranaggio sulla scheda la duplica, la elimina o la sposta; le schede si riordinano anche trascinandole. «Attiva fase» la esclude senza cancellarla." },
+  { name = "Riempimento", text = "A righe o a contorni concentrici, con angolo, tratteggio incrociato e righe nei due sensi.", how = "Nella fase a riempimento scegli il Metodo, Scansione o Contorni concentrici, poi l’intervallo fra le righe e l’angolo. «Incrociato» ripete le righe a novanta gradi, «Bidirezionale» incide all’andata e al ritorno, «Oltrepassamento» fa invertire la testa fuori dalla zona incisa." },
+  { name = "Contorni che si toccano", text = "Nel riempimento a righe un oggetto i cui contorni si toccano o si sovrappongono, come un fiore con i petali uniti al centro, viene inciso secondo la regola di riempimento del livello.", how = "La regola si sceglie nella fase a riempimento: «Pari / dispari» oppure «Avvolgimento non nullo».", pending = true },
+  { name = "Copia le impostazioni", text = "Le impostazioni di un livello si copiano su un altro, senza riscriverle.", how = "Clic destro sulla riga del livello → «Copia impostazioni di lavorazione»; poi clic destro sul livello di destinazione → «Incolla impostazioni di lavorazione»." },
+  { name = "Livelli di riferimento", text = "Un livello di riferimento mostra i suoi oggetti sul foglio ma non li invia mai alla macchina: serve per ingombri, dime e note." },
+  { name = "Valori di partenza", text = "Le impostazioni che ogni colore ha nei progetti nuovi si decidono una volta.", how = "Impostazioni → «Predefiniti livelli» elenca i valori di partenza per Linea, Riempimento e Immagine. Dall’editor del livello, il menu Preset offre «Salva predefinito», «Predefinito per tutti» e «Ripristina predefinito».", image = "d-layer-defaults", alt = "Predefiniti dei livelli: velocità, potenza, passaggi e intervallo per linea, riempimento e immagine" },
+]
+
+[[area.group]]
+id = "materiali"
+title = "Materiali e ricette"
+text = "Le impostazioni che funzionano su un materiale si salvano con il suo nome e il suo spessore."
+cards = true
+features = [
+  { name = "Libreria di materiali", text = "Materiale, spessore e ricetta, con ricerca.", how = "Nel pannello Preparazione apri la scheda «Materiali»: scegli la Libreria e cerca per materiale, spessore o nome della ricetta. Le ricette sono raggruppate per materiale e spessore.", after = "«Gestisci materiali…» crea, rinomina ed elimina le librerie e indica la macchina di riferimento di ciascuna.", image = "d-materials", alt = "La scheda Materiali: la libreria Atelier, una ricetta selezionata e i pulsanti Applica e Applica e collega" },
+  { name = "Ricette", text = "Salvi le impostazioni di un livello e le riapplichi; se poi cambi la ricetta, i livelli che la usano lo segnalano.", how = "Per salvare: «Gestisci materiali…» → «Salva dal livello…», poi nome, materiale e spessore. Per usare: seleziona la ricetta, scegli la Destinazione e premi «Applica», che copia i valori, oppure «Applica e collega», che tiene il legame con la ricetta.", after = "Un livello collegato mostra il suo stato: aggiornato, modificato localmente o con un aggiornamento disponibile. «Aggiorna» riprende i valori della ricetta, «Scollega» scioglie il legame." },
+  { name = "Importa ed esporta", text = "Le librerie si scambiano fra computer, con il controllo dei conflitti.", how = "In «Gestisci materiali…» usa «Esporta…» per salvare una libreria su file e «Importa…» per leggerne una. Prima di importare controlli il contenuto: come nuova libreria oppure unita a quella selezionata e, per le ricette con lo stesso nome, «Mantieni esistente», «Sostituisci» o «Mantieni entrambe»." },
+]
+
+[[area.group]]
+id = "taglio"
+title = "Dettagli di taglio"
+text = "Le regolazioni che decidono se un pezzo esce in misura, resta al suo posto e non porta il segno dell’attacco."
+cards = true
+features = [
+  { name = "Compensazione del taglio", text = "Sposta il percorso per tener conto della larghezza del raggio, così il pezzo esce alla misura disegnata.", how = "In «Impostazioni lavorazione», nella fase Linea, scrivi il valore in «Compensazione taglio». Il valore giusto per il tuo materiale si misura con il provino «Larghezza del taglio» di Test e calibrazione.", image = "d-layer-line", alt = "Impostazioni di un livello Linea: compensazione del taglio, ingresso, uscita, sovrataglio, perforazione e ponti di tenuta" },
+  { name = "Ingresso e uscita", text = "Il laser attacca e stacca fuori dal contorno, senza lasciare il segno sul pezzo.", how = "Nella fase Linea imposta la lunghezza di «Ingresso» e di «Uscita» in millimetri; a zero il taglio parte direttamente sul contorno.", image = "d-layer-cut-options", alt = "Le opzioni di taglio di una fase Linea: ingresso, uscita, sovrataglio, perforazione e ponti di tenuta" },
+  { name = "Sovrataglio", text = "Il taglio prosegue oltre il punto di chiusura, così il contorno si stacca pulito.", how = "Nella fase Linea scrivi in «Sovrataglio» di quanti millimetri il taglio deve superare il punto di partenza." },
+  { name = "Perforazione", text = "Tratto inciso e intervallo vuoto: una linea tratteggiata, per le pieghe e gli strappi.", how = "Attiva «Perforazione» nella fase Linea e imposta «Tratto inciso» e «Intervallo vuoto»." },
+  { name = "Ponti di tenuta", text = "Brevi tratti non tagliati che trattengono il pezzo nel foglio, con larghezza e potenza proprie.", how = "Nella fase Linea scegli «Ponti di tenuta»: Disattivati, Automatici o Manuali. Con gli automatici indichi quanti ponti e quanto larghi; «Potenza sui ponti» è la potenza usata nel tratto del ponte." },
+  { name = "Ponticelli manuali", text = "I ponti si mettono a mano, nei punti in cui il pezzo ha davvero bisogno di essere trattenuto.", how = "Seleziona il tracciato e scegli Oggetti → Percorsi → Ponticelli manuali…, o la stessa voce del clic destro. Fai clic sul contorno per aggiungere un punto, vicino a un punto per toglierlo; «Rimuovi punti» li cancella tutti. Applica conferma.", after = "I punti valgono quando i ponti di tenuta del livello sono su «Manuali».", image = "d-bridges", alt = "Ponticelli manuali: due punti di tenuta segnati in arancione sul contorno di un’asola" },
+]
+
+[[area.group]]
+id = "ordine"
+title = "Ordine dei percorsi"
+text = "Il programma decide in che ordine tagliare: meno spostamenti a vuoto, e i fori prima che il pezzo si stacchi dal foglio."
+image = "optimization"
+alt = "Il pannello Ottimizzazione percorsi: tagli condivisi, ordine di esecuzione e risultato in millimetri"
+cards = true
+features = [
+  { name = "Ottimizzazione dei percorsi", text = "Un pannello solo per decidere l’ordine dei tagli, con il risultato calcolato prima di applicarlo.", how = "Premi «Ottimizzazione…» nel pannello Macchina. Attiva «Ottimizza ordine percorsi» e scegli le preferenze: il risultato in basso si aggiorna a ogni scelta. «Applica al Job corrente» conferma, Annulla lascia l’ordine com’era.", after = "L’ordine fra livelli, ripetizioni, fasi e passate resta fisso: l’ottimizzazione riordina i percorsi al loro interno.", image = "d-optimization-options", alt = "Ottimizzazione percorsi: bordi condivisi, ordine di esecuzione, spostamenti e ingresso nei contorni" },
+  { name = "Prima le forme interne", text = "I fori si tagliano prima del contorno che li contiene.", how = "Attiva «Taglia prima le forme interne». Se un ritaglio verrebbe liberato prima di un taglio al suo interno, l’Anteprima lo segnala." },
+  { name = "Meno spostamenti", text = "Riduce i tragitti a laser spento e i cambi di direzione.", how = "«Riduci gli spostamenti» accorcia i tragitti a vuoto, «Riduci i cambi di direzione» li rende più regolari. «Ordine direzionale» fa procedere il lavoro da un lato all’altro del foglio." },
+  { name = "Tagli condivisi", text = "I lati in comune fra due pezzi si tagliano una volta per passata.", how = "Attiva «Taglia i bordi condivisi una volta per passata» e, se i pezzi non combaciano esattamente, alza la «Tolleranza di adiacenza». Funziona su lavorazioni Linea chiuse e compatibili fra loro." },
+  { name = "Gruppi e priorità", text = "L’ordine può seguire i gruppi del disegno o una priorità data agli oggetti.", how = "«Preferisci la continuità dei gruppi» finisce un gruppo prima di passare al successivo. «Usa le priorità degli oggetti» esegue prima gli oggetti con il valore più alto." },
+  { name = "Punto d’ingresso", text = "Il programma sceglie dove iniziare ogni contorno chiuso, e in che verso percorrerlo.", how = "Apri «Ingresso nei contorni»: «Scegli il punto iniziale migliore», «Scegli la direzione migliore», «Preferisci gli angoli» per nascondere l’attacco in uno spigolo, e la preferenza per gli ingressi che riducono le inversioni." },
+  { name = "Risultato in numeri", text = "Millimetri di taglio e di spostamento, prima e dopo l’ottimizzazione.", how = "«Risultato della bozza» mostra il taglio e gli spostamenti prima e dopo, i millimetri eliminati dai bordi condivisi e il numero di movimenti.", image = "d-optimization-result", alt = "Risultato della bozza: taglio e spostamenti prima e dopo, con i millimetri eliminati" },
+]
+
+[[area.group]]
+id = "anteprima"
+title = "Anteprima"
+text = "Il lavoro si riproduce nel tempo prima che parta. L’anteprima mostra lo stesso percorso che viene esportato in G-code o eseguito."
+image = "preview"
+alt = "L’Anteprima: percorso del laser, spostamenti a vuoto, tempi per livello e barra di riproduzione"
+cards = true
+features = [
+  { name = "Riproduzione", text = "Avanti, indietro, a velocità variabile o un movimento alla volta.", how = "Premi «Anteprima» nel pannello Macchina. «Riproduci» avvia il lavoro nel tempo; il cursore Posizione porta a un istante qualsiasi e «Velocità riproduzione» accelera. Le frecce doppie saltano all’inizio del movimento precedente o successivo, quelle con la barra all’inizio e alla fine.", after = "Sopra il cursore leggi se in quel punto il laser è acceso o spento e quale passata è in corso. Un clic sul disegno porta all’istante in cui la macchina passa di lì.", image = "d-preview-playback", alt = "La barra di riproduzione dell’Anteprima: posizione nel tempo, comandi di avanzamento e velocità" },
+  { name = "Spostamenti", text = "I tragitti a laser spento sono disegnati e contati.", how = "Le linee tratteggiate sono gli spostamenti a vuoto. La riga «Spostamenti» dell’elenco ne dà il tempo e la lunghezza; la sua casella li nasconde dal disegno." },
+  { name = "Livelli e tempo stimato", text = "Tempo e millimetri per ogni livello, e il totale del lavoro.", how = "A destra ogni livello ha il suo tempo e la sua lunghezza; sotto, «Tempo stimato» e i millimetri di taglio in totale. Le caselle nascondono un livello dal disegno senza cambiare la lavorazione.", after = "Il tempo non include le accelerazioni della macchina: il lavoro reale dura un po’ di più.", image = "d-preview-totals", alt = "L’elenco dei livelli dell’Anteprima con tempi e lunghezze, il totale e la scelta dei colori" },
+  { name = "Vista per potenza", text = "I colori seguono i livelli, oppure le tonalità seguono la potenza.", how = "In «Vista» scegli Colori: «Livello» oppure «Potenza». È solo una visualizzazione: la potenza preparata non cambia.", image = "d-preview-power", alt = "L’Anteprima con le tonalità in base alla potenza, a lavoro completato" },
+  { name = "Salva l’immagine", text = "L’anteprima si salva come immagine, con i colori, i livelli e gli spostamenti che stai guardando.", how = "I due pulsanti in alto a destra del disegno: «Adatta vista» riporta tutto il lavoro nella finestra, «Salva immagine…» lo scrive su file." },
+  { name = "Errori che dicono dove", text = "Se un lavoro non si può preparare, l’avviso nomina il livello o l’oggetto che lo impedisce e, dove può, che cosa fare.", how = "Se alcuni oggetti non hanno una lavorazione, l’avviso offre «Seleziona da assegnare»: li seleziona, tu scegli il livello e riprovi l’Anteprima.", pending = true },
+  { name = "Esporta G-code", text = "Direttamente dall’anteprima, senza ricalcolare.", how = "«Esporta G-code…» apre il riepilogo: profilo della macchina, area di lavoro e identità del piano. «Scegli file ed esporta…» scrive il file.", after = "Senza un dispositivo selezionato l’esportazione usa un profilo GRBL generico con l’area pari alla pagina, e lo dice." },
+]
+
+[[area.group]]
+id = "test"
+title = "Test e calibrazione"
+text = "Provini pronti da tagliare, per trovare i valori giusti per il tuo materiale e la tua macchina."
+image = "calibration"
+alt = "Test e calibrazione: una griglia di campioni con la potenza sulle colonne e la velocità sulle righe"
+cards = true
+features = [
+  { name = "Materiale", text = "Griglie di velocità, potenza, passaggi e intervallo, per incisione e per taglio.", how = "Apri «Test e calibrazione» dall’ultimo pulsante della barra a sinistra. Nella scheda Test scegli il «Tipo di test» e che cosa varia su Colonne e Righe, con minimo, massimo e numero di valori; «Usa liste di valori» accetta valori scritti a mano, separati da punto e virgola. L’anteprima si aggiorna; Applica mette il provino su una o più pagine.", after = "Ogni campione è un livello con i suoi valori, pronto per Anteprima e lavorazione come qualsiasi disegno.", image = "d-calibration-sample", alt = "Anteprima di un provino: una griglia di quadrati a velocità e potenze diverse" },
+  { name = "Impostazioni fisse", text = "I valori che non cambiano da un campione all’altro si scrivono una volta.", how = "Nella scheda «Lavorazione» imposti intervallo, angolo, oltrepassamento, passaggi e scansione bidirezionale. I campi che gli assi del test stanno già variando sono in grigio.", image = "d-calibration-processing", alt = "Test e calibrazione, scheda Lavorazione: le impostazioni fisse accanto all’anteprima della griglia" },
+  { name = "Campione ed etichette", text = "Dimensione dei campioni, distanza, intestazioni e griglia si regolano a parte.", how = "Nella scheda «Campione» scegli dimensione e distanza dei campioni, il margine della pagina, l’altezza, la velocità e la potenza delle etichette, e la lingua delle scritte." },
+  { name = "Preset dei test", text = "Un provino configurato si salva con un nome e si richiama quando arriva un materiale nuovo.", how = "Il menu «Preset» in alto a destra: «Salva con nome…», «Aggiorna preset», Rinomina, Duplica, Elimina, e «Importa da file…» ed «Esporta su file…» per passarlo a un altro computer.", image = "d-calibration-presets", alt = "Il menu Preset di Test e calibrazione: salva, aggiorna, importa ed esporta" },
+  { name = "Incastri e dimensioni", text = "Larghezza del taglio, accoppiamento fra due pezzi, dettaglio minimo, dimensioni, conicità del taglio.", how = "Scegli la famiglia «Incastri e dimensioni» e il tipo di test. Dopo il taglio, con il provino salvato aperto, «Risultati…» accanto al titolo registra per ogni campione l’esito, le note e le misure di tassello e apertura, da cui il programma ricava la larghezza del taglio." },
+  { name = "Diagnostica", text = "Messa a fuoco, allineamento della scansione, oltrepassamento, ripetibilità, uniformità.", how = "Scegli la famiglia «Diagnostica» e il tipo di test: ogni provino isola un solo difetto della macchina, così si capisce che cosa regolare." },
+  { name = "Immagine", text = "Scala di grigi, retinatura e intervallo fra le righe.", how = "Nella famiglia Materiale scegli come tipo di test Scala di grigi, Retinatura o Intervallo immagine." },
+  { name = "Dal provino alla ricetta", text = "Il campione riuscito diventa una ricetta della libreria materiali.", how = "In «Risultati…» scegli il campione e «Salva come ricetta…»: nome, libreria di destinazione, anche nuova, e conferma. Il test resta invariato." },
+]
+
+[[area]]
+slug = "macchina"
+menu = "cut"
+scene = "macchina"
+title = "Macchina"
+short = "GRBL, giro di contorno, esecuzione"
+summary = "Collegamento ai controller GRBL, movimento manuale, giro di contorno ed esecuzione del lavoro, senza un programma a parte per inviare il G-code."
+
+[[area.group]]
+id = "dispositivi"
+title = "Dispositivi e connessione"
+text = "Una configurazione guidata in tre passi: connessione, macchina, verifica."
+image = "devices"
+alt = "Configura dispositivo, passo Macchina: area di lavoro, azzeramento e orientamento degli assi"
+cards = true
+features = [
+  { name = "Controller", text = "Profili per GRBL 1.1h, grblHAL e FluidNC, collegati alla porta seriale USB.", how = "Apri «Dispositivi…» dal menu Macchina, oppure «Gestisci dispositivi…» nella scheda Connessione, e crea un dispositivo. Al primo passo gli dai un nome e scegli la porta seriale e il controller: Automatico lo riconosce alla connessione. Le linee DTR/RTS si lasciano attive, salvo schede che si riavviano all’apertura della porta.", image = "d-device-connection", alt = "Configura dispositivo, primo passo: porta seriale, controller, velocità di connessione e linee DTR/RTS" },
+  { name = "Area e assi", text = "Area di lavoro, azzeramento automatico (homing) oppure origine manuale, orientamento degli assi.", how = "Al secondo passo scrivi larghezza e altezza dell’area di lavoro e scegli come la macchina trova il suo riferimento: homing automatico, riferimento noto impostato a mano, oppure senza homing con origine manuale. «Dove si trova X0 Y0?» indica l’angolo fisico dello zero." },
+  { name = "Verifica prima di salvare", text = "L’ultimo passo riassume il dispositivo, e salvarlo non muove nulla.", how = "Il terzo passo elenca porta, controller, area di lavoro, posizionamento, homing, orientamento degli assi e intervallo di potenza. «Salva dispositivo» lo registra; «Indietro» torna a correggere.", after = "Il salvataggio non connette, non esegue l’homing, non muove, non sblocca e non aziona il laser.", image = "d-device-review", alt = "Configura dispositivo, terzo passo: il riepilogo da verificare prima di salvare" },
+  { name = "Connessione", text = "La macchina si collega solo quando lo chiedi tu.", how = "Nella scheda Connessione del pannello Macchina scegli dispositivo e porta, poi premi «Connetti». Lo stato in alto dice a che punto è: apertura, lettura delle impostazioni, verifica dello stato, poi «Connesso · pronto». «Disconnetti» chiude la porta.", after = "La scelta di dispositivo e porta viene ricordata, ma la connessione non parte mai da sola.", image = "d-connection", alt = "La scheda Connessione collegata al simulatore: stato, porta, firmware riconosciuto e i pulsanti Console, Macro e Diagnostica" },
+  { name = "Verifica del controller", text = "Alla connessione controlla firmware, modalità laser e potenza minima.", how = "Non c’è nulla da fare: il controllo parte con la connessione. Se il controller non risulta pronto, «Ricontrolla» lo rilegge senza chiudere la porta." },
+  { name = "Diagnostica", text = "Che cosa ha letto il programma dal controller, in una finestra sola.", how = "«Diagnostica» nella scheda Connessione mostra dispositivo, firmware, posizione di lavoro e di macchina, offset, intervallo di potenza, modalità laser, homing e unità delle risposte.", after = "«Registra la prossima connessione» tiene in memoria lo scambio iniziale, da allegare a una segnalazione: non aggiunge comandi.", image = "d-diagnostics", alt = "La finestra Diagnostica sul simulatore: firmware, posizioni, intervallo di potenza e modalità" },
+  { name = "Errori di connessione spiegati", text = "Porta non trovata, accesso negato, controller che non risponde: il messaggio dice qual è il caso.", how = "«Dettagli» accanto allo stato apre la causa e i riscontri del protocollo. «Prova connessione…», fra le opzioni accanto a Connetti, verifica la porta e ne dà un resoconto.", pending = true },
+  { name = "Simulatore integrato", text = "Un controller GRBL simulato, per provare il programma senza collegare la macchina.", how = "Fra le opzioni accanto a Connetti scegli «Connetti al simulatore». Posizione, movimento manuale, console e lavorazione rispondono come con una macchina, senza aprire una porta seriale." },
+]
+
+[[area.group]]
+id = "posizione"
+title = "Posizione e movimento"
+text = "Movimento manuale, zero di lavoro, posizioni salvate e parcheggio della testa."
+image = "parking"
+alt = "La finestra Parcheggio della testa: il punto, e quando andarci"
+cards = true
+features = [
+  { name = "Movimento manuale", text = "Frecce con passo regolabile, da un millesimo a cento millimetri.", how = "Nella scheda Posizione le quattro frecce spostano la testa di un «Passo» alla «Velocità» indicata. Con Shift il passo vale dieci volte, con Ctrl un decimo. «Attuale» mostra la posizione letta dal controller.", image = "d-jog", alt = "La scheda Posizione sul simulatore: posizione attuale, Vai a, posizioni salvate, frecce, passo e velocità" },
+  { name = "Vai a una coordinata", text = "La testa va a un punto scritto in numeri.", how = "Scrivi X e Y accanto a «Vai a» e premi «Vai»." },
+  { name = "Azzeramento e zero di lavoro", text = "L’azzeramento della macchina (homing) e l’origine da cui parte il lavoro.", how = "Il pulsante con la casa al centro delle frecce avvia l’homing. «Imposta origine…» fa della posizione attuale lo zero di lavoro, «Azzera origine…» lo toglie; entrambi chiedono conferma." },
+  { name = "Posizioni salvate", text = "Punti con un nome, da richiamare quando servono.", how = "Scegli un punto dal menu «Posizioni salvate» per andarci. «Gestisci…» apre l’elenco: dai un nome, scrivi X e Y oppure usa «Salva corrente» per prendere la posizione della testa.", after = "Le posizioni appartengono al dispositivo: cambiando macchina cambiano con lei.", image = "d-positions", alt = "Posizioni salvate: tre punti con il nome e le coordinate X e Y" },
+  { name = "Parcheggio della testa", text = "Un punto per ogni macchina dove la testa va a laser spento: a fine lavoro, dopo un azzeramento chiesto da te, o con «Vai al parcheggio».", how = "«Parcheggio» nella scheda Posizione apre la finestra: scegli il punto, fra Zero, Centro, Opposto o «Usa la posizione attuale», e quando andarci. Nella scheda Lavorazione «Parcheggia a fine lavoro» lo attiva per il lavoro.", pending = true },
+  { name = "Testa e selezione", text = "Porta la testa su un oggetto del disegno, oppure sposta l’oggetto dove si trova la testa.", how = "Con un oggetto selezionato, «Sposta laser sulla selezione» porta la testa sul punto di riferimento scelto dell’oggetto; «Sposta selezione alla posizione laser» fa il contrario, senza muovere la macchina." },
+]
+
+[[area.group]]
+id = "esecuzione"
+title = "Giro di contorno ed esecuzione"
+text = "Prima controlli dove cadrà il lavoro sul materiale, poi lo avvii e lo segui mentre procede."
+image = "live"
+alt = "La finestra «Lavoro in diretta» a metà di un lavoro: i tratti già eseguiti a colore pieno, tempi, livelli e comandi di pausa e arresto"
+cards = true
+features = [
+  { name = "La scheda Lavorazione", text = "Anteprima, contorno e avvio sono nello stesso posto, nell’ordine in cui si usano.", how = "Con la macchina connessa e pronta: «Anteprima» prepara e mostra il lavoro, «Contorno» controlla dove cade, «Avvia» lo esegue. Sotto scegli da dove inizia e che cosa lavorare.", image = "d-run", alt = "La scheda Lavorazione sul simulatore: Anteprima, Contorno, Avvia, Pausa, Arresta, punto di partenza e origine del lavoro" },
+  { name = "Giro di contorno", text = "La testa percorre l’ingombro del lavoro a laser spento, oppure a bassa potenza.", how = "Fatta l’Anteprima, «Contorno» apre il posizionamento: il disegno con il rettangolo d’ingombro e il contorno avvolgente, e la posizione della testa. Imposta la velocità e premi «Contorno rettangolare» o «Contorno avvolgente». «Sposta testa» la porta prima su un punto scelto con un clic o con X e Y.", after = "«Laser a bassa potenza» traccia il giro con il raggio visibile, al massimo al 5%, dopo una conferma a parte.", image = "d-frame", alt = "Posizionamento del contorno: il lavoro con il rettangolo d’ingombro, il contorno avvolgente e la posizione della testa" },
+  { name = "Da dove inizia", text = "Dallo zero di lavoro o dalla posizione corrente; scegli quale dei nove punti dell’ingombro coincide con l’origine.", how = "«Inizia da» sceglie il riferimento; i nove cerchi di «Origine del lavoro» indicano quale punto dell’ingombro cade su quel riferimento, dagli angoli al centro." },
+  { name = "Solo la selezione", text = "Puoi lavorare soltanto gli oggetti selezionati.", how = "Seleziona gli oggetti e attiva «Taglia gli oggetti selezionati» prima dell’Anteprima." },
+  { name = "Avvia, pausa, arresta", text = "Con la ripresa del lavoro e il recupero dopo un’interruzione.", how = "«Avvia» invia il lavoro verificato dall’Anteprima. «Pausa» lo sospende e diventa «Riprendi»; «Arresta» lo ferma e ricontrolla lo stato del controller prima di tornare a «Pronta»." },
+  { name = "Avanzamento", text = "Durante il lavoro la riga di stato mostra la percentuale e il tempo che manca, calcolati sui tempi del lavoro e non sul numero di righe.", pending = true },
+  { name = "Lavoro in diretta", text = "Il disegno del lavoro con i tratti già eseguiti a colore pieno e la posizione della testa; tempi, livelli e passate nella stessa finestra.", how = "Durante il lavoro il pulsante Anteprima diventa «Live». A destra leggi tempo trascorso, mancante e ora di fine prevista, velocità e potenza da programma, metri incisi e di spostamento, e lo stato di ogni livello. «Segui la testa» tiene la vista sul punto in lavorazione; Pausa e Arresta sono in basso.", after = "I tratti a colore pieno sono quelli confermati dal controller.", pending = true, image = "d-live-side", alt = "Lavoro in diretta, colonna di destra: tempi, velocità e potenza, metri eseguiti e stato dei livelli" },
+  { name = "Allarmi e interruzioni", text = "I codici d’allarme del controller sono accompagnati da una spiegazione, e un’interruzione lascia un resoconto.", how = "«Dettagli» accanto allo stato mostra l’ultima interruzione: ultima fase osservata, righe inviate e confermate, causa iniziale. «Copia resoconto» la porta negli appunti.", after = "Le righe confermate dicono che cosa ha ricevuto il controller, non che cosa è stato inciso: il pezzo va guardato." },
+]
+
+[[area.group]]
+id = "console"
+title = "Console e G-code"
+text = "Per chi vuole parlare direttamente con il controller."
+image = "machine"
+alt = "Il pannello Macchina collegato al simulatore: stato, console, macro e diagnostica"
+cards = true
+features = [
+  { name = "Console", text = "Interrogazioni in sola lettura al controller, con le risposte da copiare.", how = "«Console» nella scheda Connessione. I pulsanti inviano le interrogazioni più usate: Posizione, Firmware, Impostazioni, Modalità, Offset, Avvio; oppure scrivi la query e premi «Invia query». «Copia console» porta le risposte negli appunti, «Pulisci» le toglie.", after = "La console non invia comandi di movimento: per quelli ci sono il movimento manuale e le macro.", image = "d-console", alt = "La Console sul simulatore: i pulsanti delle interrogazioni e la risposta del controller" },
+  { name = "Macro", text = "Sequenze di comandi salvate con un nome; quelle che muovono la macchina chiedono conferma.", how = "«Macro» nella scheda Connessione: dai un nome, scrivi i comandi e premi «Salva nuova macro». I comandi vengono verificati al salvataggio; una macro rifiutata dice perché. «Esegui…» la avvia, «Carica» la riporta nei campi per modificarla.", image = "d-macros", alt = "Finestra Macro: nome, comandi verificati e le macro già salvate" },
+  { name = "G-code esterno", text = "Un file generato da un altro programma viene letto e verificato comando per comando prima dell’esecuzione.", how = "Scegli il file: «Verifica G-code esterno» ne legge ogni comando e mostra limiti dei movimenti e di lavorazione, velocità, potenza e soste. Solo dopo, «Esegui G-code verificato» lo invia.", after = "Se il file cambia sul disco durante la verifica, va verificato di nuovo." },
+]
+
+# -------------------------------------------------------------- Assistente
+
+[[area]]
+slug = "assistente"
+menu = "ai"
+scene = "assistente"
+title = "Assistente AI"
+short = "Chat sul disegno, con il servizio che scegli"
+summary = "Un pannello facoltativo che legge il disegno ed esegue i comandi del programma. Funziona con il servizio che scegli, e il programma è completo anche senza."
+
+[[area.group]]
+id = "chat"
+title = "Chat sul disegno"
+text = "Chiedi una modifica a parole. L’assistente la esegue con i comandi del programma: la vedi sul foglio e la annulli come una tua."
+image = "chat"
+alt = "Una richiesta all’assistente e il suo esito: la scritta «Benvenuti» centrata sulla prima targhetta, con il comando per annullare la modifica"
+features = [
+  { name = "Modifiche a parole", text = "«Scrivi Benvenuti al centro della prima targhetta»: l’assistente esegue, tu controlli." },
+  { name = "Stesso Annulla", text = "Esegue gli stessi comandi che useresti tu; un Annulla ritira la sua modifica." },
+  { name = "Contesto", text = "Legge il disegno, la selezione corrente, le pagine e i livelli." },
+  { name = "Allegati", text = "Immagini, file SVG, dati CSV o TSV da usare come riferimento." },
+  { name = "Dettatura", text = "Parli invece di scrivere, dove il sistema lo permette." },
+]
+
+[[area.group]]
+id = "attivita"
+title = "Attività e automatismi"
+text = "Per un lavoro in più passi l’assistente dichiara il piano e lo segue, fermandosi dove serve la tua revisione."
+features = [
+  { name = "Piano dell’attività", text = "Ogni passo ha il suo stato: da eseguire, in corso, in attesa della tua revisione, applicato." },
+  { name = "Ripresa", text = "Se ti fermi a metà, riparte dal disegno com’è in quel momento." },
+  { name = "Automatismi", text = "Una richiesta che ha funzionato si salva con un nome e si riesegue." },
+  { name = "Script", text = "Per i calcoli usa script Python, eseguiti da un interprete incluso nel programma, in un processo separato." },
+  { name = "Sempre fermabile", text = "Una richiesta si annulla mentre è in corso." },
+]
+
+[[area.group]]
+id = "connessioni"
+title = "Connessioni e riservatezza"
+text = "SparkLine Studio non include un servizio AI: colleghi quello che usi già, e il costo è quello del servizio."
+image = "settings-ai"
+alt = "Impostazioni, scheda AI: elenco delle connessioni, modello e verifica della connessione"
+features = [
+  { name = "La tua chiave API", text = "Per i servizi compatibili con le API di OpenAI o di Anthropic: indichi indirizzo e chiave, che resta sul tuo computer." },
+  { name = "Oppure una CLI", text = "Codex CLI o Claude CLI, se li hai già installati e configurati: usa il loro accesso, senza chiavi." },
+  { name = "Più connessioni", text = "Ne tieni diverse, ne scegli una predefinita e la verifichi con un pulsante." },
+  { name = "Modello e ragionamento", text = "Scegli il modello fra quelli rilevati e il livello di ragionamento." },
+  { name = "Consenso esplicito", text = "Prima di inviare la conversazione al servizio il programma te lo chiede." },
+  { name = "Cronologia", text = "Le conversazioni restano sul tuo computer e si cancellano quando vuoi." },
+  { name = "Errori spiegati", text = "Quota esaurita, modello non disponibile, rete assente: il messaggio dice qual è il caso e offre di riprovare." },
+]

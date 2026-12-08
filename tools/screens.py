@@ -1,0 +1,486 @@
+#!/usr/bin/env python3
+"""Retakes the site screenshots from the demonstration project.
+
+Drives a private copy of the application (its own bundle identity, settings
+and bridge folder) through the diagnostic bridge of the interface skill. The
+shared development copy and the operator's review copy are never touched.
+
+  screens.py setup [bundle.app]         make the private copy from the built development copy,
+                                        or from another built bundle (it is only read)
+  screens.py build                      build the private copy from the sources of the application checkout
+  screens.py all [names...]             every screen, both themes, every language
+  screens.py one <theme> <lang> [names...]
+                                        some screens in one look (dark|light, it|en)
+  screens.py publish                    convert the captures to the site's JPEG files
+  screens.py remove                     quit and delete the private copy
+
+The application checkout is the folder named by SPARKLINE_APP, or the sibling
+folder SparkLine-Standalone. Captures go to its evidence/site-screens/<lang>/<theme>/<name>.png
+(ignored by git); `publish` writes static/img/screens/<lang>/<theme>/<name>.jpg here.
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITE = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import demo_project  # noqa: E402
+
+# The application checkout: its interface skill drives the private copy, and
+# the captures stay in its ignored evidence folder.
+ROOT = demo_project.ROOT
+sys.path.insert(0, os.path.join(ROOT, ".agents", "skills", "sparkline-ui", "scripts"))
+import ui_loop  # noqa: E402
+
+COPY = ui_loop.Copy("SparkLine-Site-Shots.app", "org.sparkline.site.shots", "SparkLine Site Shots",
+                    "evidence/site-shots", background=True)
+CAPTURES = os.path.join(ROOT, "evidence", "site-screens")
+PUBLISHED = os.path.join(SITE, "static", "img", "screens")
+SIZE = (1440, 900)
+# The long side of a detail picture, in pixels.
+DETAIL = 1280
+LANGUAGES = {"it": "italian", "en": "english"}
+THEMES = ("dark", "light")
+CONNECTIONS = {"it": ("Assistente principale", "Assistente di riserva"),
+               "en": ("Main assistant", "Backup assistant")}
+# The chat screen shows one real exchange: each capture sends this request to
+# the copy's default AI connection, with the demonstration drawing as context.
+# The operator authorised it for the site screenshots on 8 December 2026.
+CHAT_REQUEST = {
+    "it": "Scrivi «Benvenuti» al centro della prima targhetta in alto, alto circa 14 mm, "
+          "sul livello di incisione.",
+    "en": "Write “Welcome” in the middle of the top tag, about 14 mm tall, on the engraving layer.",
+}
+CHAT_CONNECTION = "chat-claude"
+
+
+def screens():
+    """Name, scene, then the bridge commands that set the screen up, in order.
+
+    A command value may be a function of the scene's object ids, for selections.
+    """
+    pick = lambda *keys: (lambda ids: [ids[key] for key in keys])
+    group = lambda prefix, count: (lambda ids: [ids[f"{prefix}{n}"] for n in range(1, count + 1)])
+    dialog = lambda name, **more: [dict({"command": "open_dialog", "dialog": name}, **more)]
+    fit = [{"command": "fit"}]
+    # The bridge can only frame the active Page. Framing it in a small window
+    # and then widening the window keeps that zoom and shows the Pages beside
+    # it and the Jobs below: the whole workspace, as after zooming out.
+    overview = [{"command": "resize", "width": 836, "height": 540}, {"wait": 2}, {"command": "fit"}, {"wait": 2},
+                {"command": "resize", "width": SIZE[0], "height": SIZE[1]}, {"wait": 2}]
+    return [
+        ("main", "bottega", fit),
+        ("workspace", "ordine", overview),
+        ("page-settings", "ordine", overview + dialog("page_settings")),
+        ("job-settings", "ordine", overview + dialog("job_page_defaults")),
+        ("box-3d", "bottega", dialog("box_designer", section="assembly")),
+        ("box-lid", "bottega", dialog("box_designer", section="lid_choices")),
+        ("carton", "bottega", dialog("box_designer", carton={
+            "model": "reverse_tuck", "board": "paperboard", "length": 50, "width": 25, "height": 85,
+            "thickness": 0.4}, carton_fold=0.6)),
+        ("shapes", "forme", dialog("live_shape", select=pick("card"), section="round") + fit),
+        ("effects-gallery", "rosone", dialog("effects", select=pick("petal1"), section="gallery")),
+        ("pattern", "rosone", dialog("pattern", select=pick("seed", "guide")) + fit),
+        ("boolean", "meccanismo", dialog("boolean", select=pick("cam_disc", "cam_lobe")) + fit),
+        ("measurement", "meccanismo", dialog("measurement", select=pick("wheel1", "wheel3")) + fit),
+        ("offset", "skyline", dialog("offset", select=pick("houses"), section="first_side") + fit),
+        ("arrangement", "skyline", dialog("arrangement")),
+        # The fonts of the system load in the background: the panel needs a moment.
+        ("text", "insegna", dialog("text_editor", text="Atelier") + fit + [{"wait": 8}]),
+        ("qr", "insegna", dialog("code_editor", kind="qr") + fit),
+        ("symbols", "bottega", dialog("symbols")),
+        ("image", "puzzle", dialog("image_editor", select=pick("picture")) + fit),
+        ("import-svg", "bottega", dialog("import_artwork", section="review")),
+        ("calibration", "bottega", dialog("calibration")),
+        ("layer-fill", "bottega", dialog("layer_editor", layer=lambda ids: ids["layers"]["engrave"], mode="fill")),
+        ("optimization", "targhette", dialog("optimization") + fit + [{"wait": 4}]),
+        ("devices", "bottega", dialog("devices", section="machine")),
+        ("machine", "bottega", dialog("machine_connection", section="simulator")),
+        ("parking", "bottega", dialog("parking") + fit),
+        # The bridge shows the Live window on a sample of the drawing's own plan,
+        # stopped at a fraction of it: no job runs and no machine is involved.
+        ("live", "bottega", dialog("live", fraction=0.55) + fit + [{"wait": 3}]),
+        ("chat", "insegna", fit + dialog("chat") + [{"chat": True}, {"wait": 2}]),
+        ("settings-ai", "bottega", dialog("settings", section="ai")),
+        ("nesting", "alfabeto", dialog("nesting", select=group("letter", 26), quantity=2, rotation="deg90")
+         + [{"command": "nesting_calculate"}, {"wait": 12}]),
+        ("preview", "bottega", [{"command": "preview"}, {"until": "preview"},
+                                {"command": "preview_view", "time_fraction": 0.8, "colors": "layer"}]),
+    ]
+
+
+def details():
+    """Small pictures of one function each: name, scene, commands, the part of
+    the window to keep and, for a picture taken in a smaller window, its size.
+
+    The part is (x, y, width, height) in window points, measured on a capture;
+    None keeps the whole window. `publish` cuts it out of the full capture, so
+    a rectangle can be corrected without taking the picture again. A detail is
+    a cut of a real frame: nothing is redrawn.
+    """
+    pick = lambda *keys: (lambda ids: [ids[key] for key in keys])
+    dialog = lambda name, **more: [dict({"command": "open_dialog", "dialog": name}, **more)]
+    fit = [{"command": "fit"}]
+    layer = lambda key: (lambda ids: ids["layers"][key])
+    box = lambda **more: dialog("box_designer", **more)
+    return [
+        ("d-side", "meccanismo", dialog("measurement") + fit
+         + dialog("measurement", hover=[134.0, 160.0], pin=True, mode="object"), (288, 522, 378, 252)),
+        ("d-snap", "bottega", dialog("settings", section="snap"), (334, 51, 754, 788)),
+        ("d-dogbone", "meccanismo", dialog("corners", select=pick("bracket"), section="dogbone") + fit, (1070, 84, 370, 410)),
+        ("d-corner-round", "meccanismo", dialog("corners", select=pick("bracket"), section="round") + fit, (1070, 84, 370, 410)),
+        ("d-chamfer", "meccanismo", dialog("corners", select=pick("bracket"), section="chamfer") + fit, (1070, 84, 370, 410)),
+        ("d-corner-inverse", "meccanismo", dialog("corners", select=pick("bracket"), section="inverse_round") + fit, (1070, 84, 370, 410)),
+        ("d-boolean-ops", "meccanismo", dialog("boolean", select=pick("cam_disc", "cam_lobe")) + fit, (1074, 84, 362, 250)),
+        ("d-transform", "skyline", dialog("arrangement"), (196, 2, 440, 74)),
+        ("d-align", "skyline", dialog("arrangement"), (1074, 84, 362, 322)),
+        ("d-offset-panel", "skyline", dialog("offset", select=pick("houses"), section="first_side") + fit,
+         (1074, 84, 362, 470)),
+        ("d-simplify", "forme", dialog("effects", select=pick("pointed"), section="simplify"), (740, 330, 696, 460)),
+        ("d-knot", "forme", dialog("effects", select=pick("pointed"), section="knot"), (740, 330, 696, 460)),
+        ("d-rotate-copies", "rosone", dialog("effects", select=pick("petal1"), section="rotate"), (780, 250, 656, 450)),
+        ("d-blend", "forme", dialog("blend", select=pick("circle", "pointed")) + fit, (180, 486, 644, 234)),
+        ("d-envelope", "rosone", dialog("effects", select=pick("petal1"), section="envelope"), (792, 270, 648, 432)),
+        ("d-hinge", "forme", dialog("effects", select=pick("card"), section="hinge"), (225, 207, 491, 328)),
+        ("d-mirror", "rosone", dialog("effects", select=pick("petal1"), section="mirror"), (792, 270, 648, 432)),
+        ("d-lattice", "forme", dialog("effects", select=pick("card"), section="lattice"), (135, 112, 778, 518)),
+        ("d-roughen", "forme", dialog("effects", select=pick("circle"), section="roughen"), (207, 549, 378, 252)),
+        ("d-gap", "insegna", dialog("arrangement", section="gap_x", gap=4.0) + fit, (1070, 412, 370, 247)),
+        ("d-fonts", "insegna", dialog("text_editor", text="Atelier") + [{"wait": 8}]
+         + dialog("text_editor", section="font_browser") + [{"wait": 3}], (226, 118, 984, 668)),
+        ("d-barcode", "insegna", dialog("code_editor", kind="barcode") + fit, (171, 180, 324, 216)),
+        ("d-text-presets", "insegna", dialog("text_editor", text="Atelier", section="presets") + fit + [{"wait": 4}], (1072, 84, 364, 440)),
+        ("d-code-presets", "insegna", dialog("code_editor", kind="qr", section="presets") + fit, (1072, 84, 364, 440)),
+        ("d-layer-image", "bottega", dialog("layer_editor", layer=layer("photo"), mode="image"), (258, 136, 929, 624)),
+        ("d-layer-line", "bottega", dialog("layer_editor", layer=layer("cut"), mode="line"), (258, 222, 929, 455)),
+        ("d-layer-defaults", "bottega", dialog("settings", section="layer_defaults"), (334, 51, 754, 788)),
+        ("d-export-pdf", "bottega", dialog("export_pdf"), (467, 258, 506, 389)),
+        ("d-box-pieces", "bottega", box(section="pieces"), (556, 128, 732, 648)),
+        ("d-box-slope", "bottega", box(front_height=30.0, section="assembly"), (594, 297, 666, 445)),
+        ("d-box-history", "bottega", box(section="history"), (556, 58, 736, 490)),
+        ("d-nesting-fill", "alfabeto", dialog("nesting", select=pick("letter1", "letter2", "letter3"), fill=True)
+         + [{"command": "nesting_calculate"}, {"wait": 12}], (612, 180, 693, 513)),
+        ("d-calibration-sample", "bottega", dialog("calibration", section="sample"), (580, 212, 650, 463)),
+        # Preparing the work: the layer panel, the cut options, the order and the preview.
+        # The preview window is 1000 points wide: its parts are measured on the capture
+        # as if it were 1440 wide, the width `publish` divides by.
+        ("d-layer-panel", "bottega", fit, (1072, 84, 364, 330)),
+        ("d-layer-palette", "bottega", fit, (2, 824, 1066, 72)),
+        ("d-layer-cut-options", "bottega", dialog("layer_editor", layer=layer("cut"), mode="line"), (790, 350, 360, 260)),
+        ("d-optimization-options", "targhette", dialog("optimization") + fit + [{"wait": 4}], (1072, 84, 364, 520)),
+        ("d-optimization-result", "targhette", dialog("optimization") + fit + [{"wait": 4}], (1072, 440, 364, 280)),
+        ("d-preview-power", "bottega", [{"command": "preview"}, {"until": "preview"},
+                                        {"command": "preview_view", "time_fraction": 1.0, "colors": "power"}], (17, 17, 1048, 800)),
+        ("d-preview-totals", "bottega", [{"command": "preview"}, {"until": "preview"},
+                                         {"command": "preview_view", "time_fraction": 0.8, "colors": "layer"}], (1068, 14, 354, 804)),
+        ("d-preview-playback", "bottega", [{"command": "preview"}, {"until": "preview"},
+                                           {"command": "preview_view", "time_fraction": 0.35, "colors": "layer"}], (14, 828, 1411, 238)),
+        ("d-calibration-processing", "bottega", dialog("calibration", section="processing"), (208, 128, 1024, 644)),
+        ("d-calibration-presets", "bottega", dialog("calibration", section="presets"), (208, 128, 1024, 644)),
+        ("d-positions", "bottega", dialog("saved_positions"), (442, 271, 552, 358)),
+        ("d-macros", "bottega", dialog("saved_macros"), (388, 111, 664, 680)),
+        ("d-device-connection", "bottega", dialog("devices", section="connection"), (388, 190, 664, 516)),
+        # The machine page: the last step of the device set-up, the panel on the
+        # built-in simulator, the side of the Live window.
+        ("d-device-review", "bottega", dialog("devices", section="review"), (392, 194, 656, 512)),
+        ("d-connection", "bottega", dialog("machine_connection", section="simulator"), (1072, 424, 364, 256)),
+        ("d-live-side", "bottega", dialog("live", fraction=0.55) + fit + [{"wait": 3}], (944, 158, 288, 372)),
+        # The panel of a rectangle with its rounding controls, and the fields
+        # of the top bar that hold the position and size of the selection.
+        ("d-tool-rounded", "tool-rectangle", dialog("live_shape", select=pick("shape"), section="round") + fit,
+         ROUNDED_PART, TOOL_WINDOW),
+        ("d-rail", "tool-rectangle", dialog("live_shape", select=pick("shape")) + fit, RAIL_PART, TOOL_WINDOW),
+        ("d-numeric", "tool-rectangle", dialog("live_shape", select=pick("shape")) + fit, NUMERIC_PART, TOOL_WINDOW),
+    ] + [tool_detail(tool) for tool in demo_project.TOOLS]
+
+
+# The drawing tools, one picture each, in a window small enough to read at the
+# size of a card. Each has a sheet of its own (demo_project.strumento) with the
+# clicks of the tool numbered.
+TOOL_WINDOW = (780, 520)
+# The tools the bridge can show armed, with the panel of the shape just drawn:
+# the whole small window is the picture.
+ARMED_TOOLS = ("rectangle", "triangle", "polygon", "hexagon", "octagon")
+# The others are shown by what they draw: the sheet alone, in a wider window.
+SHEET_WINDOW = (960, 640)
+SHEET_PART = (94, 160, 471, 314)
+ROUNDED_PART = (410, 196, 370, 247)
+NUMERIC_PART = (204, 0, 432, 78)
+
+
+RAIL_PART = (0, 64, 420, 280)
+
+# Pictures that need a real click, drag or key: the bridge opens the scene and
+# takes the capture, a person or an agent with screen control poses the window
+# in between. `screens.py pose <theme> <language> <scene>` starts the private
+# copy on the scene in POSED_WINDOW; `screens.py keep <theme> <language> <name>`
+# captures it. Each entry: name, scene, the gesture in words, the part to keep.
+POSED_WINDOW = (1000, 860)
+NODE_SHEET = (130, 270, 520, 345)
+EDIT_SHEET = (96, 262, 530, 350)
+EDIT_PANEL = (96, 84, 900, 528)
+EDIT_MENU = (96, 240, 560, 616)
+POSED = [
+    ("node-tool", "nodi", "select all, arm Edit nodes", None),
+    ("d-node-select", "nodi", "the same pose as node-tool, kept a second time", (0, 180, 650, 433)),
+    ("d-node-values", "nodi", "one node selected, Precise node values open", (0, 396, 640, 460)),
+    ("d-node-round", "nodi", "two corner nodes selected, Round selected corners open, radius 8", (0, 280, 640, 430)),
+    ("d-node-join", "nodi", "the two facing open ends selected, Join open", (0, 396, 640, 460)),
+    ("d-node-align", "nodi", "three nodes selected, Align selected nodes open", (156, 0, 840, 600)),
+    ("d-node-selection", "nodi", "one node selected, Selection and actions open", (0, 225, 640, 430)),
+    ("d-node-delete", "nodi", "Delete armed, pointer on a node of the shield", NODE_SHEET),
+    ("d-node-extend", "nodi", "Extend armed, the bracket's open end picked, pointer on the bow", NODE_SHEET),
+    ("d-node-bend", "nodi", "the shield's top edge dragged upwards", NODE_SHEET),
+    ("d-node-insert", "nodi", "Insert midpoint armed, a click on the shield's top edge", NODE_SHEET),
+    ("d-reopen", "tool-polyline", "double click on the polyline with Select", (0, 60, 1000, 640)),
+    ("d-move", "tool-polyline", "polyline selected, M pressed", (0, 60, 1000, 640)),
+    # The editing commands, on the two sheets made for them.
+    ("d-scissors", "tratti", "Scissors armed, pointer on the disc's arc inside the slot", EDIT_SHEET),
+    ("d-trim", "tratti", "disc then slot selected, Trim contours open, pointer on a span", EDIT_PANEL),
+    ("d-extend", "tratti", "rod then boundary selected, Trim / extend to boundary open", EDIT_PANEL),
+    ("d-context", "tratti", "right click on the disc", EDIT_MENU),
+    ("d-linear", "copie", "the star selected, Linear array open, 4 columns and 2 rows", EDIT_PANEL),
+    ("d-radial", "copie", "the star selected, Radial array open, centre X 24", EDIT_PANEL),
+    ("d-path-array", "copie", "the star selected, Path array open, the curve as guide, 6 copies, Align to tangent", EDIT_PANEL),
+    ("d-linked-offset", "copie", "the star selected, Linked offset open, result offset 0 and 0", EDIT_PANEL),
+    ("d-bridges", "tratti", "the slot selected, Manual bridges open, two points clicked on its contour", EDIT_PANEL),
+    ("d-text-path", "copie", "a text typed, text and curve selected, Text on path open", EDIT_PANEL),
+    ("d-series", "copie", "a text typed and selected, Serial text open, three rows typed, row 2 selected", (6, 48, 990, 768)),
+    ("d-series-check", "copie", "the same Serial text, Layout tab: Grid on pages, then Check whole series, Pages preview", (6, 48, 990, 768)),
+    ("d-materials", "bottega", "library Atelier with two recipes saved from a layer, Materials tab, panel divider dragged down, first recipe selected", (632, 82, 364, 492)),
+    # The machine panel on the built-in simulator: after `pose`, connect it with the
+    # bridge command open_dialog machine_connection, section simulator.
+    ("d-console", "bottega", "simulator connected, Console open, the Modes query sent", (160, 90, 682, 682)),
+    ("d-diagnostics", "bottega", "simulator connected, Diagnostics open", (160, 90, 682, 682)),
+    ("d-jog", "bottega", "simulator connected, Position tab, two jogs right and one up", (632, 422, 364, 436)),
+    ("d-frame", "bottega", "simulator connected, Preview made and closed, Frame open", (20, 186, 962, 496)),
+    ("d-run", "bottega", "simulator connected, Processing tab", (632, 422, 364, 436)),
+]
+
+
+def pose(theme, language, scene):
+    """Start the private copy on one scene and leave it open to be posed."""
+    look(theme, language)
+    COPY.quit()
+    COPY.clear_recovery()
+    demo_project.write(os.path.join(COPY.data, "ux-modali.spark"), language, scene)
+    COPY.launch()
+    COPY.send({"command": "resize", "width": POSED_WINDOW[0], "height": POSED_WINDOW[1]})
+    COPY.settle(4)
+    COPY.send_patiently({"command": "fit"})
+    COPY.settle()
+
+
+def keep(theme, language, name):
+    """Capture the posed window under the name of one POSED picture."""
+    if name not in [entry[0] for entry in POSED]:
+        raise SystemExit(f"{name} is not a posed picture")
+    folder = os.path.join(CAPTURES, language, theme)
+    os.makedirs(folder, exist_ok=True)
+    COPY.shot(os.path.join(folder, name + ".png"))
+
+
+def tool_detail(tool):
+    name, scene, fit = f"d-tool-{tool}", f"tool-{tool}", [{"command": "fit"}]
+    if tool in ARMED_TOOLS:
+        reveal = {"command": "open_dialog", "dialog": "live_shape", "select": lambda ids: [ids["shape"]]}
+        return (name, scene, [reveal] + fit, None, TOOL_WINDOW)
+    return (name, scene, fit, SHEET_PART, SHEET_WINDOW)
+
+
+def setup(source=None):
+    source = os.path.abspath(source) if source else ui_loop.DEV.app
+    if not os.path.exists(os.path.join(source, "Contents", "MacOS", "sparkline-studio")):
+        raise SystemExit(f"{source} is not a built copy: run the interface skill's `ui_loop.py build` first")
+    COPY.quit()
+    shutil.rmtree(COPY.app, ignore_errors=True)
+    shutil.copytree(source, COPY.app, symlinks=True)
+    plist = os.path.join(COPY.app, "Contents", "Info.plist")
+    buddy = "/usr/libexec/PlistBuddy"
+    subprocess.run([buddy, "-c", f"Set :CFBundleIdentifier {COPY.identity}",
+                    "-c", f"Set :CFBundleName {COPY.name}",
+                    "-c", f"Set :CFBundleDisplayName {COPY.name}", plist], check=True, capture_output=True)
+    subprocess.run(["codesign", "--force", "--deep", "--sign", "-", COPY.app], check=True, capture_output=True)
+    print(f"private copy ready: {COPY.app}")
+
+
+def remove():
+    COPY.quit()
+    shutil.rmtree(COPY.app, ignore_errors=True)
+    shutil.rmtree(COPY.data, ignore_errors=True)
+    print("private copy removed")
+
+
+def look(theme, language):
+    """Fresh settings in the wanted look."""
+    COPY.quit()
+    COPY.seed(overwrite=True)
+    COPY.clear_recovery()
+    COPY.set_look(theme, LANGUAGES[language])
+    # The fixture names its AI connections after the tools it was tested with:
+    # the site shows neutral names and no model identifier.
+    path = os.path.join(COPY.data, "preferences.json")
+    with open(path) as file:
+        preferences = json.load(file)
+    chat = preferences["assistant"]["chat"]
+    chat["default_connection_id"] = CHAT_CONNECTION
+    # The connection that answers comes first, under the first neutral name.
+    chat["connections"].sort(key=lambda connection: connection["id"] != CHAT_CONNECTION)
+    for connection, name in zip(chat["connections"], CONNECTIONS[language]):
+        connection["name"], connection["model"] = name, ""
+    with open(path, "w") as file:
+        json.dump(preferences, file, indent=2, ensure_ascii=False)
+
+
+def converse(language):
+    """Send the chat request and wait for the assistant to finish its turn."""
+    COPY.send_patiently({"command": "open_dialog", "dialog": "chat", "section": "send",
+                         "text": CHAT_REQUEST[language], "disclose": True})
+    deadline = time.time() + 300
+    while True:
+        chat = COPY.send({"command": "status"}).get("chat", {})
+        if not chat.get("busy"):
+            break
+        if time.time() > deadline:
+            raise SystemExit("the assistant did not answer in time")
+        time.sleep(2)
+    if chat.get("error") or chat.get("messages", 0) < 2:
+        raise SystemExit(f"the assistant turn failed: {json.dumps(chat)}")
+    COPY.settle()
+
+
+def shoot(language, scene, commands, target, window=SIZE):
+    """One screen from a fresh start: its own scene, no dialog left open,
+    nothing selected. Returns the refusal, or nothing when the picture is taken."""
+    COPY.quit()
+    COPY.clear_recovery()
+    ids = demo_project.write(os.path.join(COPY.data, "ux-modali.spark"), language, scene)
+    COPY.launch()
+    COPY.send({"command": "resize", "width": window[0], "height": window[1]})
+    COPY.settle(4)
+    try:
+        for command in commands:
+            if "wait" in command:
+                time.sleep(command["wait"])
+            elif "chat" in command:
+                converse(language)
+            elif "until" in command:
+                deadline = time.time() + 180
+                while not COPY.send({"command": "status"}).get(command["until"]):
+                    if time.time() > deadline:
+                        raise SystemExit(f"{command['until']} did not appear")
+                    time.sleep(0.5)
+                COPY.settle()
+            else:
+                COPY.send_patiently({key: value(ids) if callable(value) else value
+                                     for key, value in command.items()})
+                COPY.settle()
+        COPY.shot(target)
+    except SystemExit as error:
+        return str(error) or "refused"
+    return ""
+
+
+def take(theme, language, wanted=()):
+    look(theme, language)
+    folder = os.path.join(CAPTURES, language, theme)
+    os.makedirs(folder, exist_ok=True)
+    failed = []
+    for name, scene, commands, *rest in screens() + details():
+        if wanted and name not in wanted:
+            continue
+        window = rest[1] if len(rest) > 1 else SIZE
+        # A dialog asked for while the copy is still starting is sometimes
+        # refused: one more try from a fresh start settles it.
+        for attempt in (1, 2):
+            error = shoot(language, scene, commands, os.path.join(folder, name + ".png"), window)
+            if not error:
+                print(f"ok   {language}/{theme}/{name}")
+                break
+            if attempt == 2:
+                failed.append(name)
+                print(f"FAIL {language}/{theme}/{name}: {error[-160:]}")
+    COPY.quit()
+    return failed
+
+
+def cut(source, out, part, window=SIZE):
+    """Write the part of a capture given in window points, as a JPEG no larger
+    than DETAIL pixels on its long side. Without a part, the whole capture."""
+    size = subprocess.run(["sips", "-g", "pixelWidth", source], check=True, capture_output=True, text=True)
+    scale = int(size.stdout.split()[-1]) / window[0]
+    x, y, width, height = (round(value * scale) for value in part or (0, 0) + tuple(window))
+    with tempfile.TemporaryDirectory() as folder:
+        piece = os.path.join(folder, "piece.png")
+        subprocess.run(["sips", "--cropToHeightWidth", str(height), str(width), "--cropOffset", str(y), str(x),
+                        source, "--out", piece], check=True, capture_output=True)
+        limit = ["-Z", str(DETAIL)] if max(width, height) > DETAIL else []
+        subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", *limit,
+                        piece, "--out", out], check=True, capture_output=True)
+
+
+def publish():
+    parts = {name: (part, rest[0] if rest else SIZE) for name, _, _, part, *rest in details()}
+    parts.update({name: (part, POSED_WINDOW) for name, _, _, part in POSED})
+    count = 0
+    for language in LANGUAGES:
+        for theme in THEMES:
+            source = os.path.join(CAPTURES, language, theme)
+            if not os.path.isdir(source):
+                continue
+            target = os.path.join(PUBLISHED, language, theme)
+            os.makedirs(target, exist_ok=True)
+            for name in sorted(os.listdir(source)):
+                if not name.endswith(".png") or name.endswith("-view.png"):
+                    continue
+                out = os.path.join(target, name[:-4] + ".jpg")
+                if name[:-4] in parts:
+                    cut(os.path.join(source, name), out, *parts[name[:-4]])
+                elif name.startswith("d-"):
+                    continue  # a detail no longer listed
+                else:
+                    subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", "-Z", str(SIZE[0]),
+                                    os.path.join(source, name), "--out", out], check=True, capture_output=True)
+                count += 1
+    print(f"{count} screenshots published to {PUBLISHED}")
+
+
+def main(arguments):
+    if not arguments or arguments[0] in ("-h", "--help"):
+        print(__doc__)
+        return
+    action, rest = arguments[0], arguments[1:]
+    if action == "setup":
+        setup(*rest[:1])
+    elif action == "build":
+        COPY.quit()
+        COPY.build()
+        print(f"private copy built: {COPY.app}")
+    elif action == "remove":
+        remove()
+    elif action == "one":
+        failed = take(rest[0], rest[1], rest[2:])
+        print("failed: " + ", ".join(failed) if failed else "all captured")
+    elif action == "all":
+        failed = []
+        for language in LANGUAGES:
+            for theme in THEMES:
+                failed += [f"{language}/{theme}/{name}" for name in take(theme, language, rest)]
+        print("failed: " + ", ".join(failed) if failed else "all captured")
+    elif action == "pose":
+        pose(*rest[:3])
+    elif action == "keep":
+        keep(*rest[:3])
+    elif action == "publish":
+        publish()
+    else:
+        raise SystemExit(f"unknown action {action!r}; run screens.py --help")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
