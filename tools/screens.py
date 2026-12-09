@@ -433,6 +433,15 @@ POSED = [
     ("d-draw-live", "tool-rectangle", "panel of the rectangle just drawn", (631, 85, 369, 330)),
     ("d-draw-measure", "meccanismo", "Measure, two objects", (40, 85, 960, 520)),
     ("d-draw-guides", "forme", "the octagon dragged next to the star", (60, 240, 575, 400)),
+    # Machine, on the built-in simulator only (open_dialog machine_connection,
+    # section simulator); the tabs and the More menu are opened by hand.
+    ("d-device-area", "bottega", "Configure device, step 2 Machine", (175, 170, 655, 512)),
+    ("d-mach-conn", "bottega", "simulator connected, Connection tab", (632, 422, 364, 330)),
+    ("d-mach-details", "bottega", "simulator connected, Details open", (632, 422, 364, 250)),
+    ("d-mach-position", "bottega", "simulator connected, text selected, Position tab", (632, 422, 364, 436)),
+    ("d-mach-head", "bottega", "text selected, More menu open", (600, 30, 400, 410)),
+    ("d-mach-run", "bottega", "simulator connected, Processing tab", (632, 440, 364, 150)),
+    ("d-mach-selonly", "bottega", "text selected, Cut selected artwork only ticked", (300, 250, 700, 610)),
     ("d-paste", "insegna", "SVG text copied elsewhere, pasted with the pointer on the third tag", (60, 90, 580, 480)),
     ("d-unsaved", "insegna", "Cmd+N after a change", (200, 300, 600, 270)),
     ("d-recovery", "insegna", "relaunch after a forced quit with unsaved changes", (250, 340, 500, 180)),
@@ -488,6 +497,12 @@ CROPS = [
     ("d-draw-start", "d-draw-refine", (38, 500, 300, 120), POSED_WINDOW),
     ("d-draw-rail", "d-draw-live", (0, 85, 330, 330), POSED_WINDOW),
     ("d-draw-grid", "d-draw-live", (40, 85, 590, 330), POSED_WINDOW),
+    ("d-mach-sim", "d-mach-conn", (632, 470, 364, 130), POSED_WINDOW),
+    ("d-mach-goto", "d-mach-position", (632, 535, 364, 115), POSED_WINDOW),
+    ("d-mach-origin", "d-mach-position", (632, 655, 364, 170), POSED_WINDOW),
+    ("d-mach-park", "d-mach-position", (632, 770, 364, 60), POSED_WINDOW),
+    ("d-mach-from", "d-mach-run", (632, 585, 364, 115), POSED_WINDOW),
+    ("d-mach-progress", "live", (205, 100, 1030, 330), (1440, 900)),
 ]
 
 
