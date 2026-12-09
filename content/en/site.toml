@@ -67,8 +67,8 @@ language = "Language"
 revision = "Revision {revision}"
 
 [home]
-description = "SparkLine Studio is a free, open-source app for lasers with a GRBL controller: drawing, boxes, nesting, preview and machine control in one application for macOS, Windows and Linux."
-tag = "Beta · free and open source · macOS · Windows · Linux"
+description = "SparkLine Studio is a free, open-source app for lasers with a GRBL controller: drawing, boxes, nesting, preview and machine control in one application. The ready package is for Macs with Apple silicon."
+tag = "Beta · free and open source · package for macOS"
 title = "From drawing to laser cut, in one app."
 lead = "SparkLine Studio is a desktop app for anyone running a laser with a GRBL controller. Draw, generate boxes from their dimensions, nest the parts on the sheet, check the preview and send the job to the machine without switching programs."
 under = "Free, GPL-3.0 license · in English and Italian"
@@ -102,7 +102,7 @@ faq_layer = "Frequently asked questions"
 faq_title = "Before you download"
 
 closing_title = "Try it on your laser"
-closing_text = "It is free and runs on macOS, Windows and Linux. If the machine is not at hand, there is a built-in GRBL simulator."
+closing_text = "It is free, with a ready package for Macs with Apple silicon. If the machine is not at hand, there is a built-in GRBL simulator."
 closing_actions = [
   { label = "Download SparkLine Studio", href = "@download" },
   { label = "Source code", href = "@source" },
@@ -328,8 +328,8 @@ title = "Native engine"
 text = "Written entirely in Rust, with no browser inside the window. Long computations run in the background and can be cancelled."
 
 [[home.open.item]]
-title = "macOS, Windows, Linux"
-text = "One package per system: Macs with Apple Silicon or Intel, 64-bit Windows, Linux x86_64 and ARM64."
+title = "macOS today, the rest from source"
+text = "A disk image for Macs with Apple silicon. Windows, Linux and Intel Macs build from source: their startup has not yet been verified on real machines."
 
 [[home.open.item]]
 title = "More machines, more functions"
@@ -388,8 +388,8 @@ s_trace = "paths"
 
 [download]
 title = "Download"
-short = "Packages for macOS, Windows and Linux"
-lead = "SparkLine Studio is free, under the GPL-3.0 license. Download the package for your system, extract it and start the app: there is nothing to install."
+short = "The macOS disk image and the source"
+lead = "SparkLine Studio is free, under the GPL-3.0 license. For Macs with Apple silicon there is a disk image: open it and drag the app to Applications. For other systems, for now, you start from the source."
 under = "Beta version, revision {revision}. The packages are on the project’s releases page on GitHub."
 actions = [
   { label = "Download the latest version", href = "@releases" },
@@ -401,15 +401,19 @@ title = "Which package"
 
 [[download.block.row]]
 name = "macOS"
-text = "Macs with Apple silicon or an Intel processor, macOS 11 or later. Extract the ZIP and open SparkLine Studio. The package is not notarized by Apple: on first launch macOS asks you to allow it."
+text = "Macs with Apple silicon, macOS 11 or later. Open the .dmg file and drag SparkLine Studio to Applications. The package is locally signed and not notarized by Apple: on first launch macOS blocks it, and you allow it in System Settings, Privacy & Security. Its SHA-256 checksum sits beside the image."
+
+[[download.block.row]]
+name = "Intel Macs"
+text = "There is no package: startup on Intel Macs has not been verified. You can build from source."
 
 [[download.block.row]]
 name = "Windows"
-text = "64-bit Windows. Extract the whole folder from the ZIP and run sparkline-studio.exe, keeping the runtime folder beside it."
+text = "There is no package to download yet. The project can build a portable ZIP for 64-bit Windows, but its startup has not been verified on a real machine: for now you build from source, with no guarantee."
 
 [[download.block.row]]
 name = "Linux"
-text = "x86_64 and ARM64, with an X11 or Wayland session and OpenGL. Extract the whole archive and run ./sparkline-studio from the extracted folder."
+text = "There is no package to download yet. The project can build an archive for x86_64 and ARM64, but it has not been verified on a real machine: for now you build from source, with no guarantee."
 
 [[download.block]]
 title = "Trying it without a machine"
@@ -446,7 +450,7 @@ lead = "SparkLine Studio is free software: the code is public and anyone is free
 id = "what"
 title = "What it is"
 text = [
-  "A native app for macOS, Windows and Linux that brings together what usually takes several programs: vector drawing, box generation, nesting, job preparation and machine control.",
+  "A native app that brings together what usually takes several programs: vector drawing, box generation, nesting, job preparation and machine control.",
   "This is a beta version. The program is used every day on one machine, but not every function has been tried on every system and every laser: run new jobs on a scrap piece first and report what goes wrong.",
 ]
 
@@ -501,19 +505,19 @@ short = "Systems"
 
 [[status.block.row]]
 name = "macOS"
-text = "Macs with Apple Silicon or an Intel processor, macOS 11 or later."
+text = "Macs with Apple silicon, macOS 11 or later: the system the app is developed and used on, and the only one with a ready package. Intel Macs are not verified."
 
 [[status.block.row]]
 name = "Windows"
-text = "64-bit Windows."
+text = "64-bit Windows: the code is written to run there, but startup has not been verified on a real machine."
 
 [[status.block.row]]
 name = "Linux"
-text = "x86_64 and ARM64, with an X11 or Wayland session and OpenGL."
+text = "x86_64 and ARM64, with an X11 or Wayland session and OpenGL: as with Windows, not yet verified on a real machine."
 
 [[status.block.row]]
 name = "In the field"
-text = "Development and daily use happen on macOS. The Windows and Linux packages have fewer hours of real use behind them: trying them and saying how it went helps a lot."
+text = "Development and daily use happen on macOS. Building the app on Windows or Linux and saying how it went helps a lot."
 
 [[status.block]]
 id = "machines"
@@ -582,7 +586,7 @@ text = "A controller that does not speak GRBL needs a profile, the protocol and 
 
 [[status.block.row]]
 name = "Windows and Linux"
-text = "The Windows and Linux packages have fewer hours of real use behind them. Using them and saying how it went is already a contribution."
+text = "Windows and Linux are not yet verified on real machines. Building the app there and saying how it went is already a contribution."
 
 [[status.block.row]]
 name = "How the work goes"
