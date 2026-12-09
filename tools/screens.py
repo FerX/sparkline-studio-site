@@ -366,6 +366,20 @@ POSED = [
     ("d-image-centerline", "puzzle", "Vectorize tab, Centerline", (140, 270, 860, 300)),
     ("d-image-colors", "puzzle", "Vectorize tab, Colors, palette built", (631, 270, 369, 490)),
     ("d-image-shared", "puzzle", "Output list of the color vectorization open", (631, 400, 369, 170)),
+    # Automatic nesting in the posed window: lists opened by clicks, an incomplete
+    # layout, open shapes, the no-go zone entry of the context menu, shared cuts.
+    ("d-nest-base", "alfabeto", "26 letters twice, calculated", (420, 85, 580, 640)),
+    ("d-nest-objective", "alfabeto", "Optimize for list open", (10, 95, 405, 135)),
+    ("d-nest-rotation", "alfabeto", "Rotation list open", (10, 205, 405, 175)),
+    ("d-nest-destination", "alfabeto", "Destination list open", (10, 290, 560, 140)),
+    ("d-nest-time", "alfabeto", "Maximum search time list open", (10, 445, 405, 228)),
+    ("d-nest-proposal", "alfabeto", "Proposal list open", (420, 85, 580, 120)),
+    ("d-nest-pieces", "alfabeto", "Pieces row expanded", (420, 85, 580, 560)),
+    ("d-nest-unplaced", "alfabeto", "30 copies, incomplete layouts allowed, calculated", (420, 85, 580, 680)),
+    ("d-nest-open", "tratti", "everything selected, four open shapes", (230, 235, 520, 370)),
+    ("d-nest-zone", "forme", "context menu of the rectangle", (100, 240, 560, 330)),
+    ("d-nest-shared", "targhette", "twelve tags, Shared cuts chosen", (10, 85, 405, 215)),
+    ("d-nest-saving", "targhette", "twelve tags, Shared cuts, calculated", (420, 85, 580, 640)),
     ("d-paste", "insegna", "SVG text copied elsewhere, pasted with the pointer on the third tag", (60, 90, 580, 480)),
     ("d-unsaved", "insegna", "Cmd+N after a change", (200, 300, 600, 270)),
     ("d-recovery", "insegna", "relaunch after a forced quit with unsaved changes", (250, 340, 500, 180)),
@@ -397,6 +411,10 @@ CROPS = [
     ("d-export-image", "d-export-gcode", (520, 0, 480, 170), POSED_WINDOW),
     ("d-image-compare", "d-image-adjust", (631, 205, 369, 105), POSED_WINDOW),
     ("d-image-flip", "d-image-adjust", (631, 325, 369, 62), POSED_WINDOW),
+    ("d-nest-distances", "d-nest-base", (10, 142, 405, 70), POSED_WINDOW),
+    ("d-nest-quantity", "d-nest-base", (10, 322, 405, 68), POSED_WINDOW),
+    ("d-nest-holes", "d-nest-base", (10, 482, 405, 84), POSED_WINDOW),
+    ("d-nest-inside", "d-nest-base", (10, 236, 405, 62), POSED_WINDOW),
 ]
 
 
