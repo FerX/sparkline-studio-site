@@ -334,6 +334,22 @@ POSED = [
     ("d-series-long", "copie", "Template tab, Text and code options, size list open", (10, 110, 500, 525)),
     ("d-series-layout", "copie", "Layout tab", (10, 110, 500, 200)),
     ("d-series-update", "copie", "series created, Serial text reopened, Review tab", (10, 110, 500, 340)),
+    # Scene insegna with the AI Assistant panel open; real conversations, each kept by hand.
+    ("d-ai-reference", "insegna", "new chat, star selected, selection reference added to the message", (380, 225, 620, 635)),
+    ("d-ai-question", "insegna", "a question about the drawing, answered", (631, 90, 369, 345)),
+    ("d-ai-usage", "insegna", "the same answer with Request information open", (631, 90, 369, 560)),
+    ("d-ai-undo", "insegna", "an applied change with Details and Undo under the answer", (120, 90, 880, 520)),
+    ("d-ai-plan", "insegna", "a multi-step request with Task plan expanded", (631, 90, 369, 770)),
+    ("d-ai-script", "insegna", "five circles drawn by a Python script", (120, 90, 880, 520)),
+    ("d-ai-export", "insegna", "export asked in chat: Export machine G-code waits for the destination", (220, 245, 560, 370)),
+    ("d-ai-busy", "insegna", "a request in progress with a local stand-in connection", (631, 90, 369, 770)),
+    ("d-ai-error", "insegna", "a request refused by an unreachable stand-in endpoint", (631, 90, 369, 420)),
+    ("d-ai-without", "insegna", "the panel with no connection configured", (500, 0, 500, 360)),
+    ("d-ai-history", "insegna", "Chat history open", (631, 90, 369, 400)),
+    ("d-ai-automations", "insegna", "Automations with the last script request loaded", (0, 95, 560, 345)),
+    ("d-ai-model", "insegna", "Model and thinking open with a typed model name", (631, 440, 369, 420)),
+    ("d-ai-cli", "insegna", "Settings > AI with Add connection open", (120, 30, 790, 400)),
+    ("d-ai-key", "insegna", "an OpenAI-compatible connection draft, key field empty", (120, 30, 760, 400)),
 ]
 
 
@@ -353,6 +369,10 @@ CROPS = [
     ("d-job-paths", "optimization", (1080, 222, 355, 215)),
     ("d-import-page", "import-svg", (487, 497, 445, 150)),
     ("d-pages-auto", "nesting", (110, 318, 520, 118)),
+    ("d-ai-open", "d-ai-reference", (500, 0, 500, 330), POSED_WINDOW),
+    ("d-ai-notice", "d-ai-reference", (631, 90, 369, 130), POSED_WINDOW),
+    ("d-ai-mic", "d-ai-reference", (631, 765, 369, 95), POSED_WINDOW),
+    ("d-ai-several", "d-ai-key", (120, 60, 480, 210), POSED_WINDOW),
 ]
 
 
