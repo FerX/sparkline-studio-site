@@ -418,6 +418,15 @@ POSED = [
     ("d-carton-external", "bottega", "External measures ticked", (15, 170, 345, 200)),
     ("d-carton-invalid", "bottega", "a glue flap wider than the side", (15, 105, 975, 720)),
     ("d-carton-sheet", "bottega", "the generated carton on its page", (40, 85, 590, 560)),
+    # Editing and combining: panels opened by the bridge or from the Object
+    # menu. The system menus themselves are d-menu-*.jpg, cut from the screen.
+    ("d-edit-join", "tratti", "two open strokes, Object > Paths > Join paths", (40, 85, 960, 775)),
+    ("d-edit-split", "tratti", "the disc, Object > Paths > Split path", (40, 85, 960, 775)),
+    ("d-edit-offset-presets", "forme", "Offset panel with the preset list open", (631, 85, 369, 340)),
+    ("d-edit-effects", "forme", "Effects panel with rotated copies in the sequence", (631, 85, 369, 470)),
+    ("d-edit-gallery", "forme", "the Add effect gallery", (130, 140, 730, 148)),
+    ("d-edit-match", "forme", "Align and distribute with three shapes", (631, 535, 369, 90)),
+    ("d-edit-pattern", "copie", "Pattern along path with the star and the curve", (40, 85, 960, 560)),
     ("d-paste", "insegna", "SVG text copied elsewhere, pasted with the pointer on the third tag", (60, 90, 580, 480)),
     ("d-unsaved", "insegna", "Cmd+N after a change", (200, 300, 600, 270)),
     ("d-recovery", "insegna", "relaunch after a forced quit with unsaved changes", (250, 340, 500, 180)),
@@ -464,6 +473,8 @@ CROPS = [
     ("d-box-thickness", "d-box-3d", (15, 335, 345, 70), POSED_WINDOW),
     ("d-box-codes", "d-box-tilt", (15, 485, 345, 255), POSED_WINDOW),
     ("d-carton-board", "d-carton-creases", (15, 222, 345, 295), POSED_WINDOW),
+    ("d-edit-independent", "d-edit-effects", (420, 85, 580, 640), POSED_WINDOW),
+    ("d-edit-bends", "d-edit-gallery", (130, 286, 730, 135), POSED_WINDOW),
 ]
 
 
