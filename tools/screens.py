@@ -427,6 +427,12 @@ POSED = [
     ("d-edit-gallery", "forme", "the Add effect gallery", (130, 140, 730, 148)),
     ("d-edit-match", "forme", "Align and distribute with three shapes", (631, 535, 369, 90)),
     ("d-edit-pattern", "copie", "Pattern along path with the star and the curve", (40, 85, 960, 560)),
+    # Drawing: the node menu, the panel of a just-drawn shape, Measure, and an
+    # object held in mid-drag (the capture is taken with the button down).
+    ("d-draw-refine", "nodi", "node mode, Selection and actions menu open", (300, 236, 290, 150)),
+    ("d-draw-live", "tool-rectangle", "panel of the rectangle just drawn", (631, 85, 369, 330)),
+    ("d-draw-measure", "meccanismo", "Measure, two objects", (40, 85, 960, 520)),
+    ("d-draw-guides", "forme", "the octagon dragged next to the star", (60, 240, 575, 400)),
     ("d-paste", "insegna", "SVG text copied elsewhere, pasted with the pointer on the third tag", (60, 90, 580, 480)),
     ("d-unsaved", "insegna", "Cmd+N after a change", (200, 300, 600, 270)),
     ("d-recovery", "insegna", "relaunch after a forced quit with unsaved changes", (250, 340, 500, 180)),
@@ -475,6 +481,13 @@ CROPS = [
     ("d-carton-board", "d-carton-creases", (15, 222, 345, 295), POSED_WINDOW),
     ("d-edit-independent", "d-edit-effects", (420, 85, 580, 640), POSED_WINDOW),
     ("d-edit-bends", "d-edit-gallery", (130, 286, 730, 135), POSED_WINDOW),
+    ("d-draw-smooth", "d-draw-refine", (38, 236, 551, 150), POSED_WINDOW),
+    ("d-draw-simplify", "d-draw-refine", (300, 300, 290, 115), POSED_WINDOW),
+    ("d-draw-mirror", "d-draw-refine", (300, 290, 290, 195), POSED_WINDOW),
+    ("d-draw-defects", "d-draw-refine", (300, 360, 290, 125), POSED_WINDOW),
+    ("d-draw-start", "d-draw-refine", (38, 500, 300, 120), POSED_WINDOW),
+    ("d-draw-rail", "d-draw-live", (0, 85, 330, 330), POSED_WINDOW),
+    ("d-draw-grid", "d-draw-live", (40, 85, 590, 330), POSED_WINDOW),
 ]
 
 
