@@ -300,6 +300,34 @@ POSED = [
     ("d-jog", "bottega", "simulator connected, Position tab, two jogs right and one up", (632, 422, 364, 436)),
     ("d-frame", "bottega", "simulator connected, Preview made and closed, Frame open", (20, 186, 962, 496)),
     ("d-run", "bottega", "simulator connected, Processing tab", (632, 422, 364, 436)),
+    # Scene "ordine", one pass: the Job gear and its entries, the page gear,
+    # then with the ATELIER text selected the Jobs / Pages menu commands.
+    ("d-job-duplicate", "ordine", "Job gear, pointer on Duplicate", (60, 430, 420, 270)),
+    ("d-job-export", "ordine", "Job gear, pointer on Export to a file", (60, 430, 420, 270)),
+    ("d-job-order", "ordine", "Job gear, pointer on Move down", (60, 430, 420, 270)),
+    ("d-job-delete", "ordine", "Job gear, pointer on Delete", (60, 430, 420, 270)),
+    ("d-page-menu", "ordine", "page gear, pointer on Settings", (320, 250, 420, 230)),
+    ("d-move-page", "ordine", "text selected, Jobs / Pages > Move selection to a Page", (190, 280, 620, 300)),
+    ("d-move-job", "ordine", "the same window with its Job / Page list open", (190, 280, 620, 330)),
+    ("d-unplaced", "ordine", "text selected, Jobs / Pages > Move selection off page, Apply", (40, 80, 700, 300)),
+    ("d-arrange-jobs", "ordine", "Jobs / Pages > Arrange Jobs and Pages", (190, 350, 620, 170)),
+]
+
+
+# Cut from a capture that already shows them. Parts are in window points of
+# the source capture.
+CROPS = [
+    ("d-page-one", "workspace", (424, 150, 312, 222)),
+    ("d-page-more", "workspace", (94, 150, 650, 222)),
+    ("d-job-more", "workspace", (94, 150, 350, 640)),
+    ("d-page-add", "workspace", (731, 150, 250, 222)),
+    ("d-job-add", "workspace", (94, 576, 350, 252)),
+    ("d-job-name", "job-settings", (357, 262, 363, 112)),
+    ("d-job-notes", "job-settings", (716, 300, 368, 250)),
+    ("d-job-layers", "workspace", (1072, 88, 360, 216)),
+    ("d-job-paths", "optimization", (1080, 222, 355, 215)),
+    ("d-import-page", "import-svg", (487, 497, 445, 150)),
+    ("d-pages-auto", "nesting", (110, 318, 520, 118)),
 ]
 
 
@@ -318,11 +346,50 @@ def pose(theme, language, scene):
 
 def keep(theme, language, name):
     """Capture the posed window under the name of one POSED picture."""
-    if name not in [entry[0] for entry in POSED]:
-        raise SystemExit(f"{name} is not a posed picture")
     folder = os.path.join(CAPTURES, language, theme)
     os.makedirs(folder, exist_ok=True)
     COPY.shot(os.path.join(folder, name + ".png"))
+
+
+def watch(theme, language, seconds, *names):
+    """Capture the posed window over and over for some seconds while it is
+    being posed by hand, then keep one picture for every pose that stood still:
+    the names go to the still stretches in order, "-" skips one."""
+    import hashlib
+    folder = os.path.join(CAPTURES, language, theme)
+    frames = os.path.join(COPY.bridge, "watch")
+    shutil.rmtree(frames, ignore_errors=True)
+    os.makedirs(frames)
+    os.makedirs(folder, exist_ok=True)
+    runs, end, index = [], time.time() + float(seconds), 0
+    while time.time() < end:
+        out = os.path.join(frames, f"{index:03d}.png")
+        with open(os.devnull, "w") as quiet:
+            stdout, sys.stdout = sys.stdout, quiet
+            try:
+                COPY.shot(out)
+            except SystemExit:
+                # A native menu or file panel holds the window: try again.
+                time.sleep(0.5)
+                continue
+            finally:
+                sys.stdout = stdout
+        with open(out, "rb") as file:
+            digest = hashlib.md5(file.read()).hexdigest()
+        if runs and runs[-1][0] == digest:
+            runs[-1][2] += 1
+        else:
+            runs.append([digest, out, 1])
+        index += 1
+    still = [run for run in runs if run[2] >= 2]
+    print(f"{index} frames, {len(still)} still poses, {len(names)} names")
+    for number, run in enumerate(still):
+        name = names[number] if number < len(names) else f"extra-{number}"
+        if name == "-":
+            continue
+        target = os.path.join(folder if number < len(names) else frames, name + ".png")
+        shutil.copyfile(run[1], target)
+        print(f"{name}: {run[2]} frames")
 
 
 def tool_detail(tool):
@@ -464,6 +531,11 @@ def cut(source, out, part, window=SIZE):
                         piece, "--out", out], check=True, capture_output=True)
 
 
+def crops():
+    """Pictures cut from a capture taken under another name: (name, source, part[, window])."""
+    return CROPS
+
+
 def publish():
     parts = {name: (part, rest[0] if rest else SIZE) for name, _, _, part, *rest in details()}
     parts.update({name: (part, POSED_WINDOW) for name, _, _, part in POSED})
@@ -487,6 +559,11 @@ def publish():
                     subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", "-Z", str(SIZE[0]),
                                     os.path.join(source, name), "--out", out], check=True, capture_output=True)
                 count += 1
+            for name, origin, part, *rest in crops():
+                capture = os.path.join(source, origin + ".png")
+                if os.path.exists(capture):
+                    cut(capture, os.path.join(target, name + ".jpg"), part, rest[0] if rest else SIZE)
+                    count += 1
     print(f"{count} screenshots published to {PUBLISHED}")
 
 
@@ -514,6 +591,8 @@ def main(arguments):
         print("failed: " + ", ".join(failed) if failed else "all captured")
     elif action == "pose":
         pose(*rest[:3])
+    elif action == "watch":
+        watch(*rest)
     elif action == "keep":
         keep(*rest[:3])
     elif action == "publish":
