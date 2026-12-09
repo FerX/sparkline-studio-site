@@ -356,6 +356,16 @@ POSED = [
     ("d-import-gradient", "bottega", "an SVG with two gradient-filled shapes and an outline", (270, 312, 460, 236)),
     ("d-import-pdf", "insegna", "a two-page PDF dropped on the sheet", (138, 175, 724, 510)),
     ("d-import-photo", "insegna", "a PNG dropped on the sheet, Image panel open", (60, 60, 940, 560)),
+    # Image panel on the puzzle picture, driven by clicks in the panel.
+    ("d-image-adjust", "puzzle", "Image panel, Adjust tab, nothing changed", (631, 378, 369, 150)),
+    ("d-image-dither", "puzzle", "Dithering list open", (631, 520, 369, 300)),
+    ("d-image-threshold", "puzzle", "Threshold mode chosen", (140, 270, 860, 300)),
+    ("d-image-crop", "puzzle", "Crop (pixels) open and enabled", (631, 590, 369, 125)),
+    ("d-image-trace", "puzzle", "Vectorize tab, Outlines", (140, 270, 860, 300)),
+    ("d-image-layer", "puzzle", "Result layer list open", (631, 440, 369, 170)),
+    ("d-image-centerline", "puzzle", "Vectorize tab, Centerline", (140, 270, 860, 300)),
+    ("d-image-colors", "puzzle", "Vectorize tab, Colors, palette built", (631, 270, 369, 490)),
+    ("d-image-shared", "puzzle", "Output list of the color vectorization open", (631, 400, 369, 170)),
     ("d-paste", "insegna", "SVG text copied elsewhere, pasted with the pointer on the third tag", (60, 90, 580, 480)),
     ("d-unsaved", "insegna", "Cmd+N after a change", (200, 300, 600, 270)),
     ("d-recovery", "insegna", "relaunch after a forced quit with unsaved changes", (250, 340, 500, 180)),
@@ -385,6 +395,8 @@ CROPS = [
     ("d-ai-mic", "d-ai-reference", (631, 765, 369, 95), POSED_WINDOW),
     ("d-ai-several", "d-ai-key", (120, 60, 480, 210), POSED_WINDOW),
     ("d-export-image", "d-export-gcode", (520, 0, 480, 170), POSED_WINDOW),
+    ("d-image-compare", "d-image-adjust", (631, 205, 369, 105), POSED_WINDOW),
+    ("d-image-flip", "d-image-adjust", (631, 325, 369, 62), POSED_WINDOW),
 ]
 
 
