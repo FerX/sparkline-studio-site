@@ -311,6 +311,29 @@ POSED = [
     ("d-move-job", "ordine", "the same window with its Job / Page list open", (190, 280, 620, 330)),
     ("d-unplaced", "ordine", "text selected, Jobs / Pages > Move selection off page, Apply", (40, 80, 700, 300)),
     ("d-arrange-jobs", "ordine", "Jobs / Pages > Arrange Jobs and Pages", (190, 350, 620, 170)),
+    # Scene "insegna" with the text editor opened by the bridge on "Atelier".
+    ("d-text-sheet", "insegna", "the text editor as it opens", (125, 180, 870, 250)),
+    ("d-text-single", "insegna", "Single line tab", (637, 300, 360, 220)),
+    ("d-text-arc", "insegna", "Normal tab, 120 typed in Circular bend, a click on the panel title", (125, 280, 870, 280)),
+    ("d-text-union", "insegna", "Weld overlapping outlines ticked", (637, 520, 360, 130)),
+    # The same scene with the code editor opened by the bridge.
+    ("d-qr-sheet", "insegna", "the QR editor as it opens", (125, 165, 870, 330)),
+    ("d-qr-layer", "insegna", "Fill layer list open", (637, 520, 360, 180)),
+    ("d-qr-caption", "insegna", "Human-readable caption ticked, then Use encoded content", (125, 280, 870, 350)),
+    # The same scene with the Symbols window opened by the bridge.
+    ("d-symbols-set", "insegna", "the Symbols window as it opens", (76, 72, 850, 380)),
+    ("d-symbols-insert", "insegna", "a click on Star", (270, 160, 656, 250)),
+    ("d-symbols-search", "insegna", "star typed in the search field, Search", (76, 72, 850, 250)),
+    ("d-symbols-libraries", "insegna", "Manage libraries", (34, 69, 932, 420)),
+    ("d-symbols-svg", "insegna", "pointer on Import SVG", (34, 560, 932, 232)),
+    # Scene copie: a text applied from the text editor, then Draw > Text > Serial text.
+    ("d-series-data", "copie", "Serial text as it opens", (10, 55, 500, 330)),
+    ("d-series-quantity", "copie", "Quantity ticked", (10, 110, 500, 280)),
+    ("d-series-import", "copie", "Add or import values expanded", (10, 555, 500, 190)),
+    ("d-series-numbering", "copie", "Number sequence chosen, list scrolled to the end", (10, 225, 500, 525)),
+    ("d-series-long", "copie", "Template tab, Text and code options, size list open", (10, 110, 500, 525)),
+    ("d-series-layout", "copie", "Layout tab", (10, 110, 500, 200)),
+    ("d-series-update", "copie", "series created, Serial text reopened, Review tab", (10, 110, 500, 340)),
 ]
 
 
@@ -325,6 +348,8 @@ CROPS = [
     ("d-job-name", "job-settings", (357, 262, 363, 112)),
     ("d-job-notes", "job-settings", (716, 300, 368, 250)),
     ("d-job-layers", "workspace", (1072, 88, 360, 216)),
+    ("d-text-fonts", "d-text-sheet", (637, 302, 360, 128), POSED_WINDOW),
+    ("d-text-size", "d-text-sheet", (637, 434, 360, 180), POSED_WINDOW),
     ("d-job-paths", "optimization", (1080, 222, 355, 215)),
     ("d-import-page", "import-svg", (487, 497, 445, 150)),
     ("d-pages-auto", "nesting", (110, 318, 520, 118)),
@@ -361,7 +386,7 @@ def watch(theme, language, seconds, *names):
     shutil.rmtree(frames, ignore_errors=True)
     os.makedirs(frames)
     os.makedirs(folder, exist_ok=True)
-    runs, end, index = [], time.time() + float(seconds), 0
+    shots, end, index = [], time.time() + float(seconds), 0
     while time.time() < end:
         out = os.path.join(frames, f"{index:03d}.png")
         with open(os.devnull, "w") as quiet:
@@ -375,21 +400,35 @@ def watch(theme, language, seconds, *names):
             finally:
                 sys.stdout = stdout
         with open(out, "rb") as file:
-            digest = hashlib.md5(file.read()).hexdigest()
-        if runs and runs[-1][0] == digest:
-            runs[-1][2] += 1
-        else:
-            runs.append([digest, out, 1])
+            shots.append((hashlib.md5(file.read()).hexdigest(), out))
         index += 1
-    still = [run for run in runs if run[2] >= 2]
+    # Equal frames no more than three apart belong together, and stretches
+    # that overlap are one pose: a blinking text cursor makes two frames take
+    # turns, while a pose left and found again later stays two poses.
+    spans, last = [], {}
+    for number, (digest, _) in enumerate(shots):
+        if digest in last and number - last[digest][1] <= 3:
+            last[digest][1] = number
+        else:
+            last[digest] = [number, number]
+            spans.append(last[digest])
+    still, lengths = [], []
+    for first, final in sorted(map(tuple, spans)):
+        if still and first <= still[-1][1]:
+            still[-1][1] = max(still[-1][1], final)
+        else:
+            still.append([first, final])
+    lengths = [final - first + 1 for first, final in still]
+    still = [(shots[final][1], final - first + 1) for first, final in still if final - first >= 2]
+    print("runs", lengths)
     print(f"{index} frames, {len(still)} still poses, {len(names)} names")
-    for number, run in enumerate(still):
+    for number, (frame, length) in enumerate(still):
         name = names[number] if number < len(names) else f"extra-{number}"
         if name == "-":
             continue
         target = os.path.join(folder if number < len(names) else frames, name + ".png")
-        shutil.copyfile(run[1], target)
-        print(f"{name}: {run[2]} frames")
+        shutil.copyfile(frame, target)
+        print(f"{name}: {length} frames")
 
 
 def tool_detail(tool):
