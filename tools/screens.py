@@ -398,6 +398,26 @@ POSED = [
     ("d-prep-joints", "bottega", "Joints and dimensions, test type list open", (15, 150, 700, 420)),
     ("d-prep-diag", "bottega", "Diagnostics family", (15, 150, 975, 470)),
     ("d-prep-imgtest", "bottega", "Material family, Grayscale test chosen", (15, 150, 975, 560)),
+    # Boxes and cartons, in the posed window: the designer opened by the
+    # bridge, then tabs, ticks and Generate by clicks.
+    ("d-box-3d", "bottega", "Box Designer, 3D view", (360, 105, 632, 660)),
+    ("d-box-tilt", "bottega", "Tilted floor and assembly references ticked", (15, 105, 975, 660)),
+    ("d-box-fingers", "bottega", "Finger joints tab with the 2D pieces", (15, 105, 975, 660)),
+    ("d-box-jointtest", "bottega", "Joint sample form", (105, 122, 795, 620)),
+    ("d-box-compartments", "bottega", "Compartments tab with the plan", (15, 105, 975, 660)),
+    ("d-box-dividers", "bottega", "one divider segment selected in the plan", (15, 105, 975, 660)),
+    ("d-box-fromcomp", "bottega", "box dimensions from compartments", (15, 105, 975, 660)),
+    ("d-box-lids", "bottega", "list of lid types open", (15, 105, 620, 560)),
+    ("d-box-lid", "bottega", "Lid tab with the handle section", (15, 105, 520, 210)),
+    ("d-box-openings", "bottega", "inset lid with hole and slots", (15, 105, 345, 520)),
+    ("d-box-joints", "bottega", "Joints tab with panel splitting on", (15, 105, 975, 660)),
+    ("d-box-full", "bottega", "designer in full screen", (0, 0, 1000, 860)),
+    ("d-box-generated", "bottega", "the generated box on its page", (40, 85, 590, 560)),
+    ("d-box-update", "bottega", "designer reopened on the generated box", (15, 105, 975, 720)),
+    ("d-carton-creases", "bottega", "carton settings scrolled to Folds", (15, 558, 345, 172)),
+    ("d-carton-external", "bottega", "External measures ticked", (15, 170, 345, 200)),
+    ("d-carton-invalid", "bottega", "a glue flap wider than the side", (15, 105, 975, 720)),
+    ("d-carton-sheet", "bottega", "the generated carton on its page", (40, 85, 590, 560)),
     ("d-paste", "insegna", "SVG text copied elsewhere, pasted with the pointer on the third tag", (60, 90, 580, 480)),
     ("d-unsaved", "insegna", "Cmd+N after a change", (200, 300, 600, 270)),
     ("d-recovery", "insegna", "relaunch after a forced quit with unsaved changes", (250, 340, 500, 180)),
@@ -441,6 +461,9 @@ CROPS = [
     ("d-prep-opt-groups", "d-prep-opt", (631, 348, 369, 85), POSED_WINDOW),
     ("d-prep-opt-travel", "d-prep-opt", (631, 440, 369, 120), POSED_WINDOW),
     ("d-prep-travel", "d-export-gcode", (450, 200, 550, 150), POSED_WINDOW),
+    ("d-box-thickness", "d-box-3d", (15, 335, 345, 70), POSED_WINDOW),
+    ("d-box-codes", "d-box-tilt", (15, 485, 345, 255), POSED_WINDOW),
+    ("d-carton-board", "d-carton-creases", (15, 222, 345, 295), POSED_WINDOW),
 ]
 
 
