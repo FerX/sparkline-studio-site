@@ -350,6 +350,17 @@ POSED = [
     ("d-ai-model", "insegna", "Model and thinking open with a typed model name", (631, 440, 369, 420)),
     ("d-ai-cli", "insegna", "Settings > AI with Add connection open", (120, 30, 790, 400)),
     ("d-ai-key", "insegna", "an OpenAI-compatible connection draft, key field empty", (120, 30, 760, 400)),
+    # Files: synthetic files brought in through the bridge (SVG), dropped from a folder
+    # (PDF, picture) or pasted (SVG text); Cmd+N on a changed project; a forced quit.
+    ("d-import-fonts", "bottega", "an SVG whose lettering uses two fonts this computer lacks", (270, 238, 460, 385)),
+    ("d-import-gradient", "bottega", "an SVG with two gradient-filled shapes and an outline", (270, 312, 460, 236)),
+    ("d-import-pdf", "insegna", "a two-page PDF dropped on the sheet", (138, 175, 724, 510)),
+    ("d-import-photo", "insegna", "a PNG dropped on the sheet, Image panel open", (60, 60, 940, 560)),
+    ("d-paste", "insegna", "SVG text copied elsewhere, pasted with the pointer on the third tag", (60, 90, 580, 480)),
+    ("d-unsaved", "insegna", "Cmd+N after a change", (200, 300, 600, 270)),
+    ("d-recovery", "insegna", "relaunch after a forced quit with unsaved changes", (250, 340, 500, 180)),
+    ("d-export-svg", "bottega", "the status line after Export SVG", (0, 772, 640, 46)),
+    ("d-export-gcode", "bottega", "the processing Preview with Export G-code", (0, 560, 1000, 200)),
 ]
 
 
@@ -373,6 +384,7 @@ CROPS = [
     ("d-ai-notice", "d-ai-reference", (631, 90, 369, 130), POSED_WINDOW),
     ("d-ai-mic", "d-ai-reference", (631, 765, 369, 95), POSED_WINDOW),
     ("d-ai-several", "d-ai-key", (120, 60, 480, 210), POSED_WINDOW),
+    ("d-export-image", "d-export-gcode", (520, 0, 480, 170), POSED_WINDOW),
 ]
 
 
