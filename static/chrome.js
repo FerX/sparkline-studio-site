@@ -130,11 +130,14 @@ window.SL = (() => {
   }
   const hovering = matchMedia("(hover: hover)");
   for (const menu of menus) {
-    // With a mouse the menu is already open under the pointer: a click keeps
-    // it open. Touch and keyboard (a click with no pointer detail) toggle it.
+    // With a mouse the menu is already open under the pointer: a click goes
+    // to its first page. Touch and keyboard (a click with no pointer detail)
+    // toggle it.
     menu.firstElementChild.addEventListener("click", (event) => {
       const pointing = hovering.matches && event.detail > 0;
-      openMenu(!pointing && menu.classList.contains("open") ? null : menu);
+      const first = menu.querySelector(".entry");
+      if (pointing && first) { location.href = first.href; return; }
+      openMenu(menu.classList.contains("open") ? null : menu);
     });
     menu.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") openMenu(menu); });
     menu.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") openMenu(null); });

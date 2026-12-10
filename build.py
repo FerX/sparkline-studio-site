@@ -136,11 +136,13 @@ class Site:
 
     def url(self, here: str, target: str) -> str:
         """A link written in the content files: @name is one of the site's own
-        addresses, @name#part a place in that page, @file:path a file of the
-        repository as GitHub shows it; anything else is taken as it is."""
+        addresses, @name#part a place in that page, @get:file a package of the
+        current release; anything else is taken as it is."""
         t = self.t
-        if target.startswith("@file:"):
-            return f'{t["source_url"]}/blob/main/{target[6:]}'
+        if target.startswith("@get:"):
+            # A package of the current release, by its file name.
+            name = target[5:].replace("{build}", t["release_build"])
+            return f'{t["source_url"]}/releases/download/{t["release_tag"]}/{name}'
         named = {
             "@source": t["source_url"], "@releases": t["releases_url"], "@issues": t["issues_url"],
             "@download": self.link(here, "download"), "@features": self.link(here, "features"),

@@ -5,6 +5,9 @@ skip = "Skip to content"
 source_url = "https://github.com/FerX/sparkline-studio"
 # Where the Download button leads: the packages must be published there.
 releases_url = "https://github.com/FerX/sparkline-studio/releases"
+# The release the direct download buttons take their files from.
+release_tag = "v0.1.0-beta.763"
+release_build = "763"
 issues_url = "https://github.com/FerX/sparkline-studio/issues"
 
 [paths]
@@ -61,13 +64,13 @@ lead = "Optional, with the service you choose"
 [footer]
 line = "Free, open-source software for laser drawing and cutting, under the GPL-3.0 license."
 project = "Project"
-source = "Source code"
+source = "GitHub"
 issues = "Issues"
 language = "Language"
 revision = "Revision {revision}"
 
 [home]
-description = "SparkLine Studio is a free, open-source app for lasers with a GRBL controller: drawing, boxes, nesting, preview and machine control in one application. The ready package is for Macs with Apple silicon."
+description = "SparkLine Studio is a free, open-source app for lasers with a GRBL controller: drawing, boxes, nesting, preview and machine control in one application. There are packages for macOS, Windows and Linux."
 tag = "Beta · free and open source · packages for macOS, Windows and Linux"
 title = "From drawing to laser cut, in one app."
 lead = "SparkLine Studio is a desktop app for anyone running a laser with a GRBL controller. Draw, generate boxes from their dimensions, nest the parts on the sheet, check the preview and send the job to the machine without switching programs."
@@ -102,10 +105,9 @@ faq_layer = "Frequently asked questions"
 faq_title = "Before you download"
 
 closing_title = "Try it on your laser"
-closing_text = "It is free, with a ready package for Macs with Apple silicon. If the machine is not at hand, there is a built-in GRBL simulator."
+closing_text = "It is free, with packages for macOS, Windows and Linux. If the machine is not at hand, there is a built-in GRBL simulator."
 closing_actions = [
   { label = "Download SparkLine Studio", href = "@download" },
-  { label = "Source code", href = "@source" },
 ]
 
 # Five facts under the opening screenshot.
@@ -127,7 +129,7 @@ text = "LightBurn projects, SVG, PDF and images. Exports G-code, SVG and PDF."
 
 [[home.fact]]
 title = "Free and open source"
-text = "GPL-3.0 license, with no subscription and no license key. The code is public."
+text = "GPL-3.0 license, with no subscription and no license key. The source code will be published soon."
 
 # The five steps of the scroll story. `links` are area slugs, `readouts` are
 # element ids filled by story.js.
@@ -288,7 +290,7 @@ text = "If a file contains something the app does not handle, it is listed befor
 
 [[home.faq]]
 q = "How much does it cost?"
-a = "Nothing. SparkLine Studio is free software under the GPL-3.0 license: there is no subscription and no license key, and the source code is public."
+a = "Nothing. SparkLine Studio is free software under the GPL-3.0 license: there is no subscription and no license key, . The source code will be published soon: we are tidying it up."
 
 [[home.faq]]
 q = "Which lasers does it work with?"
@@ -317,7 +319,7 @@ a = "Not for drawing, preparing and cutting. The app goes online only when you a
 [home.open]
 layer = "Open project"
 title = "Wanted: people to try it on other machines and to add functions"
-lead = "The code is public and written by AI agents directed by a person, within rules written in the repository. You do not need to know Rust to contribute: an agent such as Claude Code or Codex is enough, plus the will to test what it writes."
+lead = "The code is written by AI agents directed by a person, within written rules, and will be published soon. You do not need to know Rust to contribute: an agent such as Claude Code or Codex is enough, plus the will to test what it writes."
 actions = [
   { label = "How to contribute", href = "@status#contribute" },
   { label = "How it is built", href = "@status#engine" },
@@ -329,7 +331,7 @@ text = "Written entirely in Rust, with no browser inside the window. Long comput
 
 [[home.open.item]]
 title = "macOS, Windows and Linux"
-text = "A disk image for Macs with Apple silicon, a portable ZIP for Windows and an archive for Linux. The app is still in development: only the macOS package has been started on a real machine. Intel Macs build from source."
+text = "A disk image for Macs with Apple silicon, a portable ZIP for Windows and an archive for Linux. The app is still in development: only the macOS package has been started on a real machine. There is no package for Intel Macs."
 
 [[home.open.item]]
 title = "More machines, more functions"
@@ -388,23 +390,25 @@ s_trace = "paths"
 
 [download]
 title = "Download"
-short = "The packages for macOS, Windows and Linux, and the source"
-lead = "SparkLine Studio is free, under the GPL-3.0 license. There are packages for macOS, Windows and Linux; if you prefer, start from the source."
-under = "Beta version, revision {revision}. The packages are on the project’s releases page on GitHub, each with its SHA-256 checksum."
+short = "The packages for macOS, Windows and Linux"
+lead = "SparkLine Studio is free, under the GPL-3.0 license. Pick the package for your computer: the file downloads straight away."
+under = "Beta version, revision {revision}. Not sure which one? Recent Macs (since 2020) have Apple silicon; almost every PC runs 64-bit Windows or Linux x86_64. The releases page has every file, each with its SHA-256 checksum."
 actions = [
-  { label = "Download the latest version", href = "@releases" },
-  { label = "Source code", href = "@source" },
+  { label = "Download for macOS (Apple silicon)", href = "@get:SparkLine-Studio-macOS-arm64-{build}.dmg" },
+  { label = "Download for Windows (64-bit)", href = "@get:SparkLine-Studio-Windows-x64-{build}.zip" },
+  { label = "Download for Linux (x86_64)", href = "@get:SparkLine-Studio-Linux-x86_64-{build}.tar.gz" },
+  { label = "Download for Linux (ARM64)", href = "@get:SparkLine-Studio-Linux-aarch64-{build}.tar.gz" },
+  { label = "All files", href = "@releases" },
 ]
 
 [[download.block]]
 title = "Still in development"
 text = [
   "SparkLine Studio is still in development: it has not been fully tested on every operating system, nor with connections to different devices. Something may not work on your computer or with your machine.",
-  "If you find a problem, report it on GitHub. Better still: fork the project and collaborate, with the help of Codex and Claude too, to make the app better.",
+  "If you find a problem, report it on GitHub. The source code will be published soon: then you can fork the project and collaborate, with the help of Codex and Claude too, to make the app better.",
 ]
 links = [
   { label = "Report a problem on GitHub", href = "@issues" },
-  { label = "Fork the project", href = "@source" },
 ]
 
 [[download.block]]
@@ -416,7 +420,7 @@ text = "Macs with Apple silicon, macOS 11 or later. Open the .dmg file and drag 
 
 [[download.block.row]]
 name = "Intel Macs"
-text = "There is no package: startup on Intel Macs has not been verified. You can build from source."
+text = "There is no package: startup on Intel Macs has not been verified."
 
 [[download.block.row]]
 name = "Windows"
@@ -440,17 +444,10 @@ text = [
 ]
 
 [[download.block]]
-title = "From source"
+title = "Source code"
 text = [
-  "You need Git, Rust 1.96.0 and a C compiler: on macOS the Xcode command line tools are enough, on Debian and Ubuntu build-essential and pkg-config.",
+  "The source code will be published soon: we are tidying it up.",
 ]
-code = [
-  "git clone https://github.com/FerX/sparkline-studio.git",
-  "cd sparkline-studio",
-  "rustup toolchain install 1.96.0 --profile minimal",
-  "cargo run --locked --bin sparkline-studio",
-]
-links = [{ label = "Full instructions in the README", href = "@source" }]
 
 [status]
 title = "The project"
@@ -566,22 +563,17 @@ text = [
 id = "license"
 title = "License"
 text = [
-  "SparkLine Studio is distributed free of charge under the GPL-3.0 license. The repository holds the sources, the attributions and the license of every component.",
+  "SparkLine Studio is distributed free of charge under the GPL-3.0 license. The source code, with the attributions and the license of every component, will be published soon: we are tidying it up.",
 ]
-links = [{ label = "Source code on GitHub", href = "@source" }]
 
 [[status.block]]
 id = "contribute"
 title = "Contribute"
 lead = "We are looking for contributors: people to try the program on new machines and people to add functions. SparkLine Studio is a vibe coding project: the code is written by AI agents directed by a person, within written rules."
 text = [
-  "You do not need to know Rust: an agent such as Claude Code or Codex is enough, plus the will to test what it writes. The repository holds the rules for the agents, the contract of every behavior, the roadmap and the evidence: person or agent, everyone starts from the same papers. If you prefer to write code by hand, you are just as welcome.",
+  "You do not need to know Rust: an agent such as Claude Code or Codex is enough, plus the will to test what it writes. With the code we will publish the rules for the agents, the contract of every behavior, the roadmap and the evidence: person or agent, everyone starts from the same papers. If you prefer to write code by hand, you are just as welcome.",
 ]
-links = [
-  { label = "How to contribute", href = "@file:CONTRIBUTING.en.md" },
-  { label = "Rules for agents", href = "@file:AGENTS.md" },
-  { label = "Roadmap", href = "@file:docs/roadmap.md" },
-]
+links = [{ label = "Issues on GitHub", href = "@issues" }]
 
 [[status.block.row]]
 name = "Testing other machines"
