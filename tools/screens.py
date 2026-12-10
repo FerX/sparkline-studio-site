@@ -174,6 +174,15 @@ def details():
         ("d-ai-connection", "bottega", dialog("settings", section="ai"), (358, 130, 724, 388)),
         # Revisions 751-756: the choices in the panel of a just-drawn shape,
         # the folding cartons of lots 2 and 3, the Refine column of node mode.
+        # 759: nodes and division at crossings, on a pentagram with a line through it.
+        ("d-draw-crossing-menu", "incroci", fit + dialog("node_refine", select=pick("star"))
+         + [{"wait": 2}], (312, 240, 278, 300), POSED_WINDOW),
+        ("d-draw-crossing-nodes", "incroci", fit + dialog("node_refine", select=pick("star"), section="crossing_nodes")
+         + [{"wait": 3}], (0, 260, 630, 565), POSED_WINDOW),
+        ("d-draw-crossing-divide", "incroci", fit + dialog("node_refine", select=pick("star"), section="crossing_divide")
+         + [{"wait": 3}], (0, 260, 630, 565), POSED_WINDOW),
+        ("d-draw-crossing-defects", "incroci", fit + dialog("node_refine", select=pick("star"), section="find_defects")
+         + [{"wait": 3}], (0, 260, 630, 565), POSED_WINDOW),
         # 758: the preview of the two node reductions, on an outline with too many nodes.
         ("d-draw-reduce", "riduci", fit + dialog("node_refine", select=pick("curve"), section="simplify")
          + [{"wait": 3}], (160, 255, 530, 515), POSED_WINDOW),
@@ -434,7 +443,6 @@ POSED = [
     ("d-edit-pattern", "copie", "Pattern along path with the star and the curve", (40, 85, 960, 560)),
     # Drawing: the node menu, the panel of a just-drawn shape, Measure, and an
     # object held in mid-drag (the capture is taken with the button down).
-    ("d-draw-refine", "nodi", "node mode, Selection and actions menu open", (305, 236, 290, 150)),
     ("d-draw-live", "tool-rectangle", "panel of the rectangle just drawn", (631, 85, 369, 330)),
     ("d-draw-measure", "meccanismo", "Measure, two objects", (40, 85, 960, 520)),
     ("d-draw-guides", "forme", "the octagon dragged next to the star", (60, 240, 575, 400)),
@@ -495,10 +503,9 @@ CROPS = [
     ("d-carton-board", "d-carton-creases", (15, 222, 345, 295), POSED_WINDOW),
     ("d-edit-independent", "d-edit-effects", (420, 85, 580, 640), POSED_WINDOW),
     ("d-edit-bends", "d-edit-gallery", (130, 286, 730, 135), POSED_WINDOW),
-    ("d-draw-smooth", "d-draw-refine", (38, 236, 551, 150), POSED_WINDOW),
-    ("d-draw-mirror", "d-draw-refine", (305, 300, 290, 200), POSED_WINDOW),
-    ("d-draw-defects", "d-draw-refine", (305, 340, 290, 84), POSED_WINDOW),
-    ("d-draw-start", "d-draw-refine", (38, 548, 285, 70), POSED_WINDOW),
+    ("d-draw-smooth", "d-draw-crossing-menu", (38, 236, 551, 150), POSED_WINDOW),
+    ("d-draw-mirror", "d-draw-crossing-menu", (305, 300, 290, 200), POSED_WINDOW),
+    ("d-draw-start", "d-draw-crossing-menu", (38, 548, 285, 70), POSED_WINDOW),
     ("d-draw-rail", "d-draw-live", (0, 85, 330, 330), POSED_WINDOW),
     ("d-draw-grid", "d-draw-live", (40, 85, 590, 330), POSED_WINDOW),
     ("d-mach-sim", "d-mach-conn", (632, 490, 364, 105), POSED_WINDOW),

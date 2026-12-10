@@ -110,6 +110,7 @@ NAMES = {
     "nodi": ("Nodi", "Nodes"), "shield": ("Scudo", "Shield"), "bracket": ("Staffa", "Bracket"),
     "bow": ("Archetto", "Bow"),
     "riduci": ("Curva importata", "Imported curve"), "curve": ("Contorno", "Outline"),
+    "incroci": ("Incroci", "Crossings"), "star": ("Stella intrecciata", "Interlaced star"),
     # Two small sheets for the editing commands
     "tratti": ("Sagome e tratti", "Shapes and strokes"), "slot": ("Asola", "Slot"),
     "limit": ("Limite", "Boundary"), "rod": ("Asta", "Rod"), "stroke": ("Tratto", "Stroke"),
@@ -1062,6 +1063,21 @@ def riduci(font):
     return sheet
 
 
+def incroci(font):
+    """A sheet for the crossing commands: a five-pointed star drawn as one
+    pentagram, whose sides cross each other, and a straight line through it,
+    both in the same object."""
+    sheet = Sheet("incroci", "offcut", (120.0, 80.0), ["engrave", "score", "cut"])
+    tips = [(60.0 + 32.0 * math.sin(2.0 * math.pi * k / 5.0), 42.0 + 32.0 * math.cos(2.0 * math.pi * k / 5.0))
+            for k in range(5)]
+    star = Path().M(*tips[0])
+    for k in (2, 4, 1, 3):
+        star = star.L(*tips[k])
+    sheet.put("star", "cut", star.Z().M(20, 38).L(100, 38))
+    sheet.ids["shape"] = sheet.ids["star"]
+    return sheet
+
+
 def tratti(font):
     """A sheet for the commands that combine and trim: a disc and a slot that
     overlap, a rod that stops short of a boundary line, and two open strokes
@@ -1108,7 +1124,7 @@ def ordine(font):
 
 SCENES = {"bottega": bottega, "rosone": rosone, "alfabeto": alfabeto, "meccanismo": meccanismo,
           "skyline": skyline, "puzzle": puzzle, "forme": forme, "insegna": insegna, "targhette": targhette,
-          "ordine": ordine, "nodi": nodi, "tratti": tratti, "copie": copie, "riduci": riduci}
+          "ordine": ordine, "nodi": nodi, "tratti": tratti, "copie": copie, "riduci": riduci, "incroci": incroci}
 # One scene per drawing tool: "tool-rectangle", "tool-star", …
 SCENES.update({f"tool-{tool}": (lambda font, tool=tool: strumento(font, tool)) for tool in TOOLS})
 # Distance between the Pages of the workspace, as in src/workspace_canvas.rs.
