@@ -57,6 +57,13 @@ CHAT_REQUEST = {
     "en": "Write “Welcome” in the middle of the top tag, about 14 mm tall, on the engraving layer.",
 }
 CHAT_CONNECTION = "chat-claude"
+# An interior that is no longer a grid: dividers moved off the even spacing,
+# some stretches removed so that compartments of different sizes are left.
+FREE_PLAN = {
+    "xs": [0.2, 0.52, 0.8], "ys": [0.36, 0.7],
+    "vertical": [[True, True, False, True, True], [True, False, True, False, True], [True, True, True, False, True]],
+    "horizontal": [[True] * 4, [True] * 4, [True, True, False, False], [True] * 4],
+}
 
 
 def screens():
@@ -216,6 +223,7 @@ def details():
         ("d-box-history", "bottega", box(section="history"), (556, 58, 736, 490)),
         ("d-box-design", "bottega", box(section="design"), (556, 128, 732, 648)),
         ("d-box-presets", "bottega", box(section="presets"), (556, 58, 736, 530)),
+        ("d-box-freeplan", "bottega", box(wall_layout=FREE_PLAN, section="design"), (556, 128, 732, 648)),
         ("d-box-split", "bottega", box(split=120.0, section="pieces"), (160, 136, 1128, 636)),
         ("d-carton-settings", "bottega", box(carton={"model": "straight_tuck", "board": "paperboard", "length": 50, "width": 25, "height": 85, "thickness": 0.4}, carton_fold=0.0), (160, 136, 1128, 636)),
         ("d-carton-0201", "bottega", box(carton={"model": "slotted_0201", "board": "corrugated", "length": 60, "width": 45, "height": 40, "thickness": 3.0}, carton_fold=0.5), (556, 128, 732, 648)),
@@ -434,6 +442,15 @@ POSED = [
     ("d-box-openings", "bottega", "inset lid with hole and slots", (15, 105, 345, 520)),
     ("d-box-joints", "bottega", "Joints tab with panel splitting on", (15, 105, 975, 660)),
     ("d-box-full", "bottega", "designer in full screen", (0, 0, 1000, 860)),
+    # The free plan (FREE_PLAN through the bridge, 3D view) posed by hand. The
+    # 3D view carries no text: the Italian captures serve both languages.
+    ("d-box-free3d", "bottega", "free plan in 3D, Show lid unticked", (376, 247, 594, 478)),
+    ("d-lid-flat", "bottega", "free plan in 3D, lid type Resting (2 pieces), lift dragged to 58%", (376, 247, 594, 478)),
+    ("d-lid-cap", "bottega", "free plan in 3D, lid type Outer cap, lift dragged to 58%", (376, 247, 594, 478)),
+    ("d-lid-raised", "bottega", "free plan in 3D, lid type Raised on supports, lift dragged to 58%", (376, 247, 594, 478)),
+    ("d-lid-brim", "bottega", "free plan in 3D, lid type Lid with brim, lift dragged to 58%", (376, 247, 594, 478)),
+    ("d-lid-tabs", "bottega", "free plan in 3D, lid type Lid with tabs, lift dragged to 58%", (376, 247, 594, 478)),
+    ("d-lid-inset", "bottega", "free plan in 3D, lid type Inset panel on dividers, lift dragged to 58%", (376, 247, 594, 478)),
     ("d-box-generated", "bottega", "the generated box on its page", (40, 85, 590, 560)),
     ("d-box-update", "bottega", "designer reopened on the generated box", (15, 105, 975, 720)),
     ("d-carton-creases", "bottega", "carton settings scrolled to Folds", (15, 558, 345, 172)),
