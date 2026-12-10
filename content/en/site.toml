@@ -68,7 +68,7 @@ revision = "Revision {revision}"
 
 [home]
 description = "SparkLine Studio is a free, open-source app for lasers with a GRBL controller: drawing, boxes, nesting, preview and machine control in one application. The ready package is for Macs with Apple silicon."
-tag = "Beta · free and open source · package for macOS"
+tag = "Beta · free and open source · package for macOS · Windows and Linux from source"
 title = "From drawing to laser cut, in one app."
 lead = "SparkLine Studio is a desktop app for anyone running a laser with a GRBL controller. Draw, generate boxes from their dimensions, nest the parts on the sheet, check the preview and send the job to the machine without switching programs."
 under = "Free, GPL-3.0 license · in English and Italian"
