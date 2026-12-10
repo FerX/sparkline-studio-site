@@ -111,6 +111,7 @@ NAMES = {
     "bow": ("Archetto", "Bow"),
     "riduci": ("Curva importata", "Imported curve"), "curve": ("Contorno", "Outline"),
     "incroci": ("Incroci", "Crossings"), "star": ("Stella intrecciata", "Interlaced star"),
+    "ottagono": ("Ottagono", "Octagon"), "octagon": ("Ottagono", "Octagon"),
     # Two small sheets for the editing commands
     "tratti": ("Sagome e tratti", "Shapes and strokes"), "slot": ("Asola", "Slot"),
     "limit": ("Limite", "Boundary"), "rod": ("Asta", "Rod"), "stroke": ("Tratto", "Stroke"),
@@ -1078,6 +1079,20 @@ def incroci(font):
     return sheet
 
 
+def ottagono(font):
+    """A sheet for the span commands: one octagon, whose sides can be copied
+    or detached a few at a time."""
+    sheet = Sheet("ottagono", "offcut", (120.0, 80.0), ["engrave", "score", "cut"])
+    corners = [(60.0 + 30.0 * math.cos(math.pi * (2 * k + 1) / 8.0), 40.0 + 30.0 * math.sin(math.pi * (2 * k + 1) / 8.0))
+               for k in range(8)]
+    outline = Path().M(*corners[0])
+    for corner in corners[1:]:
+        outline = outline.L(*corner)
+    sheet.put("octagon", "cut", outline.Z())
+    sheet.ids["shape"] = sheet.ids["octagon"]
+    return sheet
+
+
 def tratti(font):
     """A sheet for the commands that combine and trim: a disc and a slot that
     overlap, a rod that stops short of a boundary line, and two open strokes
@@ -1124,7 +1139,7 @@ def ordine(font):
 
 SCENES = {"bottega": bottega, "rosone": rosone, "alfabeto": alfabeto, "meccanismo": meccanismo,
           "skyline": skyline, "puzzle": puzzle, "forme": forme, "insegna": insegna, "targhette": targhette,
-          "ordine": ordine, "nodi": nodi, "tratti": tratti, "copie": copie, "riduci": riduci, "incroci": incroci}
+          "ordine": ordine, "nodi": nodi, "tratti": tratti, "copie": copie, "riduci": riduci, "incroci": incroci, "ottagono": ottagono}
 # One scene per drawing tool: "tool-rectangle", "tool-star", …
 SCENES.update({f"tool-{tool}": (lambda font, tool=tool: strumento(font, tool)) for tool in TOOLS})
 # Distance between the Pages of the workspace, as in src/workspace_canvas.rs.
