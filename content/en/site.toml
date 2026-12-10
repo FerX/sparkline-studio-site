@@ -329,7 +329,7 @@ text = "Written entirely in Rust, with no browser inside the window. Long comput
 
 [[home.open.item]]
 title = "macOS, Windows and Linux"
-text = "A disk image for Macs with Apple silicon, a portable ZIP for Windows and an archive for Linux. The app is still in development: Windows and Linux are the least tried systems. Intel Macs build from source."
+text = "A disk image for Macs with Apple silicon, a portable ZIP for Windows and an archive for Linux. The app is still in development: only the macOS package has been started on a real machine. Intel Macs build from source."
 
 [[home.open.item]]
 title = "More machines, more functions"
@@ -390,7 +390,7 @@ s_trace = "paths"
 title = "Download"
 short = "The packages for macOS, Windows and Linux, and the source"
 lead = "SparkLine Studio is free, under the GPL-3.0 license. There are packages for macOS, Windows and Linux; if you prefer, start from the source."
-under = "Beta version, revision {revision}. The packages are on the project’s releases page on GitHub."
+under = "Beta version, revision {revision}. The packages are on the project’s releases page on GitHub, each with its SHA-256 checksum."
 actions = [
   { label = "Download the latest version", href = "@releases" },
   { label = "Source code", href = "@source" },
@@ -420,11 +420,11 @@ text = "There is no package: startup on Intel Macs has not been verified. You ca
 
 [[download.block.row]]
 name = "Windows"
-text = "64-bit Windows. A portable ZIP: extract it to a folder and start the app from there, with no installation. It is the package tried for the shortest time: if something goes wrong, report it."
+text = "64-bit Windows. A portable ZIP: extract the whole folder and start sparkline-studio.exe, with no installation. The package has been built and checked, but it has never yet been started on a Windows computer. The executable is not signed: SmartScreen may show a warning. If something goes wrong, report it."
 
 [[download.block.row]]
 name = "Linux"
-text = "x86_64 and ARM64, with an X11 or Wayland session and OpenGL. An archive to extract. As with Windows, it is a recently tried package: if something goes wrong, report it."
+text = "x86_64 and ARM64. It needs glibc 2.35 or later (Debian 12, Ubuntu 22.04 or newer) and an X11 or Wayland session with OpenGL. Extract the whole archive and start ./sparkline-studio. The package has been checked in a clean Debian 12, but not yet tried on a real desktop. If something goes wrong, report it."
 
 [[download.block]]
 title = "Trying it without a machine"
@@ -520,11 +520,11 @@ text = "Macs with Apple silicon, macOS 11 or later: the system the app is develo
 
 [[status.block.row]]
 name = "Windows"
-text = "64-bit Windows, with a portable ZIP: tried recently and on few computers."
+text = "64-bit Windows, with a portable ZIP: the package exists, but it has never yet been started on a Windows computer."
 
 [[status.block.row]]
 name = "Linux"
-text = "x86_64 and ARM64, with an X11 or Wayland session and OpenGL: as with Windows, tried recently and on few computers."
+text = "x86_64 and ARM64, with an X11 or Wayland session and OpenGL: the package has been checked in a clean Debian 12, not yet on a real desktop."
 
 [[status.block.row]]
 name = "In the field"
@@ -597,7 +597,7 @@ text = "A controller that does not speak GRBL needs a profile, the protocol and 
 
 [[status.block.row]]
 name = "Windows and Linux"
-text = "Windows and Linux are the least tried systems. Using the app there and saying how it went is already a contribution."
+text = "The Windows and Linux packages have not yet been tried on real machines. Using the app there and saying how it went is already a contribution."
 
 [[status.block.row]]
 name = "How the work goes"

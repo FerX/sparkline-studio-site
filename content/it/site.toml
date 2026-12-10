@@ -329,7 +329,7 @@ text = "Scritto per intero in Rust, senza un browser dentro la finestra. I calco
 
 [[home.open.item]]
 title = "macOS, Windows e Linux"
-text = "Un’immagine disco per i Mac con Apple Silicon, uno ZIP portatile per Windows e un archivio per Linux. Il programma è ancora in sviluppo: Windows e Linux sono i sistemi meno provati. I Mac Intel si compilano dai sorgenti."
+text = "Un’immagine disco per i Mac con Apple Silicon, uno ZIP portatile per Windows e un archivio per Linux. Il programma è ancora in sviluppo: solo il pacchetto per macOS è stato avviato su una macchina vera. I Mac Intel si compilano dai sorgenti."
 
 [[home.open.item]]
 title = "Altre macchine, altre funzioni"
@@ -390,7 +390,7 @@ s_trace = "tracciati"
 title = "Download"
 short = "I pacchetti per macOS, Windows e Linux, e i sorgenti"
 lead = "SparkLine Studio è gratuito, con licenza GPL-3.0. Ci sono pacchetti per macOS, Windows e Linux; chi preferisce parte dai sorgenti."
-under = "Versione beta, revisione {revision}. I pacchetti sono nella pagina dei rilasci del progetto, su GitHub."
+under = "Versione beta, revisione {revision}. I pacchetti sono nella pagina dei rilasci del progetto, su GitHub, ciascuno con la sua impronta SHA-256."
 actions = [
   { label = "Scarica l’ultima versione", href = "@releases" },
   { label = "Codice sorgente", href = "@source" },
@@ -420,11 +420,11 @@ text = "Non c’è un pacchetto: l’avvio su Mac Intel non è stato verificato.
 
 [[download.block.row]]
 name = "Windows"
-text = "Windows a 64 bit. Uno ZIP portatile: lo estrai in una cartella e avvii il programma da lì, senza installazione. È il pacchetto provato da meno tempo: se qualcosa non va, segnalalo."
+text = "Windows a 64 bit. Uno ZIP portatile: estrai tutta la cartella e avvii sparkline-studio.exe, senza installazione. Il pacchetto è stato costruito e controllato, ma non è ancora mai stato avviato su un computer Windows. L’eseguibile non è firmato: SmartScreen può mostrare un avviso. Se qualcosa non va, segnalalo."
 
 [[download.block.row]]
 name = "Linux"
-text = "x86_64 e ARM64, con una sessione X11 o Wayland e OpenGL. Un archivio da estrarre. Come per Windows, è un pacchetto provato da poco: se qualcosa non va, segnalalo."
+text = "x86_64 e ARM64. Serve glibc 2.35 o successiva (Debian 12, Ubuntu 22.04 o più recenti) e una sessione X11 o Wayland con OpenGL. Estrai tutto l’archivio e avvii ./sparkline-studio. Il pacchetto è stato controllato in un Debian 12 pulito, ma non è ancora stato provato su un desktop reale. Se qualcosa non va, segnalalo."
 
 [[download.block]]
 title = "Provarlo senza macchina"
@@ -520,11 +520,11 @@ text = "Mac con Apple Silicon, macOS 11 o successivo: è il sistema su cui il pr
 
 [[status.block.row]]
 name = "Windows"
-text = "Windows a 64 bit, con uno ZIP portatile: provato da poco e su pochi computer."
+text = "Windows a 64 bit, con uno ZIP portatile: il pacchetto c’è, ma non è ancora mai stato avviato su un computer Windows."
 
 [[status.block.row]]
 name = "Linux"
-text = "x86_64 e ARM64, con una sessione X11 o Wayland e OpenGL: come per Windows, provato da poco e su pochi computer."
+text = "x86_64 e ARM64, con una sessione X11 o Wayland e OpenGL: il pacchetto è stato controllato in un Debian 12 pulito, non ancora su un desktop reale."
 
 [[status.block.row]]
 name = "Sul campo"
@@ -597,7 +597,7 @@ text = "Per un controller che non parla GRBL servono un profilo, il protocollo e
 
 [[status.block.row]]
 name = "Windows e Linux"
-text = "Windows e Linux sono i sistemi meno provati. Usare il programma lì e raccontare com’è andata è già un contributo."
+text = "I pacchetti per Windows e Linux non sono ancora stati provati su macchine vere. Usare il programma lì e raccontare com’è andata è già un contributo."
 
 [[status.block.row]]
 name = "Come si lavora"
