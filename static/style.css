@@ -329,7 +329,7 @@ svg path, svg line { fill: none; stroke-linejoin: round; stroke-linecap: round; 
 .zoom { position: absolute; right: 12px; bottom: 12px; opacity: 0.92; }
 .zoom::before { content: "⤢"; margin-right: 6px; }
 .shot a:hover .zoom { border-color: var(--cut); color: var(--cut); opacity: 1; }
-.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 30px 60px -28px var(--shadow); background: var(--panel); }
+.shot img, .shot video { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 30px 60px -28px var(--shadow); background: var(--panel); }
 .shot .light, :root[data-theme="light"] .shot .dark { display: none; }
 :root[data-theme="light"] .shot .light { display: block; }
 .shot figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 12px; text-align: center; }

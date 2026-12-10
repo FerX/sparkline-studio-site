@@ -834,6 +834,18 @@ short = "Chat on the drawing, with the service you choose"
 summary = "An optional panel that reads the drawing and runs the app’s own commands. It works with the service you choose, and the app is complete without it."
 
 [[area.group]]
+id = "draw"
+title = "Draw and adapt in words"
+text = "Describe the part with its dimensions and the assistant draws it on the sheet, already on the right layers. Then ask it to change it: wider, with a second outline, with one more hole. Every step is a change you can undo."
+film = "assistant"
+alt = "Recording of two requests in a row: the assistant draws a house-shaped key fob with a hole and a word, then makes it 60 mm wide and adds a second outline 3 mm away"
+features = [
+  { name = "From a description to a drawing", text = "Shapes, holes and lettering come from one sentence with the dimensions in millimetres, on the sheet in front of you.", how = "Write what you want, how large it is and on which layers: for example “a house-shaped key fob 40 mm wide and 50 tall, outline on the cutting layer, a 4 mm hole, the word on the engraving layer”.", after = "The result is made of ordinary objects: you move them, edit them and assign them to layers like the ones drawn by hand.", pending = true },
+  { name = "Adapting what is there", text = "The next request starts from the drawing as it is now: the assistant reads it and changes only what you ask.", how = "In the same conversation: “make it 60 mm wide and add a second outer outline 3 mm away”.", after = "The answer says what it did and points out what is worth checking, for example which layer an outline ended up on. “Undo change” takes the drawing back.", pending = true },
+  { name = "Check before cutting", text = "The assistant is an outside service and can get dimensions or shapes wrong: the drawing is yours to verify.", how = "Read the dimensions in the top bar and look at the preview before sending the job to the machine." },
+]
+
+[[area.group]]
 id = "chat"
 title = "Chat on the drawing"
 text = "Describe a change in plain language. The assistant carries it out with the app’s commands: you see it on the sheet and undo it like one of your own."

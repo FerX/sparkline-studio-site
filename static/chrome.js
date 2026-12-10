@@ -112,12 +112,33 @@ window.SL = (() => {
     if (!loop) ctx.clearRect(0, 0, innerWidth, innerHeight);
   }
 
+  // ---- recordings ---------------------------------------------------------
+
+  // Of the two recordings of a figure only the one of the theme in use is
+  // shown: it plays while it is in view, unless motion is unwelcome.
+  const films = [...document.querySelectorAll(".film video")];
+  const inView = new Set();
+  function rollFilms() {
+    for (const film of films) {
+      if (!reduce && inView.has(film.parentElement) && film.offsetParent) film.play().catch(() => {});
+      else film.pause();
+    }
+  }
+  if (films.length && "IntersectionObserver" in window) {
+    const watcher = new IntersectionObserver((entries) => {
+      for (const entry of entries) inView[entry.isIntersecting ? "add" : "delete"](entry.target);
+      rollFilms();
+    }, { threshold: 0.4 });
+    for (const figure of new Set(films.map((film) => film.parentElement))) watcher.observe(figure);
+  }
+
   // ---- theme and menus ---------------------------------------------------
 
   document.getElementById("theme").addEventListener("click", () => {
     const root = document.documentElement;
     root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
     try { localStorage.setItem("theme", root.dataset.theme); } catch (error) { /* private mode */ }
+    rollFilms();
   });
 
   const top = document.querySelector(".top"), burger = document.getElementById("burger");

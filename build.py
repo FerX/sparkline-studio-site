@@ -365,6 +365,21 @@ class Site:
             )
         return blocks
 
+    def film(self, here: str, name: str, alt: str) -> str:
+        """A short silent recording of the application at work, one per site
+        theme. chrome.js plays the one in view; without it the controls do."""
+        films = ""
+        for theme in THEMES:
+            base = f"static/film/{self.lang}/{theme}/{name}"
+            width, height = jpeg_size(ROOT / f"{base}.jpg")
+            root = self.root(here)
+            films += (
+                f'<video class="{theme}" width="{width}" height="{height}" muted loop playsinline controls '
+                f'preload="none" poster="{root}{stamped(base + ".jpg")}" aria-label="{e(alt)}">'
+                f'<source src="{root}{stamped(base + ".mp4")}" type="video/mp4"></video>'
+            )
+        return f'<figure class="shot film">{films}<figcaption>{e(alt)}</figcaption></figure>'
+
     def shot(self, here: str, name: str, alt: str, caption: str = "", eager: bool = False,
              small: bool = False) -> str:
         """A real screenshot of the application; a click enlarges it in the page,
@@ -566,6 +581,8 @@ class Site:
             cards = bool(g.get("cards"))
             rows = "".join(row(x, cards) for x in g["features"])
             picture = self.shot(here, g["image"], g["alt"], g["alt"]) if g.get("image") else ""
+            if g.get("film"):
+                picture = self.film(here, g["film"], g["alt"])
             sections += (
                 f'<section class="group" id="{g["id"]}">'
                 f'<h2>{e(g["title"])}</h2><p class="lead wide">{e(g["text"])}</p>'

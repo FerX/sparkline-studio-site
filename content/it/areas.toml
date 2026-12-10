@@ -848,6 +848,18 @@ short = "Chat sul disegno, con il servizio che scegli"
 summary = "Un pannello facoltativo che legge il disegno ed esegue i comandi del programma. Funziona con il servizio che scegli, e il programma è completo anche senza."
 
 [[area.group]]
+id = "disegna"
+title = "Disegna e adatta a parole"
+text = "Descrivi il pezzo con le sue misure e l’assistente lo disegna sul foglio, già sui livelli giusti. Poi gli chiedi di cambiarlo: più largo, con un secondo contorno, con un foro in più. Ogni passo è una modifica che puoi annullare."
+film = "assistant"
+alt = "Registrazione di due richieste di seguito: l’assistente disegna un portachiavi a casetta con foro e scritta, poi lo allarga a 60 mm e gli aggiunge un secondo contorno a 3 mm"
+features = [
+  { name = "Da una descrizione a un disegno", text = "Forme, fori e scritte nascono da una frase con le misure in millimetri, sul foglio che hai davanti.", how = "Scrivi che cosa vuoi, quanto è grande e su quali livelli: per esempio «un portachiavi a casetta largo 40 mm e alto 50, contorno sul taglio, foro di 4 mm, scritta sull’incisione».", after = "Il risultato è fatto di oggetti normali: li sposti, li modifichi e li assegni ai livelli come quelli disegnati a mano.", pending = true },
+  { name = "Adattare ciò che c’è", text = "La richiesta successiva parte dal disegno com’è ora: l’assistente lo legge e cambia solo ciò che chiedi.", how = "Nella stessa conversazione: «allargalo a 60 mm e aggiungi un secondo contorno esterno a 3 mm».", after = "La risposta dice che cosa ha fatto e segnala ciò che conviene controllare, per esempio su quale livello è finito un contorno. «Annulla modifica» riporta il disegno a prima.", pending = true },
+  { name = "Controlla prima di tagliare", text = "L’assistente è un servizio esterno e può sbagliare misure o forme: il disegno resta tuo da verificare.", how = "Leggi le misure nella barra in alto e guarda l’anteprima prima di mandare il lavoro alla macchina." },
+]
+
+[[area.group]]
 id = "chat"
 title = "Chat sul disegno"
 text = "Chiedi una modifica a parole. L’assistente la esegue con i comandi del programma: la vedi sul foglio e la annulli come una tua."

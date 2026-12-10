@@ -112,6 +112,7 @@ NAMES = {
     "riduci": ("Curva importata", "Imported curve"), "curve": ("Contorno", "Outline"),
     "incroci": ("Incroci", "Crossings"), "star": ("Stella intrecciata", "Interlaced star"),
     "ottagono": ("Ottagono", "Octagon"), "octagon": ("Ottagono", "Octagon"),
+    "vuoto": ("Foglio vuoto", "Empty sheet"),
     # Two small sheets for the editing commands
     "tratti": ("Sagome e tratti", "Shapes and strokes"), "slot": ("Asola", "Slot"),
     "limit": ("Limite", "Boundary"), "rod": ("Asta", "Rod"), "stroke": ("Tratto", "Stroke"),
@@ -1093,6 +1094,12 @@ def ottagono(font):
     return sheet
 
 
+def vuoto(font):
+    """An empty sheet with an engraving and a cutting layer: the assistant
+    draws on it from a request in words."""
+    return Sheet("vuoto", "offcut", (120.0, 80.0), ["engrave", "cut"])
+
+
 def tratti(font):
     """A sheet for the commands that combine and trim: a disc and a slot that
     overlap, a rod that stops short of a boundary line, and two open strokes
@@ -1139,7 +1146,7 @@ def ordine(font):
 
 SCENES = {"bottega": bottega, "rosone": rosone, "alfabeto": alfabeto, "meccanismo": meccanismo,
           "skyline": skyline, "puzzle": puzzle, "forme": forme, "insegna": insegna, "targhette": targhette,
-          "ordine": ordine, "nodi": nodi, "tratti": tratti, "copie": copie, "riduci": riduci, "incroci": incroci, "ottagono": ottagono}
+          "ordine": ordine, "nodi": nodi, "tratti": tratti, "copie": copie, "riduci": riduci, "incroci": incroci, "ottagono": ottagono, "vuoto": vuoto}
 # One scene per drawing tool: "tool-rectangle", "tool-star", …
 SCENES.update({f"tool-{tool}": (lambda font, tool=tool: strumento(font, tool)) for tool in TOOLS})
 # Distance between the Pages of the workspace, as in src/workspace_canvas.rs.
