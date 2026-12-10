@@ -109,6 +109,7 @@ NAMES = {
     # One small sheet per drawing tool
     "nodi": ("Nodi", "Nodes"), "shield": ("Scudo", "Shield"), "bracket": ("Staffa", "Bracket"),
     "bow": ("Archetto", "Bow"),
+    "riduci": ("Curva importata", "Imported curve"), "curve": ("Contorno", "Outline"),
     # Two small sheets for the editing commands
     "tratti": ("Sagome e tratti", "Shapes and strokes"), "slot": ("Asola", "Slot"),
     "limit": ("Limite", "Boundary"), "rod": ("Asta", "Rod"), "stroke": ("Tratto", "Stroke"),
@@ -1045,6 +1046,22 @@ def nodi(font):
     return sheet
 
 
+def riduci(font):
+    """A sheet for the two node reductions: one closed outline traced with far
+    more nodes than its shape needs, as an imported curve often is."""
+    sheet = Sheet("riduci", "offcut", (120.0, 80.0), ["engrave", "score", "cut"])
+    outline = Path()
+    count = 180
+    for step in range(count):
+        angle = 2.0 * math.pi * step / count
+        radius = 24.0 + 5.0 * math.sin(3.0 * angle) + 1.5 * math.cos(7.0 * angle)
+        x, y = 60.0 + 1.5 * radius * math.cos(angle), 40.0 + radius * math.sin(angle)
+        outline = outline.L(x, y) if step else outline.M(x, y)
+    sheet.put("curve", "cut", outline.Z())
+    sheet.ids["shape"] = sheet.ids["curve"]
+    return sheet
+
+
 def tratti(font):
     """A sheet for the commands that combine and trim: a disc and a slot that
     overlap, a rod that stops short of a boundary line, and two open strokes
@@ -1091,7 +1108,7 @@ def ordine(font):
 
 SCENES = {"bottega": bottega, "rosone": rosone, "alfabeto": alfabeto, "meccanismo": meccanismo,
           "skyline": skyline, "puzzle": puzzle, "forme": forme, "insegna": insegna, "targhette": targhette,
-          "ordine": ordine, "nodi": nodi, "tratti": tratti, "copie": copie}
+          "ordine": ordine, "nodi": nodi, "tratti": tratti, "copie": copie, "riduci": riduci}
 # One scene per drawing tool: "tool-rectangle", "tool-star", …
 SCENES.update({f"tool-{tool}": (lambda font, tool=tool: strumento(font, tool)) for tool in TOOLS})
 # Distance between the Pages of the workspace, as in src/workspace_canvas.rs.

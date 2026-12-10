@@ -174,6 +174,11 @@ def details():
         ("d-ai-connection", "bottega", dialog("settings", section="ai"), (358, 130, 724, 388)),
         # Revisions 751-756: the choices in the panel of a just-drawn shape,
         # the folding cartons of lots 2 and 3, the Refine column of node mode.
+        # 758: the preview of the two node reductions, on an outline with too many nodes.
+        ("d-draw-reduce", "riduci", fit + dialog("node_refine", select=pick("curve"), section="simplify")
+         + [{"wait": 3}], (160, 255, 530, 515), POSED_WINDOW),
+        ("d-draw-reduce-remove", "riduci", fit + dialog("node_refine", select=pick("curve"), section="remove")
+         + [{"wait": 3}], (160, 255, 530, 515), POSED_WINDOW),
         ("d-shape-capsule", "tool-rectangle", dialog("live_shape", select=pick("shape"), section="capsule") + fit, None, TOOL_WINDOW),
         ("d-shape-ring", "tool-circle", dialog("live_shape", select=pick("shape"), section="ring") + fit, None, TOOL_WINDOW),
         ("d-shape-sector", "tool-circle", dialog("live_shape", select=pick("shape"), section="sector") + fit, None, TOOL_WINDOW),
@@ -491,7 +496,6 @@ CROPS = [
     ("d-edit-independent", "d-edit-effects", (420, 85, 580, 640), POSED_WINDOW),
     ("d-edit-bends", "d-edit-gallery", (130, 286, 730, 135), POSED_WINDOW),
     ("d-draw-smooth", "d-draw-refine", (38, 236, 551, 150), POSED_WINDOW),
-    ("d-draw-simplify", "d-draw-refine", (305, 258, 290, 165), POSED_WINDOW),
     ("d-draw-mirror", "d-draw-refine", (305, 300, 290, 200), POSED_WINDOW),
     ("d-draw-defects", "d-draw-refine", (305, 340, 290, 84), POSED_WINDOW),
     ("d-draw-start", "d-draw-refine", (38, 548, 285, 70), POSED_WINDOW),
