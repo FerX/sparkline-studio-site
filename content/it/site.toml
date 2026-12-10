@@ -6,8 +6,8 @@ source_url = "https://github.com/FerX/sparkline-studio"
 # Where the Download button leads: the packages must be published there.
 releases_url = "https://github.com/FerX/sparkline-studio/releases"
 # The release the direct download buttons take their files from.
-release_tag = "v0.1.0-beta.763"
-release_build = "763"
+release_tag = "v0.1.0-beta.764"
+release_build = "764"
 issues_url = "https://github.com/FerX/sparkline-studio/issues"
 
 [paths]
