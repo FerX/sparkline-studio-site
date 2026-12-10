@@ -174,6 +174,9 @@ def details():
         ("d-ai-connection", "bottega", dialog("settings", section="ai"), (358, 130, 724, 388)),
         # Revisions 751-756: the choices in the panel of a just-drawn shape,
         # the folding cartons of lots 2 and 3, the Refine column of node mode.
+        # 762: each contour of a path becomes an object of its own.
+        ("d-edit-separate", "incroci", fit + dialog("separate_contours", select=pick("star")) + [{"wait": 3}],
+         (0, 260, 630, 565), POSED_WINDOW),
         # 761: copying and detaching spans, on an octagon with two runs of sides selected.
         ("d-draw-span-duplicate", "ottagono", fit + dialog("node_refine", select=pick("octagon"), section="span_duplicate",
                                                            nodes=[7, 0, 1, 3, 4]) + [{"wait": 3}], (0, 260, 630, 565), POSED_WINDOW),
