@@ -1,5 +1,7 @@
 # Sito di presentazione
 
+**Il sito è online: <https://ferx.github.io/sparkline-studio-site/>**
+
 Sorgenti del sito che presenta SparkLine Studio. Il sito è statico e si
 genera in locale con Python 3.11 o successivo, senza altre dipendenze.
 
