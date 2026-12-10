@@ -191,7 +191,7 @@ def details():
                                                          nodes=[7, 0, 1, 3, 4]) + [{"wait": 3}], (0, 260, 630, 565), POSED_WINDOW),
         # 759: nodes and division at crossings, on a pentagram with a line through it.
         ("d-draw-crossing-menu", "incroci", fit + dialog("node_refine", select=pick("star"))
-         + [{"wait": 2}], (312, 240, 278, 340), POSED_WINDOW),
+         + [{"wait": 2}], (305, 240, 305, 345), POSED_WINDOW),
         ("d-draw-crossing-nodes", "incroci", fit + dialog("node_refine", select=pick("star"), section="crossing_nodes")
          + [{"wait": 3}], (0, 260, 630, 565), POSED_WINDOW),
         ("d-draw-crossing-divide", "incroci", fit + dialog("node_refine", select=pick("star"), section="crossing_divide")
@@ -208,6 +208,9 @@ def details():
         ("d-shape-sector", "tool-circle", dialog("live_shape", select=pick("shape"), section="sector") + fit, None, TOOL_WINDOW),
         ("d-shape-spiral", "tool-circle", dialog("live_shape", select=pick("shape"), section="spiral") + fit, None, TOOL_WINDOW),
         ("d-shape-rosette", "tool-circle", dialog("live_shape", select=pick("shape"), section="rosette") + fit, None, TOOL_WINDOW),
+        ("d-shape-gear", "tool-circle", dialog("live_shape", select=pick("shape"), section="gear") + fit, None, TOOL_WINDOW),
+        ("d-carton-hang", "bottega", box(carton={"model": "straight_tuck", "board": "paperboard", "length": 60, "width": 25, "height": 90, "thickness": 0.4, "hang_hole": 8}), (160, 136, 1128, 640)),
+        ("d-node-softmove", "nodi", dialog("node_refine", select=pick("shield"), nodes=[0], section="soft_move"), (216, 142, 844, 690)),
         ("d-shape-step-star", "tool-polygon", dialog("live_shape", select=pick("shape"), section="star_step") + fit, None, TOOL_WINDOW),
         ("d-carton-tray", "bottega", box(carton={"model": "glued_tray", "board": "paperboard", "length": 120, "width": 80, "height": 30, "thickness": 0.4}, carton_fold=0.6), (556, 128, 732, 648)),
         ("d-carton-lid", "bottega", box(carton={"model": "tray_with_lid", "board": "paperboard", "length": 90, "width": 60, "height": 25, "thickness": 0.4}), (556, 128, 732, 648)),
@@ -528,9 +531,9 @@ CROPS = [
     ("d-carton-board", "d-carton-creases", (15, 222, 345, 295), POSED_WINDOW),
     ("d-edit-independent", "d-edit-effects", (420, 85, 580, 640), POSED_WINDOW),
     ("d-edit-bends", "d-edit-gallery", (130, 286, 730, 135), POSED_WINDOW),
-    ("d-draw-smooth", "d-draw-crossing-menu", (38, 236, 551, 150), POSED_WINDOW),
-    ("d-draw-mirror", "d-draw-crossing-menu", (305, 300, 290, 200), POSED_WINDOW),
-    ("d-draw-start", "d-draw-crossing-menu", (38, 548, 285, 70), POSED_WINDOW),
+    ("d-draw-smooth", "d-draw-crossing-menu", (38, 236, 575, 155), POSED_WINDOW),
+    ("d-draw-mirror", "d-draw-crossing-menu", (305, 345, 305, 200), POSED_WINDOW),
+    ("d-draw-start", "d-draw-crossing-menu", (38, 560, 285, 70), POSED_WINDOW),
     ("d-draw-rail", "d-draw-live", (0, 85, 330, 330), POSED_WINDOW),
     ("d-draw-grid", "d-draw-live", (40, 85, 590, 330), POSED_WINDOW),
     ("d-mach-sim", "d-mach-conn", (632, 490, 364, 105), POSED_WINDOW),
