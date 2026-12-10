@@ -4,7 +4,7 @@ language = "English"
 skip = "Skip to content"
 source_url = "https://github.com/FerX/sparkline-studio"
 # Where the Download button leads: the packages must be published there.
-releases_url = "https://github.com/FerX/sparkline-studio/releases/latest"
+releases_url = "https://github.com/FerX/sparkline-studio/releases"
 issues_url = "https://github.com/FerX/sparkline-studio/issues"
 
 [paths]
@@ -578,7 +578,7 @@ text = [
   "You do not need to know Rust: an agent such as Claude Code or Codex is enough, plus the will to test what it writes. The repository holds the rules for the agents, the contract of every behavior, the roadmap and the evidence: person or agent, everyone starts from the same papers. If you prefer to write code by hand, you are just as welcome.",
 ]
 links = [
-  { label = "How to contribute", href = "@file:CONTRIBUTING.md" },
+  { label = "How to contribute", href = "@file:CONTRIBUTING.en.md" },
   { label = "Rules for agents", href = "@file:AGENTS.md" },
   { label = "Roadmap", href = "@file:docs/roadmap.md" },
 ]

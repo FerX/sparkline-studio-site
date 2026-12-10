@@ -696,9 +696,6 @@ def build() -> int:
     for problem in problems:
         print(f"broken link — {problem}", file=sys.stderr)
     print(f"{len(pages)} pages written to {OUT.relative_to(ROOT.parent)}")
-    # The Download button leads to the releases of the repository: a reminder
-    # that the packages must be there before the site goes public.
-    print(f"Download leads to {sites[0].t['releases_url']}: publish the packages there first")
     # The pages make no difference between tested and untested functions:
     # this line is the reminder of what still awaits the operator's test.
     pending = [

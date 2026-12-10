@@ -4,7 +4,7 @@ language = "Italiano"
 skip = "Vai al contenuto"
 source_url = "https://github.com/FerX/sparkline-studio"
 # Where the Download button leads: the packages must be published there.
-releases_url = "https://github.com/FerX/sparkline-studio/releases/latest"
+releases_url = "https://github.com/FerX/sparkline-studio/releases"
 issues_url = "https://github.com/FerX/sparkline-studio/issues"
 
 [paths]
