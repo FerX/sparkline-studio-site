@@ -420,10 +420,17 @@ aggiornato a ogni rilascio con il valore di `BUILD_REVISION` del programma.
 
 ## Pubblicazione
 
-`public/` non è tracciato. La pubblicazione su GitHub Pages copia quel
-contenuto sul ramo `gh-pages` e richiede un’istruzione dell’operatore. Su un
-repository privato Pages richiede un piano a pagamento; il sito è comunque
-pubblico.
+`public/` non è tracciato. Il sito è pubblicato con GitHub Pages
+all’indirizzo `https://ferx.github.io/sparkline-studio-site/`, dal ramo
+`gh-pages` del repository `FerX/sparkline-studio-site`. Il comando
+
+```sh
+tools/pages.sh
+```
+
+ricostruisce il sito e sostituisce il ramo `gh-pages` con un solo commit che
+contiene `public/`. Va lanciato solo su istruzione dell’operatore, dopo aver
+salvato e inviato `main`.
 
 Prima di pubblicare:
 

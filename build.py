@@ -35,7 +35,7 @@ LANGS = ["it", "en"]
 PORT = 4173
 # Public address of the site, without a trailing slash: when set, every page
 # declares its canonical address and its translations with absolute links.
-SITE_URL = ""
+SITE_URL = "https://ferx.github.io/sparkline-studio-site"
 # Screenshots live in static/img/screens/<lang>/<theme>/; each page declares
 # the real size of the picture it shows, read from the file.
 THEMES = ("dark", "light")
