@@ -331,7 +331,7 @@ text = "Scritto per intero in Rust, senza un browser dentro la finestra. I calco
 
 [[home.open.item]]
 title = "macOS, Windows e Linux"
-text = "Un’immagine disco per i Mac con Apple Silicon, uno ZIP portatile per Windows e un archivio per Linux. Il programma è ancora in sviluppo: solo il pacchetto per macOS è stato avviato su una macchina vera. Per i Mac Intel non c’è un pacchetto."
+text = "Un’immagine disco per i Mac con Apple Silicon e una per i Mac Intel, uno ZIP portatile per Windows e un archivio per Linux. Il programma è ancora in sviluppo: solo il pacchetto per i Mac con Apple Silicon è stato avviato su una macchina vera."
 
 [[home.open.item]]
 title = "Altre macchine, altre funzioni"
@@ -392,9 +392,10 @@ s_trace = "tracciati"
 title = "Download"
 short = "I pacchetti per macOS, Windows e Linux"
 lead = "SparkLine Studio è gratuito, con licenza GPL-3.0. Scegli il pacchetto per il tuo computer: il file si scarica subito."
-under = "Versione beta, revisione {revision}. Non sai quale scegliere? I Mac recenti (dal 2020) hanno Apple Silicon; quasi tutti i PC usano Windows a 64 bit o Linux x86_64. Nella pagina dei rilasci ci sono tutti i file, ciascuno con la sua impronta SHA-256."
+under = "Versione beta, revisione {revision}. Non sai quale scegliere? I Mac recenti (dal 2020) hanno Apple Silicon, quelli più vecchi un processore Intel: lo leggi nel menu Apple, «Informazioni su questo Mac». Quasi tutti i PC usano Windows a 64 bit o Linux x86_64. Nella pagina dei rilasci ci sono tutti i file, ciascuno con la sua impronta SHA-256."
 actions = [
   { label = "Scarica per macOS (Apple Silicon)", href = "@get:SparkLine-Studio-macOS-arm64-{build}.dmg" },
+  { label = "Scarica per macOS (Intel)", href = "@get:SparkLine-Studio-macOS-x86_64-{build}.dmg" },
   { label = "Scarica per Windows (64 bit)", href = "@get:SparkLine-Studio-Windows-x64-{build}.zip" },
   { label = "Scarica per Linux (x86_64)", href = "@get:SparkLine-Studio-Linux-x86_64-{build}.tar.gz" },
   { label = "Scarica per Linux (ARM64)", href = "@get:SparkLine-Studio-Linux-aarch64-{build}.tar.gz" },
@@ -420,7 +421,7 @@ text = "Mac con Apple Silicon, macOS 11 o successivo. Apri il file .dmg e trasci
 
 [[download.block.row]]
 name = "Mac con processore Intel"
-text = "Non c’è un pacchetto: l’avvio su Mac Intel non è stato verificato."
+text = "Mac con processore Intel, macOS 11 o successivo: un’immagine .dmg a parte, che si installa come l’altra e ha la stessa firma locale non notarizzata. È stata costruita e avviata su un Mac con Apple Silicon attraverso Rosetta; su un Mac Intel vero non è mai stata avviata. Se la provi, facci sapere come va."
 
 [[download.block.row]]
 name = "Windows"
@@ -513,7 +514,7 @@ short = "Sistemi"
 
 [[status.block.row]]
 name = "macOS"
-text = "Mac con Apple Silicon, macOS 11 o successivo: è il sistema su cui il programma viene sviluppato e usato, e quello provato più a lungo. I Mac Intel non sono verificati."
+text = "Mac con Apple Silicon, macOS 11 o successivo: è il sistema su cui il programma viene sviluppato e usato, e quello provato più a lungo. Per i Mac Intel c’è un pacchetto, mai avviato su un Mac Intel vero."
 
 [[status.block.row]]
 name = "Windows"

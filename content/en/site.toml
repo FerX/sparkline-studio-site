@@ -331,7 +331,7 @@ text = "Written entirely in Rust, with no browser inside the window. Long comput
 
 [[home.open.item]]
 title = "macOS, Windows and Linux"
-text = "A disk image for Macs with Apple silicon, a portable ZIP for Windows and an archive for Linux. The app is still in development: only the macOS package has been started on a real machine. There is no package for Intel Macs."
+text = "A disk image for Macs with Apple silicon and one for Intel Macs, a portable ZIP for Windows and an archive for Linux. The app is still in development: only the package for Macs with Apple silicon has been started on a real machine."
 
 [[home.open.item]]
 title = "More machines, more functions"
@@ -392,9 +392,10 @@ s_trace = "paths"
 title = "Download"
 short = "The packages for macOS, Windows and Linux"
 lead = "SparkLine Studio is free, under the GPL-3.0 license. Pick the package for your computer: the file downloads straight away."
-under = "Beta version, revision {revision}. Not sure which one? Recent Macs (since 2020) have Apple silicon; almost every PC runs 64-bit Windows or Linux x86_64. The releases page has every file, each with its SHA-256 checksum."
+under = "Beta version, revision {revision}. Not sure which one? Recent Macs (since 2020) have Apple silicon, older ones an Intel processor: the Apple menu, “About This Mac”, tells you. Almost every PC runs 64-bit Windows or Linux x86_64. The releases page has every file, each with its SHA-256 checksum."
 actions = [
   { label = "Download for macOS (Apple silicon)", href = "@get:SparkLine-Studio-macOS-arm64-{build}.dmg" },
+  { label = "Download for macOS (Intel)", href = "@get:SparkLine-Studio-macOS-x86_64-{build}.dmg" },
   { label = "Download for Windows (64-bit)", href = "@get:SparkLine-Studio-Windows-x64-{build}.zip" },
   { label = "Download for Linux (x86_64)", href = "@get:SparkLine-Studio-Linux-x86_64-{build}.tar.gz" },
   { label = "Download for Linux (ARM64)", href = "@get:SparkLine-Studio-Linux-aarch64-{build}.tar.gz" },
@@ -420,7 +421,7 @@ text = "Macs with Apple silicon, macOS 11 or later. Open the .dmg file and drag 
 
 [[download.block.row]]
 name = "Intel Macs"
-text = "There is no package: startup on Intel Macs has not been verified."
+text = "Macs with an Intel processor, macOS 11 or later: a separate .dmg image, installed like the other one and with the same local, non-notarized signature. It was built and started on a Mac with Apple silicon through Rosetta; it has never been started on a real Intel Mac. If you try it, let us know how it goes."
 
 [[download.block.row]]
 name = "Windows"
@@ -513,7 +514,7 @@ short = "Systems"
 
 [[status.block.row]]
 name = "macOS"
-text = "Macs with Apple silicon, macOS 11 or later: the system the app is developed and used on, and the one tried the longest. Intel Macs are not verified."
+text = "Macs with Apple silicon, macOS 11 or later: the system the app is developed and used on, and the one tried the longest. There is a package for Intel Macs, never started on a real Intel Mac."
 
 [[status.block.row]]
 name = "Windows"
