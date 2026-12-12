@@ -35,13 +35,49 @@ def inventory(digests):
     return digests
 
 
-DIGESTS = inventory(json.loads((ROOT / "release-assets.json").read_text()))
+def checked_inventory(digests, review):
+    """Make source links conditional on the same reviewed package set."""
+    inventory(digests)
+    if SOURCE not in digests:
+        if review is not None:
+            raise ValueError("Stale source review without a source archive")
+        return digests
+    if not review or review.get("revision") != int(REVISION) or review.get("assets") != digests:
+        raise ValueError("Missing or stale source review")
+    if (not re.fullmatch(r"[a-f0-9]{40,64}", review.get("tree", ""))
+            or not 0 < review.get("input_count", 0) <= review.get("files", 0)):
+        raise ValueError("Incomplete source inventory")
+    receipts = review.get("packages", [])
+    if (len(receipts) != len(PACKAGES)
+            or {item["name"] for item in receipts} != set(PACKAGES.values())
+            or any(item["sha256"] != digests[item["name"]] or item["payloads"] <= 0
+                   or not re.fullmatch(r"[a-f0-9]{40,64}", item["source_commit"])
+                   for item in receipts)):
+        raise ValueError("Wrong package receipts for the source archive")
+    return digests
+
+
+review_file = ROOT / "release-source.json"
+DIGESTS = checked_inventory(json.loads((ROOT / "release-assets.json").read_text()),
+                            json.loads(review_file.read_text()) if review_file.exists() else None)
 
 
 def validate_buttons(actions):
     targets = [a["href"][5:] for a in actions if a["href"].startswith("@get:")]
     if targets != list(PACKAGES):
         raise ValueError("Download buttons must match the five platform keys in order")
+
+
+def check_local(path, digests):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"Missing local file or symlink: {path.name}")
+    with path.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != digests[path.name]:
+            raise ValueError(f"Local digest mismatch: {path.name}")
+    if path.name.endswith(".sha256"):
+        archive = path.name.removesuffix(".sha256")
+        if path.read_text().split() != [digests[archive], archive]:
+            raise ValueError(f"Wrong checksum contents: {path.name}")
 
 
 def verify(response, directory=None):
@@ -59,15 +95,8 @@ def verify(response, directory=None):
     if seen != set(DIGESTS):
         raise ValueError(f"Missing assets: {sorted(set(DIGESTS) - seen)}")
     if directory:
-        for name, digest in DIGESTS.items():
-            path = directory / name
-            with path.open("rb") as stream:
-                if hashlib.file_digest(stream, "sha256").hexdigest() != digest:
-                    raise ValueError(f"Local digest mismatch: {name}")
-            if name.endswith(".sha256"):
-                archive = name.removesuffix(".sha256")
-                if path.read_text().split() != [DIGESTS[archive], archive]:
-                    raise ValueError(f"Wrong checksum contents: {name}")
+        for name in DIGESTS:
+            check_local(directory / name, DIGESTS)
 
 
 def readme_section():

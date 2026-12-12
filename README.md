@@ -448,8 +448,10 @@ La verifica pubblica resta un passo esplicito, ripetibile prima di distribuire.
 Il collegamento ai sorgenti compare solo con un archivio della stessa
 revisione e relativa impronta. Il README del deposito delle beta e gli
 archivi automatici del tag non sono una prova della disponibilità dei sorgenti.
-Verificare separatamente provenienza, diritti, contenuto dell’archivio e
-corrispondenza delle ricevute prima di aggiungerlo. I controlli leggono i dati pubblici senza caricare file locali o pubblicare modifiche.
+La generazione richiede la ricevuta locale `release-source.json` quando la
+distinta include il codice. L’assenza dei sorgenti nella distinta richiede
+anche l’assenza della ricevuta. I diritti e l’accesso anonimo restano due
+verifiche separate. I controlli leggono i dati pubblici senza caricare file locali o pubblicare modifiche.
 
 
 Per ripetere la verifica con i dati pubblici e la copia locale dei pacchetti
@@ -469,7 +471,7 @@ Usare i nomi e le impronte SHA-256 senza il prefisso `sha256:` degli
 allegati pubblicati. Il controllo rifiuta discrepanze nei nomi, indirizzi,
 stato, impronte, file di verifica e revisioni. L’archivio dei sorgenti segue
 il nome `SparkLine-Studio-source-<revisione>.tar.gz` con il proprio
-`.sha256`. La coppia nella distinta abilita i pulsanti in entrambe le lingue.
+`.sha256`. La coppia e la ricevuta coerente abilitano i pulsanti in entrambe le lingue.
 Nella verifica della 764 coincidono tutti e dieci gli allegati, senza coppia
 sorgente. I quattro contrassegni `pending` riflettono le consegne 763 e 764
 successive alla conferma dell’operatore fino alla 762.
@@ -512,3 +514,43 @@ Le prove in `test_catalogue.py` controllano la corrispondenza fra schede
 e indice, il rifiuto delle destinazioni mancanti o doppie e il contenuto
 dei due documenti. Eseguire anche `python3 -B build.py` per verificare
 tutte le pagine e i file statici.
+
+
+## Verificare una possibile apertura dei sorgenti
+
+Il controllo usa un clone pulito del bundle corrispondente alla beta e il
+verificatore del progetto di sviluppo. Per la 764 l’albero di partenza è
+quello di `1c98471c`. Usare `scripts/build-source-bundle.py` del progetto
+con quel commit. Il clone ha una sola revisione e lo stesso albero. Le
+ricevute riportano tre commit distinti. Confrontare tutti gli input con
+ciascun pacchetto evita di affidarsi soltanto al numero di versione.
+
+In una cartella temporanea vuota preparare l’archivio con
+`git -C "$clone" archive --format=tar HEAD | gzip -n > "$archivio"`.
+Usare il nome esatto previsto nella distinta. Creare accanto il file di
+controllo contenente SHA-256 e nome, senza directory. Eseguire dal sito
+
+```sh
+python3 -B review_source.py --checkout "$clone" --app ../SparkLine-Standalone \
+  --archives ../SparkLine-Standalone/dist/release-764 --archive "$archivio" \
+  > "$prova/release-source.json"
+```
+
+La prova confronta percorsi, modalità e byte del TAR senza estrarlo,
+poi riesegue il controllo dei cinque pacchetti e degli input. Per collaudare
+il passaggio in una copia temporanea del sito, aggiungere alla distinta le
+due impronte prodotte, copiare la ricevuta nella radice e rigenerare il sito.
+Ricontrollare le due lingue e `release.py --readme`. La prova locale resta
+separata dall’abilitazione sul sito. Quest’ultima richiede autorizzazione,
+verifica indipendente degli allegati pubblici e prova di download anonimo.
+Una discrepanza richiede di sospendere il cambio e verificare la distinta
+precedente in entrambe le lingue.
+
+Il 12 dicembre 2026 la prova locale sui cinque pacchetti della 764 ha
+confrontato 1.193 input per pacchetto e 1.448 file dell’albero `f00d718a`.
+Nove prove riuscite, compresi rifiuto di file mancanti, duplicati o
+alterati, permessi diversi e ricevute obsolete. Archivio e impronta sono
+comparsi nelle quattro pagine Progetto e Download e nella bozza del README.
+Il ripristino ha prodotto le 31 pagine iniziali identiche byte per byte.
+La distinta in questo repository conserva soltanto i dieci allegati
+verificati della beta. Nessuna pubblicazione della prova.

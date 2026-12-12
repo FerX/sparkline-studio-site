@@ -1,8 +1,15 @@
+import copy
+import hashlib
+import io
+from pathlib import Path
+import tarfile
+import tempfile
 import unittest
 from unittest.mock import patch
 
 import build
 import release
+import review_source
 
 
 def response():
@@ -13,6 +20,62 @@ def response():
 
 
 class DownloadTests(unittest.TestCase):
+    def test_source_links_require_matching_receipts_and_archive_pair(self):
+        packages = {k: v for k, v in release.DIGESTS.items() if not k.startswith(release.SOURCE)}
+        assets = {**packages, release.SOURCE: "1" * 64, release.SOURCE + ".sha256": "2" * 64}
+        proof = dict(revision=int(release.REVISION), files=12, input_count=10, tree="1" * 40,
+                     assets=assets, packages=[dict(name=n, sha256=assets[n], payloads=1,
+                                                  source_commit="a" * 40)
+                                             for n in release.PACKAGES.values()])
+        self.assertEqual(release.checked_inventory(assets, proof), assets)
+        changed = copy.deepcopy(proof)
+        changed["packages"][1]["sha256"] = "0" * 64
+        for inventory, review in [(packages, proof), (assets, None), (assets, changed),
+                                  (assets, dict(proof, input_count=0)),
+                                  (assets, dict(proof, packages=proof["packages"][:-1])),
+                                  ({**assets, release.SOURCE: "b" * 64}, proof)]:
+            with self.assertRaises(ValueError):
+                release.checked_inventory(inventory, review)
+
+    def test_wrong_local_checksum_even_when_its_digest_matches(self):
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / (release.SOURCE + ".sha256")
+            path.write_text("a" * 64 + "  wrong.tar.gz\n")
+            with self.assertRaisesRegex(ValueError, "checksum contents"):
+                release.check_local(path, {path.name: hashlib.sha256(path.read_bytes()).hexdigest(),
+                                           release.SOURCE: "a" * 64})
+
+    def test_source_checks_bytes_mode_members_and_dirty_tree_without_extraction(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work) / "checkout"
+            root.mkdir()
+            review_source.git(root, "init", "-q", "--template=")
+            (root / "reference").write_bytes(b"sample")
+            review_source.git(root, "add", "reference")
+            review_source.git(root, "-c", "user.name=Local", "-c", "user.email=test@example.invalid",
+                              "-c", "core.hooksPath=/dev/null", "commit", "--no-gpg-sign", "-qm", "Test")
+            archive = root.parent / "sample.tar.gz"
+            def write(names, data=b"sample", mode=0o644):
+                with tarfile.open(archive, "w:gz") as tar:
+                    for name in names:
+                        member = tarfile.TarInfo(name)
+                        member.size, member.mode = len(data), mode
+                        tar.addfile(member, io.BytesIO(data))
+            write(["reference"])
+            self.assertEqual(review_source.compare_archive(root, archive)[1], 1)
+            for entries, data, mode in [([], b"", 0o644), (["reference"], b"broken", 0o644),
+                                        (["reference"], b"sample", 0o755),
+                                        (["reference"] * 2, b"sample", 0o644),
+                                        (["reference", "../extra"], b"sample", 0o644)]:
+                write(entries, data, mode)
+                with self.assertRaises(ValueError):
+                    review_source.compare_archive(root, archive)
+            self.assertFalse((root.parent / "extra").exists())
+            write(["reference"])
+            (root / "reference").write_bytes(b"dirty")
+            with self.assertRaisesRegex(ValueError, "clean"):
+                review_source.compare_archive(root, archive)
+
     def test_exact_release(self):
         release.verify(response())
         for key in ("tag_name", "draft", "prerelease", "html_url"):
