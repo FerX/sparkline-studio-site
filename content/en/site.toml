@@ -606,7 +606,7 @@ clear = "Clear"
 all = "Command index"
 count = "Results · {n}"
 none = "No results. Try a single word, such as “nodes”."
-hint = "Try “nodes”, “LightBurn” or “Ctrl+D”."
+hint = "Search in English or Italian. Try “nodes”, “Duplica” or “Ctrl+D”."
 
 [demo]
 label = "Try the simulator"

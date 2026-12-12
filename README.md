@@ -456,7 +456,10 @@ verifiche separate. I controlli leggono i dati pubblici senza caricare file loca
 
 Per ripetere la verifica con i dati pubblici e la copia locale dei pacchetti
 usare dalla radice del sito i seguenti comandi. Il terzo stampa una bozza per
-il README di distribuzione che include il Mac Intel.
+il README di distribuzione in italiano e inglese. Riutilizza la stessa
+distinta per i cinque pacchetti, incluso il Mac Intel, le impronte e la
+disponibilità dei sorgenti. Le due guide portano alla lingua scelta.
+La bozza non modifica il repository di distribuzione.
 
 ```sh
 curl -fsSL "https://api.github.com/repos/FerX/sparkline-studio/releases/tags/v0.1.0-beta.$(cat APP_REVISION)" -o /tmp/sparkline-release.json
@@ -482,10 +485,17 @@ dei sorgenti in ciascuna lingua. Nessuno scorrimento orizzontale.
 
 ## Ricerca e prima prova
 
-La lente apre il catalogo comune della lingua corrente. La ricerca locale
-confronta parole, scorciatoie, area, gruppo e istruzioni, senza inviare il
-testo a servizi esterni. Ogni risultato punta a una sola scheda. L’indice
-HTML resta consultabile senza script. Questo riutilizza le schede del sito
+La lente apre il catalogo della lingua corrente. La ricerca locale confronta
+il nome del comando in entrambe le lingue, scorciatoie, area, gruppo e
+istruzioni della pagina, senza inviare il testo a servizi esterni. Il titolo
+esatto nella lingua corrente precede la traduzione. Ogni risultato porta
+alla scheda della pagina nella lingua scelta. Si abbinano le voci seguendo
+l’ordine comune delle aree e dei gruppi già usato per il cambio di lingua.
+Bloccare la generazione se differiscono scena, quantità, immagini o scorciatoie.
+Per schede adiacenti senza immagine o scorciatoia confrontare anche i titoli.
+Senza testo l’indice resta consultabile con o senza script. Freccia giù
+porta al primo risultato, Tab visita i collegamenti, Esc torna al campo
+vuoto, Invio sul campo apre il primo risultato della ricerca. Questo riutilizza le schede del sito
 e mantiene il funzionamento sotto una sottocartella. Un filtro separato su
 ogni pagina obbligherebbe a conoscere l’area in anticipo e un motore remoto
 richiederebbe una connessione.
@@ -554,3 +564,29 @@ comparsi nelle quattro pagine Progetto e Download e nella bozza del README.
 Il ripristino ha prodotto le 31 pagine iniziali identiche byte per byte.
 La distinta in questo repository conserva soltanto i dieci allegati
 verificati della beta. Nessuna pubblicazione della prova.
+
+### Verifica della ricerca nelle due lingue
+
+Il 12 dicembre 2026 Chrome ha mostrato «Nessun risultato» cercando
+«Duplicate» nella pagina italiana precedente. Dopo la correzione, 360
+schede per lingua sono raggiungibili dal catalogo e ciascuna si trova
+sia col nome italiano sia con quello inglese. Verificate 1.440 ricerche,
+720 destinazioni uniche nelle 11 aree per lingua, tasti Freccia giù, Tab,
+Esc e Invio e il caso senza risultati. Indice statico aperto con la
+tastiera bloccando gli script. A 1280 × 860 e a 375 × 812 nell’emulazione
+mobile nessuno scorrimento orizzontale nelle pagine provate, nessun errore
+della pagina o risposta HTTP di errore.
+
+Dalla home di ciascuna lingua è stato scaricato il rispettivo documento.
+I byte coincidono con gli esempi locali. Nell’app di sviluppo 766 isolata
+su macOS ARM64 i due rosoni mostrano ciascuno 54 oggetti e 11.474 movimenti.
+Verificati collegamento al simulatore integrato, anteprima, avvio, pausa,
+posizione al 65 per cento, ripresa, seconda pausa e disconnessione. Attivati
+i pulsanti della finestra nativa tramite accessibilità di macOS.
+In ogni percorso stessa identità del piano durante la riproduzione,
+documento invariato, nessun dispositivo fisico.
+
+Anche gli strumenti per le dimostrazioni devono funzionare da un’altra
+cartella. Risolvere gli script vicini rispetto al file di avvio, senza
+percorsi personali. Controllare i sorgenti degli strumenti nel test del
+catalogo senza avviare catture, sessioni o richieste ai fornitori.

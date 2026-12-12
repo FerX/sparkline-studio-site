@@ -20,6 +20,23 @@ def response():
 
 
 class DownloadTests(unittest.TestCase):
+    def test_distribution_readme_covers_both_languages_and_only_reviewed_assets(self):
+        packages = {n: v for n, v in release.DIGESTS.items() if not n.startswith(release.SOURCE)}
+        for sources in (False, True):
+            assets = packages.copy()
+            if sources:
+                assets.update({release.SOURCE: '1' * 64, release.SOURCE + '.sha256': '2' * 64})
+            with patch.object(release, "DIGESTS", assets):
+                result = release.readme_section()
+            self.assertIn("macOS Intel", result)
+            self.assertIn("https://ferx.github.io/sparkline-studio-site/)", result)
+            self.assertIn("https://ferx.github.io/sparkline-studio-site/en/)", result)
+            self.assertEqual("non sono ancora disponibili" in result, not sources)
+            self.assertEqual("not yet available" in result, not sources)
+            self.assertEqual(result.count(release.BASE), len(assets))
+            for name in assets:
+                self.assertEqual(result.count(f']({release.BASE}{name})'), 1)
+
     def test_source_links_require_matching_receipts_and_archive_pair(self):
         packages = {k: v for k, v in release.DIGESTS.items() if not k.startswith(release.SOURCE)}
         assets = {**packages, release.SOURCE: "1" * 64, release.SOURCE + ".sha256": "2" * 64}

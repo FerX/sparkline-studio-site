@@ -12,6 +12,22 @@ import build
 
 
 class CatalogueTests(unittest.TestCase):
+    def test_demo_tools_are_free_of_personal_checkout_paths(self):
+        for path in (Path(__file__).parent / "tools").glob("*.py"):
+            with self.subTest(path=path.name):
+                self.assertFalse(re.search(r'/(Users|home)/[^/\s]+/', path.read_text(encoding="utf-8")))
+
+    def test_command_names_are_paired_without_changing_the_link_language(self):
+        sites = [build.Site(lang) for lang in build.LANGS]
+        for site, alias, name in zip(sites, ("Duplicate", "Duplica"), ("Duplica", "Duplicate")):
+            site.sites = sites
+            listing = site.directory(site.path("features"))
+            self.assertRegex(listing, f'data-alias="{alias}"><a href="[^"]+"><strong>{name}</strong>')
+            self.assertEqual(listing.count('data-alias="'), 360)
+        sites[1].areas[0]["group"][0]["features"].reverse()
+        with self.assertRaisesRegex(ValueError, "translations"):
+            sites[0].directory(sites[0].path("features"))
+
     def test_every_command_links_to_one_card_and_all_fragments_resolve(self):
         sites = [build.Site(lang) for lang in build.LANGS]
         for site in sites:

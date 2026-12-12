@@ -89,6 +89,13 @@ THEME_ICON = (
 )
 
 
+def command_layout(areas: list[dict]) -> list:
+    """Validate the shared translation order before pairing localized names."""
+    return [(area["scene"], [[(item.get("image"), item.get("keys"))
+                              for item in group["features"]] for group in area["group"]])
+            for area in areas]
+
+
 def feature_id(group: dict, feature: dict) -> str:
     """The same fragment in the command index and on the target card."""
     name = unicodedata.normalize("NFKD", feature["name"]).encode("ascii", "ignore").decode()
@@ -559,15 +566,20 @@ class Site:
     def directory(self, here: str) -> str:
         labels = self.t["search"]
         links = []
-        for area in self.areas:
+        others = [site for site in self.sites if site is not self]
+        for site in others:
+            if command_layout(site.areas) != command_layout(self.areas):
+                raise ValueError(f"Command translations do not align: {self.lang} and {site.lang}")
+        for i, area in enumerate(self.areas):
             url = self.link(here, "features", area["slug"])
-            for group in area["group"]:
-                for feature in group["features"]:
+            for j, group in enumerate(area["group"]):
+                for k, feature in enumerate(group["features"]):
                     fragment = feature_id(group, feature)
-                    words = " ".join(feature.get(k, "") for k in ("text", "how", "after"))
+                    aliases = " ".join(site.areas[i]["group"][j]["features"][k]["name"] for site in others)
+                    words = " ".join(feature.get(field, "") for field in ("text", "how", "after"))
                     key = f'<kbd>{e(feature["keys"])}</kbd>' if feature.get("keys") else ""
                     links.append(
-                        f'<li data-words="{e(words)}"><a href="{url}#{fragment}">'
+                        f'<li data-words="{e(words)}" data-alias="{e(aliases)}"><a href="{url}#{fragment}">'
                         f'<strong>{e(feature["name"])}</strong>{key}'
                         f'<small>{e(area["title"])} · {e(group["title"])}</small></a></li>'
                     )

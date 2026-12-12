@@ -606,7 +606,7 @@ clear = "Cancella"
 all = "Indice dei comandi"
 count = "Risultati trovati · {n}"
 none = "Nessun risultato. Prova con una sola parola, per esempio «nodi»."
-hint = "Prova «nodi», «LightBurn» o «Ctrl+D»."
+hint = "Cerca in italiano o inglese. Prova «nodi», «Duplicate» o «Ctrl+D»."
 
 [demo]
 label = "Prova il simulatore"

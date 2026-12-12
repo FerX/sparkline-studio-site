@@ -1,6 +1,6 @@
 """Record the assistant at work: frames of the window while it answers."""
 import json, os, shutil, sys, time
-sys.path.insert(0, "/Users/fernandomela/Works-FF/SparkLine-Site/tools")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import screens as S
 import demo_project
 theme, lang, out = sys.argv[1], sys.argv[2], sys.argv[3]
