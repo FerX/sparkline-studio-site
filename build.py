@@ -25,10 +25,12 @@ import sys
 import tomllib
 from pathlib import Path
 
+import release
+
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "public"
 # The application revision the pages name: APP_REVISION is updated at each release.
-REVISION = (ROOT / "APP_REVISION").read_text("utf-8").strip()
+REVISION = release.REVISION
 # The first language is served at the site root, the others under /<lang>/.
 # Adding a language takes a content/<lang>/ folder and its screenshots.
 LANGS = ["it", "en"]
@@ -90,6 +92,7 @@ class Site:
     def __init__(self, lang: str) -> None:
         self.lang = lang
         self.t = load(lang, "site")
+        release.validate_buttons(self.t["download"]["actions"])
         self.areas = load(lang, "areas")["area"]
         self.base = "" if lang == LANGS[0] else f"{lang}/"
         self.pages: dict[str, str] = {}
@@ -138,13 +141,10 @@ class Site:
         """A link written in the content files: @name is one of the site's own
         addresses, @name#part a place in that page, @get:file a package of the
         current release; anything else is taken as it is."""
-        t = self.t
         if target.startswith("@get:"):
-            # A package of the current release, by its file name.
-            name = target[5:].replace("{build}", t["release_build"])
-            return f'{t["source_url"]}/releases/download/{t["release_tag"]}/{name}'
+            return release.BASE + release.PACKAGES[target[5:]]
         named = {
-            "@source": t["source_url"], "@releases": t["releases_url"], "@issues": t["issues_url"],
+            "@source": release.REPO, "@releases": release.PAGE, "@issues": release.REPO + "/issues",
             "@download": self.link(here, "download"), "@features": self.link(here, "features"),
             "@status": self.link(here, "status"),
         }
@@ -264,8 +264,8 @@ class Site:
         project = (
             chip(t["nav"]["download"], self.link(here, "download"), active == "download")
             + chip(t["nav"]["status_long"], self.link(here, "status"), active == "status")
-            + chip(f["source"], t["source_url"])
-            + chip(f["issues"], t["issues_url"])
+            + chip(f["source"], release.REPO)
+            + chip(f["issues"], release.REPO + "/issues")
         )
         return f"""<footer class="foot">
 <div class="foot-in">
@@ -654,6 +654,16 @@ class Site:
         note = self.buttons(here, p["actions"]) if "actions" in p else ""
         if "under" in p:
             note += f'<p class="fine">{e(p["under"].replace("{revision}", REVISION))}</p>'
+        if key in ("download", "status"):
+            source = t["sources"]
+            if release.SOURCE in release.DIGESTS:
+                note += self.buttons(here, [
+                    {"label": source["available"].replace("{revision}", REVISION),
+                     "href": release.BASE + release.SOURCE},
+                    {"label": "SHA-256", "href": release.BASE + release.SOURCE + ".sha256"},
+                ], main=False)
+            else:
+                note += f'<p class="fine">{e(source["pending"].replace("{revision}", REVISION))}</p>'
         body = f"""{self.head(p['title'], lead, note=note)}
 {local}<div class="prose">{''.join(blocks)}</div>
 {self.pager(here, key)}"""

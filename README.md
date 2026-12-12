@@ -80,7 +80,7 @@ quello chiaro e la scelta resta memorizzata nel browser.
   la risposta, «−» la chiude. I comandi della pagina Download hanno il
   pulsante «Copia»; se il browser rifiuta la copia restano selezionati.
 - **Download** porta ai rilasci del repository e spiega pacchetto per
-  sistema, simulatore, collegamento del laser e compilazione dai sorgenti.
+  sistema, simulatore, collegamento del laser e disponibilità dei sorgenti.
   **Il progetto** raccoglie licenza, macchine, formati, rete e riservatezza,
   segnalazioni.
 - **Ogni collegamento è un pulsante**, mai una parola sottolineata, anche
@@ -122,7 +122,7 @@ repository prima di scriverla. I termini fissi sono elencati in testa a
 | Invito a collaborare sulla home | `[home.open]` e `[[home.open.item]]` |
 | Etichette dentro le illustrazioni delle aree | `[scenes]` in `content/<lingua>/site.toml` |
 | Download, Il progetto, pagina non trovata | `[download]`, `[status]`, `[missing]` |
-| Indirizzi del repository, dei rilasci e delle segnalazioni | `source_url`, `releases_url`, `issues_url` in testa a `site.toml` |
+| Indirizzi del repository, dei rilasci e delle segnalazioni | `REPO` e `TAG` in `release.py` |
 | Aree, gruppi e funzioni | `content/<lingua>/areas.toml` |
 | Colori dei due temi, caratteri, spaziature | `static/style.css` |
 | Tema, menu, ingrandimento delle schermate, indice delle pagine di area, copia dei comandi, scintille | `static/chrome.js` |
@@ -143,8 +143,8 @@ riempiti dallo script o dal generatore; `{revision}` è il contenuto di
 Nei pulsanti e nei collegamenti dei file TOML `href` può essere un
 indirizzo, un’ancora della pagina oppure uno dei nomi `@download`,
 `@features`, `@status`, `@source`, `@releases`, `@issues`. Un nome può
-portare un’ancora, come `@status#collabora`; `@file:` seguito da un
-percorso apre quel file nel repository, come `@file:CONTRIBUTING.md`.
+portare un’ancora, come `@status#collabora`. I pulsanti `@get:` usano le
+chiavi di piattaforma di `release.py`.
 
 In `[[home.step]]` `links` elenca gli `slug` delle aree collegate e
 `readouts` gli identificatori delle righe che `story.js` aggiorna. In
@@ -208,10 +208,8 @@ la struttura differisce. `scene` e `image` sono identificatori interni e
 restano uguali in tutte le lingue. `pending` si legge solo dalla prima
 lingua.
 
-Ogni pagina dichiara le sue traduzioni con `hreflang`. Quando il sito avrà
-un indirizzo pubblico, va scritto in `SITE_URL` in `build.py`: da quel
-momento le pagine dichiarano anche l’indirizzo canonico, e i collegamenti
-fra lingue per i motori di ricerca diventano assoluti.
+Le pagine dichiarano le traduzioni con `hreflang` e l’indirizzo canonico.
+`SITE_URL` è configurato per GitHub Pages.
 
 Per aggiungere una lingua: copia `content/it/` in `content/<lingua>/`,
 traduci, aggiungi la sigla a `LANGS` in `build.py` e a `LANGUAGES` in
@@ -434,11 +432,48 @@ ricostruisce il sito e sostituisce il ramo `gh-pages` con un solo commit che
 contiene `public/`. Va lanciato solo su istruzione dell’operatore, dopo aver
 salvato e inviato `main`.
 
-Prima di pubblicare:
+Prima di pubblicare controllare i pacchetti, la lista di `build.py --pending`
+e il dominio in `SITE_URL`. La pubblicazione richiede istruzioni separate.
 
-- i pacchetti devono essere nei rilasci del repository, perché il pulsante
-  Download porta a `releases_url`; il generatore lo ricorda a ogni
-  costruzione;
-- `build.py --pending` deve dare un elenco che l’operatore accetta;
-- `SITE_URL` in `build.py` va riempito con l’indirizzo pubblico, per gli
-  indirizzi canonici, l’immagine di anteprima nei social e la pagina 404.
+## Regola della distribuzione bilingue del 12 dicembre 2026
+
+Il sito segue la beta pubblicata. La revisione locale di sviluppo dell’app
+non cambia i pulsanti. Le due lingue condividono la stessa distinta dei
+download. Una copia della risposta pubblica di GitHub, ridotta ai nomi degli
+allegati e alle loro impronte, consente il controllo anche senza rete.
+Una verifica in diretta ad ogni generazione renderebbe necessaria la rete,
+mentre due elenchi indipendenti di indirizzi potrebbero divergere.
+La verifica pubblica resta un passo esplicito, ripetibile prima di distribuire.
+
+Il collegamento ai sorgenti compare solo con un archivio della stessa
+revisione e relativa impronta. Il README del deposito delle beta e gli
+archivi automatici del tag non sono una prova della disponibilità dei sorgenti.
+Verificare separatamente provenienza, diritti, contenuto dell’archivio e
+corrispondenza delle ricevute prima di aggiungerlo. I controlli leggono i dati pubblici senza caricare file locali o pubblicare modifiche.
+
+
+Per ripetere la verifica con i dati pubblici e la copia locale dei pacchetti
+usare dalla radice del sito i seguenti comandi. Il terzo stampa una bozza per
+il README di distribuzione che include il Mac Intel.
+
+```sh
+curl -fsSL "https://api.github.com/repos/FerX/sparkline-studio/releases/tags/v0.1.0-beta.$(cat APP_REVISION)" -o /tmp/sparkline-release.json
+python3 -B release.py /tmp/sparkline-release.json --archives "../SparkLine-Standalone/dist/release-$(cat APP_REVISION)"
+python3 -B release.py /tmp/sparkline-release.json --readme
+python3 -B -m unittest discover
+python3 -B build.py --pending
+```
+
+Per ogni beta aggiornare `APP_REVISION` e `release-assets.json` insieme.
+Usare i nomi e le impronte SHA-256 senza il prefisso `sha256:` degli
+allegati pubblicati. Il controllo rifiuta discrepanze nei nomi, indirizzi,
+stato, impronte, file di verifica e revisioni. L’archivio dei sorgenti segue
+il nome `SparkLine-Studio-source-<revisione>.tar.gz` con il proprio
+`.sha256`. La coppia nella distinta abilita i pulsanti in entrambe le lingue.
+Nella verifica della 764 coincidono tutti e dieci gli allegati, senza coppia
+sorgente. I quattro contrassegni `pending` riflettono le consegne 763 e 764
+successive alla conferma dell’operatore fino alla 762.
+
+Verificate in Chrome le pagine Download in italiano a 1300 × 860 e in
+inglese a 375 × 812. Cinque collegamenti diretti e indicazione di disponibilità
+dei sorgenti in ciascuna lingua. Nessuno scorrimento orizzontale.
