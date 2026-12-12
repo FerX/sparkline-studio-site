@@ -75,6 +75,7 @@ under = "Gratuito, licenza GPL-3.0-only · in italiano e in inglese"
 actions = [
   { label = "Scarica", href = "@download" },
   { label = "Guarda come si lavora", href = "#lavoro" },
+  { label = "Prova il simulatore", href = "@download#demo" },
 ]
 image = "main"
 image_alt = "La finestra di SparkLine Studio: strumenti di disegno a sinistra, la pagina con un foglio di pezzi al centro, livelli di lavorazione e pannello della macchina a destra"
@@ -336,8 +337,8 @@ text = "Oggi parla con i controller GRBL ed è usato ogni giorno su una Creality
 
 [features]
 title = "Funzioni"
-lead = "Che cosa fa SparkLine Studio, in dieci aree. Ogni area ha la sua pagina, con le schermate del programma."
-description = "Le funzioni di SparkLine Studio in dieci aree: disegno, modifica, testo, immagini, file, scatole, nesting, lavorazione, macchina e assistente AI."
+lead = "Che cosa fa SparkLine Studio, in undici aree. Ogni area ha la sua pagina, con le schermate del programma."
+description = "Le funzioni di SparkLine Studio in undici aree. Job e pagine, disegno, modifica, testo, immagini, file, scatole, nesting, lavorazione, macchina e assistente AI."
 open = "Apri la pagina"
 toc = "In questa pagina"
 zoom = "Ingrandisci la schermata"
@@ -427,12 +428,6 @@ text = "Windows a 64 bit. Uno ZIP portatile: estrai tutta la cartella e avvii sp
 [[download.block.row]]
 name = "Linux"
 text = "x86_64 e ARM64. Serve glibc 2.35 o successiva (Debian 12, Ubuntu 22.04 o più recenti) e una sessione X11 o Wayland con OpenGL. Estrai tutto l’archivio e avvii ./sparkline-studio. Il pacchetto è stato controllato in un Debian 12 pulito, ma non è ancora stato provato su un desktop reale. Se qualcosa non va, segnalalo."
-
-[[download.block]]
-title = "Provarlo senza macchina"
-text = [
-  "Per provare il programma non serve un laser collegato: nel pannello Macchina scegli «Connetti al simulatore» e segui un lavoro dall’anteprima all’esecuzione sul simulatore GRBL integrato.",
-]
 
 [[download.block]]
 title = "Collegare il laser"
@@ -603,3 +598,20 @@ actions = [
   { label = "Vai alla pagina iniziale", href = "./" },
   { label = "Funzioni", href = "@features" },
 ]
+
+[search]
+label = "Cerca una funzione"
+placeholder = "Nome, scorciatoia o azione"
+clear = "Cancella"
+all = "Indice dei comandi"
+count = "Risultati trovati · {n}"
+none = "Nessun risultato. Prova con una sola parola, per esempio «nodi»."
+hint = "Prova «nodi», «LightBurn» o «Ctrl+D»."
+
+[demo]
+label = "Prova il simulatore"
+title = "Il tuo primo rosone"
+file = "rosone.spark"
+download = "Scarica il rosone"
+meta = "54 oggetti · 200 × 200 mm · Nessuna macchina collegata"
+steps = ["Apri il file .spark dal menu File. Al centro della pagina vedrai il rosone con i petali blu.", "Nel pannello Macchina apri le opzioni accanto a Connetti e scegli «Connetti al simulatore». Controlla che appaia «Simulatore GRBL integrato».", "Apri «Lavorazione» e premi «Anteprima». Con «Riproduci» segui il percorso. Trascina «Posizione» per saltare a un altro punto."]

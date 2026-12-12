@@ -75,6 +75,7 @@ under = "Free, GPL-3.0-only license · in English and Italian"
 actions = [
   { label = "Download", href = "@download" },
   { label = "See how a job goes", href = "#job" },
+  { label = "Try the simulator", href = "@download#demo" },
 ]
 image = "main"
 image_alt = "The SparkLine Studio window: drawing tools on the left, the page with a sheet of parts in the middle, cut layers and the machine panel on the right"
@@ -336,8 +337,8 @@ text = "Today it talks to GRBL controllers and is used every day on a Creality F
 
 [features]
 title = "Features"
-lead = "What SparkLine Studio does, in ten areas. Each area has its own page, with screenshots of the app."
-description = "The features of SparkLine Studio in ten areas: drawing, editing, text, images, files, boxes, nesting, job preparation, machine and AI assistant."
+lead = "What SparkLine Studio does, in eleven areas. Each area has its own page, with screenshots of the app."
+description = "The features of SparkLine Studio in eleven areas. Jobs and pages, drawing, editing, text, images, files, boxes, nesting, job preparation, machine and AI assistant."
 open = "Open the page"
 toc = "On this page"
 zoom = "Enlarge the screenshot"
@@ -427,12 +428,6 @@ text = "64-bit Windows. A portable ZIP: extract the whole folder and start spark
 [[download.block.row]]
 name = "Linux"
 text = "x86_64 and ARM64. It needs glibc 2.35 or later (Debian 12, Ubuntu 22.04 or newer) and an X11 or Wayland session with OpenGL. Extract the whole archive and start ./sparkline-studio. The package has been checked in a clean Debian 12, but not yet tried on a real desktop. If something goes wrong, report it."
-
-[[download.block]]
-title = "Trying it without a machine"
-text = [
-  "You do not need a laser connected to try the app: in the Machine panel choose “Connect to simulator” and follow a job from the preview to its run on the built-in GRBL simulator.",
-]
 
 [[download.block]]
 title = "Connecting the laser"
@@ -603,3 +598,20 @@ actions = [
   { label = "Go to the home page", href = "./" },
   { label = "Features", href = "@features" },
 ]
+
+[search]
+label = "Search features"
+placeholder = "Name, shortcut or action"
+clear = "Clear"
+all = "Command index"
+count = "Results · {n}"
+none = "No results. Try a single word, such as “nodes”."
+hint = "Try “nodes”, “LightBurn” or “Ctrl+D”."
+
+[demo]
+label = "Try the simulator"
+title = "Your first rosette"
+file = "rosette.spark"
+download = "Download the rosette"
+meta = "54 objects · 200 × 200 mm · No machine needed"
+steps = ["Open the .spark file from the File menu. Look for the rosette with blue petals in the middle of the page.", "In the Machine panel, open the options next to Connect and choose “Connect to simulator”. Check that the built-in GRBL simulator is selected.", "Open the “Processing” tab and choose “Preview”. Press “Play” to follow the path. Drag the Position slider to jump to another point."]

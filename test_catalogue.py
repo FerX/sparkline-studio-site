@@ -1,0 +1,52 @@
+"""Catalogue links and both native demonstration projects."""
+import hashlib
+import json
+from pathlib import Path
+import re
+import struct
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import build
+
+
+class CatalogueTests(unittest.TestCase):
+    def test_every_command_links_to_one_card_and_all_fragments_resolve(self):
+        sites = [build.Site(lang) for lang in build.LANGS]
+        for site in sites:
+            site.sites = sites
+            pages = site.build()
+            listing = pages[site.path("features") + "index.html"]
+            links = re.findall(r'href="([^"]+#cmd-[^"]+)"', listing)
+            expected = sum(len(group["features"]) for a in site.areas for group in a["group"])
+            self.assertEqual(len(links), expected)
+            self.assertEqual(len(set(links)), expected)
+            for url in links:
+                path, fragment = url.split("#")
+                page = (build.ROOT / site.path("features") / path / "index.html").resolve()
+                self.assertEqual(pages[page.relative_to(build.ROOT).as_posix()].count(
+                    f'id="{fragment}"'), 1)
+            self.assertIn("<details><summary>", listing)
+            self.assertIn('href="' + site.link(site.path("home"), "download") + '#demo"',
+                          pages[site.path("home") + "index.html"])
+
+    def test_missing_and_duplicate_targets_fail_the_build(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(build, "OUT", Path(folder).resolve()):
+            (build.OUT / "index.html").touch()
+            page = '<a href="#gone"></a><p id="a"></p><p id="a"></p>'
+            self.assertEqual(build.check_links({"index.html": page}),
+                             ["index.html: duplicate element ID", "index.html: #gone"])
+
+    def test_demo_has_real_container_integrity_and_expected_objects(self):
+        for lang in build.LANGS:
+            file = build.Site(lang).t["demo"]["file"]
+            data = (build.ROOT / "static/examples" / file).read_bytes()
+            self.assertEqual(data[:8], b"SPARKPK5")
+            self.assertEqual(struct.unpack("<II", data[8:16]), (len(data) - 48, 0))
+            self.assertEqual(hashlib.sha256(data[48:]).digest(), data[16:48])
+            document = json.loads(data[48:])["document"]
+            self.assertEqual(document["pages"][0]["size"], [200, 200])
+            self.assertEqual(len(document["objects"]), 54)
+            self.assertEqual(len(document["layers"]), 3)
+            self.assertEqual(document["linked_artwork"], [])

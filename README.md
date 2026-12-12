@@ -477,3 +477,38 @@ successive alla conferma dell’operatore fino alla 762.
 Verificate in Chrome le pagine Download in italiano a 1300 × 860 e in
 inglese a 375 × 812. Cinque collegamenti diretti e indicazione di disponibilità
 dei sorgenti in ciascuna lingua. Nessuno scorrimento orizzontale.
+
+## Ricerca e prima prova
+
+La lente apre il catalogo comune della lingua corrente. La ricerca locale
+confronta parole, scorciatoie, area, gruppo e istruzioni, senza inviare il
+testo a servizi esterni. Ogni risultato punta a una sola scheda. L’indice
+HTML resta consultabile senza script. Questo riutilizza le schede del sito
+e mantiene il funzionamento sotto una sottocartella. Un filtro separato su
+ogni pagina obbligherebbe a conoscere l’area in anticipo e un motore remoto
+richiederebbe una connessione.
+
+La home e la pagina Download portano alla prova del rosone nel simulatore.
+I due progetti, sintetici e privi di dati dell’operatore, sono prodotti con
+lo stesso generatore usato per le schermate. Per rigenerarli dal sito con
+l’applicazione affiancata usare i comandi seguenti.
+
+```sh
+python3 tools/demo_project.py static/examples/rosone.spark --scene rosone --lang it
+python3 tools/demo_project.py static/examples/rosette.spark --scene rosone --lang en
+```
+
+Controllo locale del 12 dicembre 2026 in Chrome, a 375 e 1280 pixel.
+Da `/funzioni/#search` la ricerca di `Ctrl+D` raggiunge «Duplica». Da
+`/en/features/#search`, una parola inesistente mostra il messaggio previsto,
+Esc azzera il filtro e Invio su `símulátor` apre la scheda del simulatore.
+Con la politica `script-src 'none'` si apre l’indice di 360 voci in entrambe
+le lingue. Le risposte HTTP per i due esempi in `/download/#demo` e
+`/en/download/#demo` hanno le stesse impronte dei file locali. La beta 764
+legge entrambi. Nel simulatore di sviluppo 765 il rosone italiano mostra
+54 oggetti e 11.474 movimenti, con la posizione portata al 65%.
+
+Le prove in `test_catalogue.py` controllano la corrispondenza fra schede
+e indice, il rifiuto delle destinazioni mancanti o doppie e il contenuto
+dei due documenti. Eseguire anche `python3 -B build.py` per verificare
+tutte le pagine e i file statici.

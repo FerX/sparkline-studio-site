@@ -499,3 +499,54 @@ pre { margin: 0 0 1rem; padding: 16px 18px; background: var(--panel); border: 1p
   html { scroll-behavior: auto; }
   .card, .button, .chip, .item, .theme, .burger, .lang, .faq details { transition: none; }
 }
+
+/* Search across the command catalogue and link directly to the chosen card. */
+.finder { margin: 8px 0 30px; max-width: 62rem; }
+.finder label { display: block; font-weight: 650; margin-bottom: 8px; }
+.finder summary { cursor: pointer; color: var(--shape); }
+.query-row { display: flex; gap: 10px; }
+.query-row input {
+  min-width: 0; flex: 1; background: var(--panel); color: var(--ink);
+  padding: 12px 14px; border: 1px solid var(--rule); border-radius: 8px; font: inherit;
+}
+.query-row button { cursor: pointer; }
+.finder [hidden] { display: none; }
+#result-count { margin: 8px 0; }
+#matches {
+  list-style: none; padding: 0; display: grid; gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+#matches a {
+  display: block; height: 100%; padding: 12px 16px; border-radius: 8px;
+  background: var(--panel); border: 1px solid var(--rule); text-decoration: none;
+  overflow-wrap: anywhere;
+}
+#matches small { display: block; color: var(--muted); margin-top: 3px; }
+#matches kbd { color: var(--shape); padding-left: 8px; }
+#matches a:hover { border-color: var(--cut); }
+.specs li[id] { scroll-margin-top: 80px; }
+.specs li:target { outline: 2px solid var(--cut); outline-offset: 7px; border-radius: 6px; }
+.demo {
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(160px, 1fr);
+  align-items: center; gap: 30px; background: var(--panel); border: 1px solid var(--rule);
+  padding: clamp(18px, 3vw, 36px); border-radius: 14px; margin: 32px 0;
+}
+.demo ol { padding-left: 1.4rem; margin-bottom: 0; }
+.demo li + li { margin-top: 10px; }
+.demo li::marker { font-weight: 700; color: var(--cut); }
+.demo svg { width: 100%; color: var(--shape); }
+@media (max-width: 700px) {
+  .demo { display: block; position: relative; }
+  .demo svg { position: absolute; top: 10px; right: 12px; width: 60px; }
+  .demo h2, .demo .layer { padding-right: 52px; }
+}
+@media (max-width: 480px) {
+  .top { padding: 0 12px; gap: 6px; }
+  .brand { gap: 6px; font-size: 0.88rem; }
+  .brand img { width: 23px; height: 23px; }
+  .top .lang, .top .burger { padding-inline: 8px; }
+}
+@media (max-width: 365px) {
+  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .specs { grid-template-columns: minmax(0, 1fr); }
+}

@@ -23,6 +23,7 @@ import shutil
 import struct
 import sys
 import tomllib
+import unicodedata
 from pathlib import Path
 
 import release
@@ -86,6 +87,13 @@ THEME_ICON = (
     '<circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/>'
     '<path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>'
 )
+
+
+def feature_id(group: dict, feature: dict) -> str:
+    """The same fragment in the command index and on the target card."""
+    name = unicodedata.normalize("NFKD", feature["name"]).encode("ascii", "ignore").decode()
+    slug = re.sub("[^a-z0-9]+", "-", name.lower()).strip("-")
+    return f'cmd-{group["id"]}-{slug}'
 
 
 class Site:
@@ -323,9 +331,10 @@ class Site:
 <body>
 <a class="skip" href="#main">{e(t['skip'])}</a>
 <header class="top">
-<a class="brand" href="{self.link(here, 'home')}"><img src="{root}static/img/icon.png" width="26" height="26" alt="">{e(t['name'])}</a>
+<a class="brand" href="{self.link(here, 'home')}"><img src="{root}static/img/icon.png" width="26" height="26" alt=""><span>{e(t['name'])}</span></a>
 <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menubar">{e(t['nav']['open'])}</button>
 <nav class="menubar" id="menubar" aria-label="{e(t['nav']['label'])}">{self.menubar(here, active)}</nav>
+<a class="theme find-link" href="{self.link(here, 'features')}#search" aria-label="{e(t['search']['label'])}" title="{e(t['search']['label'])}"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M12.5 12.5 18 18"/></svg></a>
 {switch}<button type="button" class="theme" id="theme" aria-label="{e(t['nav']['theme'])}" title="{e(t['nav']['theme'])}">{THEME_ICON}</button>
 <a class="button primary small wide-only" href="{self.link(here, 'download')}">{e(t['nav']['download'])}</a>
 </header>
@@ -547,12 +556,60 @@ class Site:
         title = f"{t['name']} — {h['title']}"
         self.layout(here, title, h["description"], body, "home", ("story.js",), h["strings"])
 
+    def directory(self, here: str) -> str:
+        labels = self.t["search"]
+        links = []
+        for area in self.areas:
+            url = self.link(here, "features", area["slug"])
+            for group in area["group"]:
+                for feature in group["features"]:
+                    fragment = feature_id(group, feature)
+                    words = " ".join(feature.get(k, "") for k in ("text", "how", "after"))
+                    key = f'<kbd>{e(feature["keys"])}</kbd>' if feature.get("keys") else ""
+                    links.append(
+                        f'<li data-words="{e(words)}"><a href="{url}#{fragment}">'
+                        f'<strong>{e(feature["name"])}</strong>{key}'
+                        f'<small>{e(area["title"])} · {e(group["title"])}</small></a></li>'
+                    )
+        return f"""<section class="finder" id="search" aria-label="{e(labels['label'])}">
+<div role="search" hidden>
+<label for="query">{e(labels['label'])}</label>
+<div class="query-row"><input id="query" type="search" autocomplete="off" maxlength="120"
+ aria-controls="matches" placeholder="{e(labels['placeholder'])}">
+<button class="chip" type="button" id="clear" hidden>{e(labels['clear'])}</button></div>
+<p class="fine" id="result-count" role="status" data-none="{e(labels['none'])}"
+ data-count="{e(labels['count'])}">{e(labels['hint'])}</p></div>
+<details><summary>{e(labels['all'])} ({len(links)})</summary>
+<ul id="matches">{''.join(links)}</ul></details></section>"""
+
+    def demo(self, here: str) -> str:
+        demo = self.t["demo"]
+        path = self.root(here) + "static/examples/" + demo["file"]
+        steps = "".join(f"<li>{e(step)}</li>" for step in demo["steps"])
+        petals = "".join(
+            f'<use href="#petal" transform="rotate({i * 22.5} 100 100)"/>' for i in range(16)
+        )
+        return f"""<section class="demo" id="demo">
+<div><p class="layer">{e(demo['label'])}</p><h2>{e(demo['title'])}</h2>
+<p class="fine">{e(demo['meta'])}</p>
+<a class="button primary" href="{e(path)}" download>{e(demo['download'])} · .spark</a>
+<ol>{steps}</ol></div>
+<svg viewBox="0 0 200 200" stroke="currentColor" stroke-width=".8" fill="none" aria-hidden="true">
+<defs><g id="petal"><path d="M145 100Q160 92.6 178 100Q160 107.4 145 100Z"/>
+<circle cx="184.5" cy="100" r="2.1"/>
+<g transform="rotate(11.25 100 100)"><circle cx="184.5" cy="100" r="2.1"/>
+<path fill="currentColor" d="M156 100Q166 94 176 100Q166 106 156 100 M120 100Q130 91 140 100Q130 109 120 100"/></g></g></defs>
+<circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="42.5"/>
+<circle cx="100" cy="100" r="80.2"/><circle cx="100" cy="100" r="88.6"/>
+<circle cx="100" cy="100" r="3.2"/>{petals}</svg></section>"""
+
     def features(self) -> None:
         t, here = self.t, self.path("features")
         f = t["features"]
         body = f"""{self.head(f['title'], f['lead'])}
+{self.directory(here)}
 <section class="section">{self.overview(here)}</section>"""
-        self.layout(here, f["title"], f["description"], body, "features")
+        self.layout(here, f["title"], f["description"], body, "features", ("search.js",))
 
     def area(self, index: int) -> None:
         t, a = self.t, self.areas[index]
@@ -560,7 +617,7 @@ class Site:
         f = t["features"]
         menu = next(m for m in t["menu"] if m["key"] == a["menu"])
 
-        def row(x: dict, cards: bool) -> str:
+        def row(x: dict, cards: bool, fragment: str) -> str:
             """One function: its name, with the key that calls it, what it is
             for, how it is used and what can be changed afterwards. In a group
             of cards the picture comes first; in a list it follows the text."""
@@ -573,13 +630,14 @@ class Site:
                 + (f'<dl class="use">{use}</dl>' if use else "")
             )
             picture = self.shot(here, x["image"], x["alt"], small=True) if x.get("image") else ""
-            return f"<li>{picture}{words}</li>" if cards else f"<li>{words}{picture}</li>"
+            content = picture + words if cards else words + picture
+            return f'<li tabindex="-1" id="{fragment}">{content}</li>'
 
         sections = ""
         for g in a["group"]:
             # A group of cards shows its functions two to a row, picture first.
             cards = bool(g.get("cards"))
-            rows = "".join(row(x, cards) for x in g["features"])
+            rows = "".join(row(x, cards, feature_id(g, x)) for x in g["features"])
             picture = self.shot(here, g["image"], g["alt"], g["alt"]) if g.get("image") else ""
             if g.get("film"):
                 picture = self.film(here, g["film"], g["alt"])
@@ -654,6 +712,8 @@ class Site:
         note = self.buttons(here, p["actions"]) if "actions" in p else ""
         if "under" in p:
             note += f'<p class="fine">{e(p["under"].replace("{revision}", REVISION))}</p>'
+        if key == "download":
+            blocks.insert(0, self.demo(here))
         if key in ("download", "status"):
             source = t["sources"]
             if release.SOURCE in release.DIGESTS:
@@ -690,15 +750,23 @@ class Site:
 def check_links(pages: dict[str, str]) -> list[str]:
     """Every relative href and src must resolve to a generated file."""
     problems = []
+    anchors = {}
+    for page, text in pages.items():
+        ids = re.findall(r'\sid="([^"]+)"', text)
+        if len(set(ids)) != len(ids):
+            problems.append(f"{page}: duplicate element ID")
+        anchors[page] = set(ids)
     for page, text in pages.items():
         folder = (OUT / page).parent
         for target in re.findall(r'(?:href|src)="([^"]+)"', text):
-            if target.startswith(("http://", "https://", "mailto:", "#")):
+            if target.startswith(("http://", "https://", "mailto:")):
                 continue
-            resolved = (folder / re.split("[?#]", target)[0]).resolve()
+            path, _, fragment = html.unescape(target).partition("#")
+            resolved = (folder / path.split("?")[0]).resolve() if path else OUT / page
             if resolved.is_dir():
                 resolved = resolved / "index.html"
-            if not resolved.is_file():
+            if (not resolved.is_relative_to(OUT) or not resolved.is_file()
+                    or fragment and fragment not in anchors.get(resolved.relative_to(OUT).as_posix(), set())):
                 problems.append(f"{page}: {target}")
     return problems
 
