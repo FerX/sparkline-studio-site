@@ -317,13 +317,22 @@ la misura di ogni immagine dal file.
 
 Una schermata deve mostrare la funzione in uno stato sensato: niente
 finestre vuote, messaggi d’errore, caricamenti in corso o risultati a zero.
-La schermata della chat mostra uno scambio vero: a ogni cattura
-`screens.py` invia la richiesta scritta in `CHAT_REQUEST` alla connessione
-indicata in `CHAT_CONNECTION` (la CLI di Claude già configurata sulla
-macchina), con il disegno dimostrativo `insegna` come contesto. L’operatore
-l’ha autorizzato l’8 dicembre 2026 per le schermate del sito. Rifare `chat`
-significa quindi quattro richieste, una per serie; le risposte cambiano da
-una volta all’altra e vanno riguardate.
+Le nuove prove con IA usano esclusivamente Codex CLI nella copia privata
+con disegni dimostrativi. Il profilo di prova conserva una sola connessione
+`chat-codex`, di tipo `codex_cli`, con eseguibile `codex`, senza endpoint
+o argomenti aggiuntivi. I due strumenti verificano il profilo prima di
+ogni invio e interrompono la cattura se non corrisponde. Le immagini e i
+filmati esistenti conservano la provenienza delle riprese originali.
+
+Le catture `chat`, `d-chat-turn` e `d-chat-input` inviano ciascuna la
+richiesta `CHAT_REQUEST` con il disegno `insegna`. Una serie completa nelle
+due lingue e nei due temi può quindi avviare dodici richieste, oltre agli
+eventuali nuovi tentativi. Per il filmato, `tools/assistant_film.py` usa le
+due richieste di `tools/assistant_film.json` per lingua e tema. Usare una
+cartella nuova o vuota per i fotogrammi. Una sessione precedente resta
+intatta anche se il profilo non supera il controllo. Riguardare
+le risposte prima di usare le catture. La generazione delle pagine e
+`python3 -B -m unittest discover` funzionano senza collegarsi alla chat.
 
 Le immagini di dettaglio, con il nome che comincia per `d-`, mostrano una
 funzione sola. Sono tagli degli stessi fotogrammi: `details()` elenca per

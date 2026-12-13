@@ -46,17 +46,14 @@ SIZE = (1440, 900)
 DETAIL = 1280
 LANGUAGES = {"it": "italian", "en": "english"}
 THEMES = ("dark", "light")
-CONNECTIONS = {"it": ("Assistente principale", "Assistente di riserva"),
-               "en": ("Main assistant", "Backup assistant")}
-# The chat screen shows one real exchange: each capture sends this request to
-# the copy's default AI connection, with the demonstration drawing as context.
-# The operator authorised it for the site screenshots on 8 December 2026.
+ASSISTANT_NAME = {"it": "Assistente principale", "en": "Main assistant"}
+# Real capture requests use only Codex CLI and a synthetic drawing.
+CHAT_CONNECTION = "chat-codex"
 CHAT_REQUEST = {
     "it": "Scrivi «Benvenuti» al centro della prima targhetta in alto, alto circa 14 mm, "
           "sul livello di incisione.",
     "en": "Write “Welcome” in the middle of the top tag, about 14 mm tall, on the engraving layer.",
 }
-CHAT_CONNECTION = "chat-claude"
 # An interior that is no longer a grid: dividers moved off the even spacing,
 # some stretches removed so that compartments of different sizes are left.
 FREE_PLAN = {
@@ -654,28 +651,48 @@ def remove():
 def look(theme, language):
     """Fresh settings in the wanted look."""
     COPY.quit()
+    if COPY.running():
+        raise SystemExit("The previous capture process is still running")
     COPY.seed(overwrite=True)
     COPY.clear_recovery()
     COPY.set_look(theme, LANGUAGES[language])
-    # The fixture names its AI connections after the tools it was tested with:
-    # the site shows neutral names and no model identifier.
     path = os.path.join(COPY.data, "preferences.json")
     with open(path) as file:
         preferences = json.load(file)
     chat = preferences["assistant"]["chat"]
-    chat["default_connection_id"] = CHAT_CONNECTION
-    # The connection that answers comes first, under the first neutral name.
-    chat["connections"].sort(key=lambda connection: connection["id"] != CHAT_CONNECTION)
-    for connection, name in zip(chat["connections"], CONNECTIONS[language]):
-        connection["name"], connection["model"] = name, ""
+    connection = codex_connection(chat)
+    connection.update(name=ASSISTANT_NAME[language], model="")
+    chat.update(default_connection_id=CHAT_CONNECTION, connections=[connection],
+                persist_history=False, persist_recovery=False)
     with open(path, "w") as file:
         json.dump(preferences, file, indent=2, ensure_ascii=False)
 
 
+def codex_connection(chat):
+    matches = [c for c in chat["connections"] if c.get("id") == CHAT_CONNECTION]
+    if len(matches) != 1:
+        raise SystemExit("Site captures require exactly one Codex CLI profile")
+    connection = matches[0]
+    if (connection.get("kind") != "codex_cli" or connection.get("executable") != "codex"
+            or connection.get("arguments") != [] or connection.get("endpoint") != ""):
+        raise SystemExit("Unexpected Codex CLI configuration in the capture profile")
+    return connection
+
+
+def send_chat(text):
+    """Check the private profile again before each real bridge request."""
+    with open(os.path.join(COPY.data, "preferences.json")) as file:
+        chat = json.load(file)["assistant"]["chat"]
+    codex_connection(chat)
+    if len(chat["connections"]) != 1 or chat.get("default_connection_id") != CHAT_CONNECTION:
+        raise SystemExit("The capture profile must use Codex CLI exclusively")
+    COPY.send_patiently({"command": "open_dialog", "dialog": "chat", "section": "send",
+                         "text": text, "disclose": True})
+
+
 def converse(language):
     """Send the chat request and wait for the assistant to finish its turn."""
-    COPY.send_patiently({"command": "open_dialog", "dialog": "chat", "section": "send",
-                         "text": CHAT_REQUEST[language], "disclose": True})
+    send_chat(CHAT_REQUEST[language])
     deadline = time.time() + 300
     while True:
         chat = COPY.send({"command": "status"}).get("chat", {})
@@ -693,6 +710,8 @@ def shoot(language, scene, commands, target, window=SIZE):
     """One screen from a fresh start: its own scene, no dialog left open,
     nothing selected. Returns the refusal, or nothing when the picture is taken."""
     COPY.quit()
+    if COPY.running():
+        raise SystemExit("The previous capture process is still running")
     COPY.clear_recovery()
     ids = demo_project.write(os.path.join(COPY.data, "ux-modali.spark"), language, scene)
     COPY.launch()
