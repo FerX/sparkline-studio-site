@@ -320,7 +320,7 @@ title = "Help improve the beta"
 lead = "Tell us what went wrong, including your operating system and revision. A small sample project helps us reproduce the problem."
 actions = [
   { label = "How to contribute", href = "@status#contribute" },
-  { label = "How it is built", href = "@status#engine" },
+  { label = "Architecture and tests", href = "@status#architecture-and-tests" },
 ]
 
 [[home.open.item]]
@@ -438,7 +438,7 @@ text = [
 
 [status]
 title = "The project"
-short = "Engine, systems, machines and how to contribute"
+short = "Architecture, tests, systems, machines and how to contribute"
 lead = "How SparkLine Studio works, where it has been tested and how to help improve the beta."
 
 [[status.block]]
@@ -450,48 +450,74 @@ text = [
 ]
 
 [[status.block]]
-id = "engine"
-title = "The engine"
-short = "Engine"
-text = [
-  "SparkLine Studio is a native application with an engine and interface written in Rust. The window is drawn using OpenGL.",
-]
+id = "architecture-and-tests"
+title = "Architecture and tests"
 
-[[status.block.row]]
-name = "Geometry"
-text = "The drawing is kept in millimeters, as double-precision numbers. The screen is only a view of it: zooming in or out never changes a size."
+[status.block.architecture]
+summary = "From drawing to simulation"
+intro = "Follow one petal of the rosette, from a curve drawn in millimeters to a simulated job."
+diagram = "Rosette diagram"
+engine = "engine"
+technology = "How SparkLine Studio works"
+native = "SparkLine is a native app. The engine and the interface are written in Rust."
+performance = "performance"
+tests = "What we verified"
+version = "Beta {revision}"
+date = "Verified on {date:%Y-%m-%d}"
+separator = ","
+rust = "Rust tests passed for the app and engine"
+scripts = "project script tests passed"
+scope = "One Rust test hides a layer, saves the project and reopens it. It checks that the layer stays hidden and that both the drawing and the exported SVG match the originals. One of the script tests checks that the Linux packaging tool rejects a damaged archive."
+method = "Two simulated controller tests"
+history = "Revision {revision}"
+stream = "Long program"
+stream_result = "The simulator acknowledged all {lines} lines, even when the program sent them in fragments. The received data matched the original."
+duration = "Two-hour session"
+duration_result = "In a separate test we paused and resumed the job {cycles} times. The simulator acknowledged all {lines} lines."
+limit = "These tests measure the software in simulation. The behavior of a real machine also depends on the controller, firmware and connection."
+example = "Try the rosette"
+try = "Open the sample in SparkLine Studio and select the built-in simulator. You can follow the toolpath without connecting a machine."
+guide = "Simulator instructions"
 
-[[status.block.row]]
-name = "One path"
-text = "Preview, playback, G-code and the run read the same toolpath, computed once."
+[[status.block.architecture.step]]
+title = "Drawing"
+caption = "Petal curve"
+text = "The document stores coordinates in millimeters using double precision. Zoom in to inspect the petal while its dimensions stay the same."
 
-[[status.block.row]]
-name = "One command"
-text = "Keyboard, menus, toolbar and the AI assistant change the drawing through the same commands, and every change can be undone."
+[[status.block.architecture.step]]
+title = "Job planning"
+caption = "Segment order"
+text = "SparkLine calculates the order of the moves in the background. If you change the drawing while it works, the app discards the outdated result."
 
-[[status.block.row]]
-name = "Images"
-text = "Tones and dithering are computed by a separate module that knows nothing about the interface or the machine."
+[[status.block.architecture.step]]
+title = "Simulation"
+caption = "Simulated progress"
+text = "The preview, simulator, G-code export and actual run use the same plan. Pause playback to inspect the sequence of moves."
 
-[[status.block]]
-id = "performance"
-title = "Performance"
-text = [
-  "Long computations, such as the preview, nesting, imports and effects, run in the background: the window stays usable, you see how far they are and you can cancel them. If the drawing changes in the meantime, the late result is discarded.",
-  "Resources have stated limits: a file that is too large is refused with a message, it does not freeze the program.",
-]
+[[status.block.architecture.component]]
+tools = "egui · eframe · OpenGL"
+name = "Window and drawing"
+text = "egui handles editor controls. eframe opens the window and draws the view using OpenGL."
 
-[[status.block.row]]
-name = "Automated tests"
-text = "More than 4,100 automated tests come with the code, at revision {revision}."
+[[status.block.architecture.component]]
+tools = "Rust · f64"
+name = "Geometry and history"
+text = "Menus, keyboard shortcuts, the toolbar and the assistant use the same command to move a petal. The change goes into the document history so you can undo it."
 
-[[status.block.row]]
-name = "Long programs"
-text = "Among those tests: streaming a program of 4.3 million lines to a simulated controller, and a two-hour job in real time with 243 holds and resumes."
+[[status.block.architecture.component]]
+tools = "Rust · SQLite"
+name = "Symbol libraries"
+text = "A local database stores the symbols from external libraries you install, ready to search and reuse."
 
-[[status.block.row]]
-name = "What they do not say"
-text = "These tests use a simulated controller: they do not measure speed on a real machine, which depends on the controller and the link."
+[[status.block.architecture.component]]
+tools = "Rust"
+name = "Images and background work"
+text = "A separate module calculates tones and dithering. You can cancel an import, nesting or an effect calculation while you work. SparkLine tells you if a file exceeds its limits."
+
+[[status.block.architecture.component]]
+tools = "PDF · Python"
+name = "Separate processes"
+text = "Reading PDFs and running Python scripts each have a dedicated process. SparkLine checks their results before changing your drawing."
 
 [[status.block]]
 id = "systems"

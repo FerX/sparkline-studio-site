@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "public"
 # The application revision the pages name: APP_REVISION is updated at each release.
 REVISION = release.REVISION
+VERIFICATION = tomllib.loads((ROOT / "content" / "verification.toml").read_text("utf-8"))
 # The first language is served at the site root, the others under /<lang>/.
 # Adding a language takes a content/<lang>/ folder and its screenshots.
 LANGS = ["it", "en"]
@@ -107,6 +108,9 @@ class Site:
     def __init__(self, lang: str) -> None:
         self.lang = lang
         self.t = load(lang, "site")
+        self.technical, = (b for b in self.t["status"]["block"] if "architecture" in b)
+        if len(self.technical["architecture"]["step"]) != 3:
+            raise ValueError(f"{lang}: expected three rosette steps")
         release.validate_buttons(self.t["download"]["actions"])
         self.areas = load(lang, "areas")["area"]
         self.base = "" if lang == LANGS[0] else f"{lang}/"
@@ -252,9 +256,17 @@ class Site:
                 f'<a class="chip small go" href="{self.link(here, "features")}">{e(t["nav"]["all"])}</a></p>'
                 f'<div class="cols">{columns}</div></div></div>'
             )
+        project = self.link(here, "status")
+        on = active == "status"
         items.append(
-            f'<a class="item" href="{self.link(here, "status")}"{current if active == "status" else ""}>'
-            f"{e(t['nav']['status'])}</a>"
+            f'<div class="menu project-menu"><button type="button" class="item{" on" if on else ""}" '
+            f'aria-expanded="false">{e(t["nav"]["status"])}</button>'
+            f'<div class="panel"><div class="cols">'
+            f'<a class="button entry" href="{project}"{current if on else ""}>'
+            f'<strong>{e(t["nav"]["status_long"])}</strong><small>{e(t["status"]["short"])}</small></a>'
+            f'<a class="button entry" href="{project}#{e(self.technical["id"])}">'
+            f'<strong>{e(self.technical["title"])}</strong>'
+            f'<small>{e(self.technical["architecture"]["summary"])}</small></a></div></div></div>'
         )
         # On a wide screen Download is the button at the end of the bar.
         items.append(
@@ -279,6 +291,7 @@ class Site:
         project = (
             chip(t["nav"]["download"], self.link(here, "download"), active == "download")
             + chip(t["nav"]["status_long"], self.link(here, "status"), active == "status")
+            + chip(self.technical["title"], self.link(here, "status") + "#" + self.technical["id"])
             + chip(f["source"], release.REPO)
             + chip(f["issues"], release.REPO + "/issues")
         )
@@ -594,26 +607,94 @@ class Site:
 <details><summary>{e(labels['all'])} ({len(links)})</summary>
 <ul id="matches">{''.join(links)}</ul></details></section>"""
 
-    def demo(self, here: str) -> str:
-        demo = self.t["demo"]
-        path = self.root(here) + "static/examples/" + demo["file"]
-        steps = "".join(f"<li>{e(step)}</li>" for step in demo["steps"])
+    @staticmethod
+    def rosette(annotated: bool = False) -> str:
+        """One schematic for the example file and the three project illustrations."""
         petals = "".join(
             f'<use href="#petal" transform="rotate({i * 22.5} 100 100)"/>' for i in range(16)
         )
-        return f"""<section class="demo" id="demo">
-<div><p class="layer">{e(demo['label'])}</p><h2>{e(demo['title'])}</h2>
-<p class="fine">{e(demo['meta'])}</p>
-<a class="button primary" href="{e(path)}" download>{e(demo['download'])} · .spark</a>
-<ol>{steps}</ol></div>
-<svg viewBox="0 0 200 200" stroke="currentColor" stroke-width=".8" fill="none" aria-hidden="true">
-<defs><g id="petal"><path d="M145 100Q160 92.6 178 100Q160 107.4 145 100Z"/>
+        highlight = """
+<g class="accent" transform="rotate(-45 100 100)" stroke-linecap="round">
+<use href="#petal-curve" stroke-width="1.7"/>
+<g class="handles">
+<path d="M145 100L160 92.6L178 100L160 107.4Z" stroke-width=".55" stroke-dasharray="1.4 1.2"/>
+<g fill="var(--paper)" stroke-width=".84"><circle cx="145" cy="100" r="1.75"/><circle cx="178" cy="100" r="1.75"/>
+<circle cx="160" cy="92.6" r="1.15"/><circle cx="160" cy="107.4" r="1.15"/></g></g>
+<g stroke-width="1.45" transform="rotate(-90 100 100)">
+<circle class="trace" cx="100" cy="100" r="80.2" pathLength="1"/>
+<circle class="front" cx="100" cy="100" r="88.6" pathLength="1"/>
+</g></g>""" if annotated else ""
+        return f"""<svg viewBox="0 0 200 200" stroke="currentColor" stroke-width=".8" fill="none" aria-hidden="true">
+<defs><g id="petal"><path id="petal-curve" d="M145 100Q160 92.6 178 100Q160 107.4 145 100Z"/>
 <circle cx="184.5" cy="100" r="2.1"/>
 <g transform="rotate(11.25 100 100)"><circle cx="184.5" cy="100" r="2.1"/>
 <path fill="currentColor" d="M156 100Q166 94 176 100Q166 106 156 100 M120 100Q130 91 140 100Q130 109 120 100"/></g></g></defs>
 <circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="42.5"/>
 <circle cx="100" cy="100" r="80.2"/><circle cx="100" cy="100" r="88.6"/>
-<circle cx="100" cy="100" r="3.2"/>{petals}</svg></section>"""
+<circle cx="100" cy="100" r="3.2"/>{petals}{highlight}</svg>"""
+
+    def demo(self, here: str) -> str:
+        demo = self.t["demo"]
+        path = self.root(here) + "static/examples/" + demo["file"]
+        steps = "".join(f"<li>{e(step)}</li>" for step in demo["steps"])
+        return f"""<section class="demo" id="demo">
+<div><p class="layer">{e(demo['label'])}</p><h2>{e(demo['title'])}</h2>
+<p class="fine">{e(demo['meta'])}</p>
+<a class="button primary" href="{e(path)}" download>{e(demo['download'])} · .spark</a>
+<ol>{steps}</ol></div>{self.rosette()}</section>"""
+
+    def architecture(self, here: str) -> str:
+        """Keep release checks and historical simulator runs on their own revisions."""
+        block, demo = self.technical, self.t["demo"]
+        a = block["architecture"]
+        beta, sim = VERIFICATION["beta"], VERIFICATION["simulation"]
+        example = self.root(here) + "static/examples/" + demo["file"]
+
+        def count(n: int) -> str:
+            return f"{n:,}".replace(",", a["separator"])
+
+        steps = "".join(
+            f'<details name="rosette"{" open" if i == 1 else ""}>'
+            f'<summary><span aria-hidden="true">{i:02}</span>{e(item["title"])}</summary>'
+            f'<p>{e(item["text"])}</p></details>'
+            for i, item in enumerate(a["step"], 1)
+        )
+        captions = "".join(f'<span>{e(item["caption"])}</span>' for item in a["step"])
+        components = "".join(
+            f'<dt>{e(row["tools"])}</dt><dd><strong>{e(row["name"])}</strong>{e(row["text"])}</dd>'
+            for row in a["component"]
+        )
+        results = "".join(
+            f'<p><strong>{e(count(beta[field]))}</strong>{e(a[label])}</p>'
+            for field, label in (("workspace", "rust"), ("scripts", "scripts"))
+        )
+        stream = a["stream_result"].format(lines=count(sim["stream_lines"]))
+        duration = a["duration_result"].format(lines=count(sim["session_lines"]), cycles=count(sim["hold_cycles"]))
+        return f"""<section class="group architecture" id="{e(block['id'])}">
+<div class="workflow">
+<div class="intro"><h2>{e(block['title'])}</h2><p>{e(a['intro'])}</p></div>
+<div class="stages">{steps}</div>
+<figure>{self.rosette(annotated=True)}
+<figcaption>{e(a['diagram'])}<span class="captions">{captions}</span></figcaption></figure>
+</div>
+<div class="technical-row" id="{e(a['engine'])}">
+<div><h3>{e(a['technology'])}</h3><p>{e(a['native'])}</p></div>
+<dl>{components}</dl></div>
+<div class="technical-row" id="{e(a['performance'])}">
+<div><p class="layer">{e(a['version'].format(revision=beta['revision']))}</p>
+<h3>{e(a['tests'])}</h3>
+<time datetime="{beta['checked'].isoformat()}">{e(a['date'].format(date=beta['checked']))}</time></div>
+<div><div class="test-counts">{results}</div><p>{e(a['scope'])}</p>
+<details class="simulator-tests"><summary>{e(a['method'])}</summary>
+<p class="layer">{e(a['history'].format(revision=sim['revision']))}</p>
+<h4>{e(a['stream'])}</h4><p>{e(stream)}</p>
+<h4>{e(a['duration'])}</h4><p>{e(duration)}</p>
+<p>{e(a['limit'])}</p></details></div></div>
+<div class="technical-row">
+<div><h3>{e(a['example'])}</h3><p>{e(a['try'])}</p></div>
+<div class="more"><a class="button primary" download href="{e(example)}">{e(demo['download'])} · .spark</a>
+<a class="button" href="{self.link(here, 'download')}#demo">{e(a['guide'])}</a></div>
+</div></section>"""
 
     def features(self) -> None:
         t, here = self.t, self.path("features")
@@ -686,6 +767,9 @@ class Site:
         p = t[key]
         blocks = []
         for block in p["block"]:
+            if "architecture" in block:
+                blocks.append(self.architecture(here))
+                continue
             parts = [f"<h2>{e(block['title'])}</h2>"]
             if "lead" in block:
                 parts.append(f'<p class="lead">{e(block["lead"])}</p>')
@@ -736,8 +820,9 @@ class Site:
                 ], main=False)
             else:
                 note += f'<p class="fine">{e(source["pending"].replace("{revision}", REVISION))}</p>'
+        prose = "prose project" if key == "status" else "prose"
         body = f"""{self.head(p['title'], lead, note=note)}
-{local}<div class="prose">{''.join(blocks)}</div>
+{local}<div class="{prose}">{''.join(blocks)}</div>
 {self.pager(here, key)}"""
         self.layout(here, p["title"], lead, body, key)
 

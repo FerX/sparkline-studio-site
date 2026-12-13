@@ -81,8 +81,11 @@ quello chiaro e la scelta resta memorizzata nel browser.
   pulsante «Copia»; se il browser rifiuta la copia restano selezionati.
 - **Download** porta ai rilasci del repository e spiega pacchetto per
   sistema, simulatore, collegamento del laser e disponibilità dei sorgenti.
-  **Il progetto** raccoglie licenza, macchine, formati, rete e riservatezza,
-  segnalazioni.
+  **Il progetto** comprende «Architettura e test», sistemi, macchine,
+  formati, rete e riservatezza, licenza e segnalazioni. Il menu Progetto
+  offre anche un collegamento diretto alla sezione tecnica. I tre passi
+  del rosone devono funzionare da tastiera e senza JavaScript. L’esempio
+  scaricabile è lo stesso della pagina Download nella lingua scelta.
 - **Ogni collegamento è un pulsante**, mai una parola sottolineata, anche
   nei menu in alto e nel piè di pagina: quello grande porta a una pagina o
   avvia un’azione, quello piccolo porta a un punto della pagina o a una
@@ -122,6 +125,7 @@ repository prima di scriverla. I termini fissi sono elencati in testa a
 | Invito a collaborare sulla home | `[home.open]` e `[[home.open.item]]` |
 | Etichette dentro le illustrazioni delle aree | `[scenes]` in `content/<lingua>/site.toml` |
 | Download, Il progetto, pagina non trovata | `[download]`, `[status]`, `[missing]` |
+| Architettura e test | `[status.block.architecture]` in ogni `site.toml`, dati comuni in `content/verification.toml` |
 | Indirizzi del repository, dei rilasci e delle segnalazioni | `REPO` e `TAG` in `release.py` |
 | Aree, gruppi e funzioni | `content/<lingua>/areas.toml` |
 | Colori dei due temi, caratteri, spaziature | `static/style.css` |
@@ -154,6 +158,25 @@ riga di pulsanti piccoli, `lead` una frase in evidenza sotto il titolo e
 `id` l’ancora del blocco. Quando più di tre blocchi hanno un `id` la
 pagina mostra in alto il loro indice, con `short` come etichetta al posto
 del titolo.
+
+### Architettura e test
+
+L’approfondimento fa parte della pagina «Il progetto». L’indice porta a
+`#architettura-e-test` in italiano e `#architecture-and-tests` in inglese.
+Conservare le vecchie ancore di motore e prestazioni nei due sottotitoli.
+Il rosone mostra uno schema dei passaggi e non richiede risorse esterne.
+
+Aggiorna `content/verification.toml` solo dai resoconti relativi alla
+versione indicata. I conteggi della beta 764 provengono dalla roadmap
+dell’app del 10 dicembre 2026, commit `1c98471c`. Riguardano la suite Rust
+dell’app e del motore e, separatamente, gli script. Non sommare prove
+ripetute, facoltative, verifiche su altre piattaforme o prove del sito.
+Gli esempi si riferiscono a `hidden_layer_roundtrips_without_changing_source_export_or_artwork`
+in `src/project_storage.rs` e a `test_archive_rejects_payload_or_gzip_checksum_mismatch`
+in `scripts/test_linux_packaging.py` dello stesso commit.
+Le due prove del controller simulato sono quelle della revisione 489.
+Aggiornare `APP_REVISION` da solo non deve attribuire questi numeri a
+una nuova versione.
 
 ### Aree e gruppi
 

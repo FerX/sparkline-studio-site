@@ -12,6 +12,48 @@ import build
 
 
 class CatalogueTests(unittest.TestCase):
+    def test_project_keeps_legacy_targets_and_links_the_section_in_both_languages(self):
+        sites = [build.Site(lang) for lang in build.LANGS]
+        for site, section, old in zip(sites, ("architettura-e-test", "architecture-and-tests"),
+                                      (("motore", "prestazioni"), ("engine", "performance"))):
+            site.sites = sites
+            site.simple("status")
+            page = site.pages[site.path("status") + "index.html"]
+            for anchor in (section, *old):
+                self.assertEqual(page.count(f'id="{anchor}"'), 1)
+            self.assertIn(f'href="#{section}"', page)
+            for render in (site.menubar("", "home"), site.footer("", "home", "")):
+                self.assertIn(f'href="{site.link("", "status")}#{section}"', render)
+
+    def test_project_and_download_share_the_same_example(self):
+        for lang in build.LANGS:
+            site = build.Site(lang)
+            here = site.path("status")
+            html = site.architecture(here)
+            path = site.root(here) + "static/examples/" + site.t["demo"]["file"]
+            for body in (html, site.demo(here)):
+                self.assertIn(f'href="{path}"', body)
+                self.assertEqual(body.count('href="#petal"'), 16)
+            self.assertIn(f'href="{site.link(here, "download")}#demo"', html)
+            self.assertEqual(html.count('<details name="rosette"'), 3)
+            self.assertEqual(html.count('<details name="rosette" open>'), 1)
+
+    def test_download_revision_does_not_relabel_test_results(self):
+        with patch.object(build, "REVISION", "999999"):
+            for lang, separator in (("it", "."), ("en", ",")):
+                site = build.Site(lang)
+                html = site.architecture(site.path("status"))
+                beta, sim = build.VERIFICATION["beta"], build.VERIFICATION["simulation"]
+                self.assertNotIn("999999", html)
+                self.assertIn(f'Beta {beta["revision"]}', html)
+                self.assertIn(f'datetime="{beta["checked"]}"', html)
+                current, history = html.split('<details class="simulator-tests">')
+                self.assertIn(str(sim["revision"]), history)
+                for value in (beta["workspace"], beta["scripts"]):
+                    self.assertIn(f'<strong>{value:,}</strong>'.replace(",", separator), current)
+                for value in (sim["stream_lines"], sim["session_lines"], sim["hold_cycles"]):
+                    self.assertIn(f"{value:,}".replace(",", separator), history)
+
     def test_demo_tools_are_free_of_personal_checkout_paths(self):
         for path in (Path(__file__).parent / "tools").glob("*.py"):
             with self.subTest(path=path.name):

@@ -320,7 +320,7 @@ title = "Aiutaci a migliorare la beta"
 lead = "Segnala un problema indicando il sistema e la revisione. Un piccolo progetto di esempio ci aiuta a riprodurlo."
 actions = [
   { label = "Come contribuire", href = "@status#collabora" },
-  { label = "Com’è fatto", href = "@status#motore" },
+  { label = "Architettura e test", href = "@status#architettura-e-test" },
 ]
 
 [[home.open.item]]
@@ -438,7 +438,7 @@ text = [
 
 [status]
 title = "Il progetto"
-short = "Motore, sistemi, macchine e come contribuire"
+short = "Architettura, test, sistemi, macchine e come contribuire"
 lead = "Come funziona SparkLine Studio, su quali sistemi è stato provato e come contribuire alla beta."
 
 [[status.block]]
@@ -450,48 +450,74 @@ text = [
 ]
 
 [[status.block]]
-id = "motore"
-title = "Il motore"
-short = "Motore"
-text = [
-  "SparkLine Studio è un’applicazione nativa con motore e interfaccia in Rust. Il disegno della finestra usa OpenGL.",
-]
+id = "architettura-e-test"
+title = "Architettura e test"
 
-[[status.block.row]]
-name = "Geometria"
-text = "Il disegno è conservato in millimetri, con numeri a doppia precisione. Lo schermo ne è solo una vista: ingrandire o ridurre non cambia le misure."
+[status.block.architecture]
+summary = "Dal disegno al simulatore"
+intro = "Segui un petalo del rosone, dalla curva disegnata in millimetri fino alla riproduzione del lavoro."
+diagram = "Schema del rosone"
+engine = "motore"
+technology = "Come è fatto SparkLine Studio"
+native = "L’applicazione è nativa. Il motore di calcolo e l’interfaccia sono scritti in Rust."
+performance = "prestazioni"
+tests = "Che cosa abbiamo verificato"
+version = "Beta {revision}"
+date = "Verifica del {date:%d/%m/%Y}"
+separator = "."
+rust = "test Rust superati per app e motore"
+scripts = "test degli script superati"
+scope = "Uno dei test Rust nasconde un livello, salva il progetto e lo riapre. Controlla che il livello resti nascosto e che il disegno e l’esportazione SVG siano identici agli originali. Una delle prove degli script verifica che lo strumento che prepara i pacchetti Linux rifiuti un archivio danneggiato."
+method = "Due prove con il controller simulato"
+history = "Revisione {revision}"
+stream = "Programma lungo"
+stream_result = "Il simulatore ha confermato tutte le {lines} righe trasmesse, anche quando il programma le inviava a frammenti. I dati ricevuti coincidevano con l’originale."
+duration = "Due ore di attività"
+duration_result = "In una prova separata abbiamo messo in pausa e ripreso il lavoro {cycles} volte. Il simulatore ha confermato tutte le {lines} righe."
+limit = "Queste prove misurano il comportamento del software in simulazione. La risposta di una macchina reale dipende anche dal controller, dal firmware e dal collegamento."
+example = "Prova il rosone"
+try = "Apri l’esempio in SparkLine Studio e scegli il simulatore integrato. Puoi seguire il percorso senza collegare una macchina."
+guide = "Istruzioni per il simulatore"
 
-[[status.block.row]]
-name = "Un solo percorso"
-text = "Anteprima, riproduzione, G-code ed esecuzione leggono lo stesso percorso di lavorazione, calcolato una volta sola."
+[[status.block.architecture.step]]
+title = "Disegno"
+caption = "Curva del petalo"
+text = "SparkLine conserva le coordinate in millimetri con numeri a doppia precisione. Lo zoom lascia invariate le dimensioni del petalo."
 
-[[status.block.row]]
-name = "Un solo comando"
-text = "Tastiera, menu, barra degli strumenti e assistente AI cambiano il disegno passando dagli stessi comandi, e ogni modifica si annulla."
+[[status.block.architecture.step]]
+title = "Piano di lavoro"
+caption = "Ordine dei tratti"
+text = "SparkLine calcola l’ordine dei movimenti in secondo piano. Se modifichi il disegno nel frattempo, scarta il risultato superato."
 
-[[status.block.row]]
-name = "Immagini"
-text = "Toni e retinatura sono calcolati da un modulo separato, che non conosce né l’interfaccia né la macchina."
+[[status.block.architecture.step]]
+title = "Simulazione"
+caption = "Avanzamento simulato"
+text = "Anteprima, simulatore, esportazione G-code ed esecuzione usano lo stesso piano. Puoi mettere in pausa la riproduzione e controllare l’ordine dei tratti."
 
-[[status.block]]
-id = "prestazioni"
-title = "Prestazioni"
-text = [
-  "I calcoli lunghi, come l’anteprima, il nesting, le importazioni e gli effetti, girano in secondo piano: la finestra resta utilizzabile, vedi a che punto sono e puoi annullarli. Se nel frattempo il disegno cambia, il risultato arrivato tardi viene scartato.",
-  "Le risorse hanno limiti dichiarati: un file troppo grande viene rifiutato con un messaggio, non blocca il programma.",
-]
+[[status.block.architecture.component]]
+tools = "egui · eframe · OpenGL"
+name = "Finestra e disegno"
+text = "egui gestisce i controlli dell’editor. eframe apre la finestra e usa OpenGL per disegnare la vista."
 
-[[status.block.row]]
-name = "Prove automatiche"
-text = "Più di 4.100 prove automatiche accompagnano il codice, alla revisione {revision}."
+[[status.block.architecture.component]]
+tools = "Rust · f64"
+name = "Geometria e cronologia"
+text = "Menu, tastiera, barra degli strumenti e assistente usano lo stesso comando per spostare il petalo. La cronologia registra la modifica e ti permette di annullarla."
 
-[[status.block.row]]
-name = "Programmi lunghi"
-text = "Fra quelle prove: l’invio a un controller simulato di un programma di 4,3 milioni di righe, e un lavoro di due ore in tempo reale con 243 pause e riprese."
+[[status.block.architecture.component]]
+tools = "Rust · SQLite"
+name = "Librerie di simboli"
+text = "Un database locale conserva i simboli delle librerie esterne installate, pronti da cercare e riutilizzare."
 
-[[status.block.row]]
-name = "Che cosa non dicono"
-text = "Sono prove su un controller simulato: non misurano la velocità su una macchina vera, che dipende dal controller e dal collegamento."
+[[status.block.architecture.component]]
+tools = "Rust"
+name = "Immagini e calcoli lunghi"
+text = "Un modulo separato calcola toni e retinatura. Puoi annullare un’importazione, il nesting o il calcolo di un effetto mentre lavori. Se un file supera i limiti previsti, SparkLine lo segnala."
+
+[[status.block.architecture.component]]
+tools = "PDF · Python"
+name = "Processi separati"
+text = "La lettura dei PDF e l’esecuzione degli script Python avvengono in processi separati. SparkLine verifica i risultati prima di modificare il disegno."
 
 [[status.block]]
 id = "sistemi"

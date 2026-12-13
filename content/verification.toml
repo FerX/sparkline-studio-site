@@ -1,0 +1,12 @@
+# Recorded results stay with the measured revision when downloads change.
+[beta]
+revision = 764
+checked = 2026-12-10
+workspace = 4167
+scripts = 72
+
+[simulation]
+revision = 489
+stream_lines = 4305500
+session_lines = 36001
+hold_cycles = 243
