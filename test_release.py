@@ -16,7 +16,7 @@ def response():
     return dict(tag_name=release.TAG, html_url=release.PAGE, draft=False, prerelease=True,
                 assets=[dict(name=name, digest="sha256:" + digest, state="uploaded",
                              browser_download_url=release.BASE + name)
-                        for name, digest in release.DIGESTS.items()])
+                        for name, digest in {**release.DIGESTS, **release.UPDATES}.items()])
 
 
 class DownloadTests(unittest.TestCase):
@@ -92,6 +92,25 @@ class DownloadTests(unittest.TestCase):
             (root / "reference").write_bytes(b"dirty")
             with self.assertRaisesRegex(ValueError, "clean"):
                 review_source.compare_archive(root, archive)
+
+    def test_signed_updates_require_all_targets_and_stay_out_of_downloads(self):
+        assets = {f"SparkLine-Update-{target}-{release.REVISION}.{ext}": "a" * 64
+                  for target in ("macOS-arm64", "macOS-x86_64", "Windows-x64",
+                                 "Linux-aarch64", "Linux-x86_64")
+                  for ext in ("json", "zip")}
+        with patch.object(release, "UPDATES", release.update_inventory(assets)):
+            release.verify(response())
+            self.assertNotIn("SparkLine-Update", release.readme_section())
+            data = response()
+            data["assets"][-1]["digest"] = "sha256:" + "0" * 64
+            with self.assertRaises(ValueError):
+                release.verify(data)
+            data["assets"].pop()
+            with self.assertRaises(ValueError):
+                release.verify(data)
+        assets.popitem()
+        with self.assertRaises(ValueError):
+            release.update_inventory(assets)
 
     def test_exact_release(self):
         release.verify(response())

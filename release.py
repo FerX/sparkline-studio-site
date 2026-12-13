@@ -62,6 +62,23 @@ DIGESTS = checked_inventory(json.loads((ROOT / "release-assets.json").read_text(
                             json.loads(review_file.read_text()) if review_file.exists() else None)
 
 
+def update_inventory(digests):
+    """Update payloads are verified separately from manual download links."""
+    expected = {f"SparkLine-Update-{target}-{REVISION}.{ext}"
+                for target in ("macOS-arm64", "macOS-x86_64", "Windows-x64",
+                               "Linux-aarch64", "Linux-x86_64")
+                for ext in ("json", "zip")}
+    if not isinstance(digests, dict) or set(digests) != expected or not all(
+            isinstance(value, str) and re.fullmatch(r"[a-f0-9]{64}", value)
+            for value in digests.values()):
+        raise ValueError(f"Incomplete or invalid signed update inventory for {TAG}")
+    return digests
+
+
+update_file = ROOT / "update-assets.json"
+UPDATES = update_inventory(json.loads(update_file.read_text())) if update_file.exists() else {}
+
+
 def validate_buttons(actions):
     targets = [a["href"][5:] for a in actions if a["href"].startswith("@get:")]
     if targets != list(PACKAGES):
@@ -84,19 +101,20 @@ def verify(response, directory=None):
     if (response["tag_name"] != TAG or response["html_url"] != PAGE
             or response["draft"] or not response["prerelease"]):
         raise ValueError(f"Expected published beta {TAG}")
+    expected = {**DIGESTS, **UPDATES}
     seen = set()
     for asset in response["assets"]:
         name = asset["name"]
-        if (name not in DIGESTS or name in seen or asset["state"] != "uploaded"
+        if (name not in expected or name in seen or asset["state"] != "uploaded"
                 or asset["browser_download_url"] != BASE + name
-                or asset["digest"] != "sha256:" + DIGESTS[name]):
+                or asset["digest"] != "sha256:" + expected[name]):
             raise ValueError(f"Unexpected or modified asset: {name}")
         seen.add(name)
-    if seen != set(DIGESTS):
-        raise ValueError(f"Missing assets: {sorted(set(DIGESTS) - seen)}")
+    if seen != set(expected):
+        raise ValueError(f"Missing assets: {sorted(set(expected) - seen)}")
     if directory:
-        for name in DIGESTS:
-            check_local(directory / name, DIGESTS)
+        for name in expected:
+            check_local(directory / name, expected)
 
 
 def readme_section():
@@ -140,4 +158,4 @@ if __name__ == "__main__":
     parser.add_argument("--readme", action="store_true", help="Print a draft for the distribution repository")
     args = parser.parse_args()
     verify(json.loads(args.response.read_text()), args.archives)
-    print(readme_section() if args.readme else f"{TAG}: {len(DIGESTS)} assets verified")
+    print(readme_section() if args.readme else f"{TAG}: {len(DIGESTS) + len(UPDATES)} assets verified")

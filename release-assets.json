@@ -1,12 +1,12 @@
 {
-  "SparkLine-Studio-Linux-aarch64-764.tar.gz": "c54f3bf71fe915d0b234efc700a279c00b13b66f3eb94fdd970b01284cb5d8b5",
-  "SparkLine-Studio-Linux-aarch64-764.tar.gz.sha256": "bc5d52eef2f0fa99cd137597ac5c45df1b1b9dee9b82984deb7cd2926b524cf2",
-  "SparkLine-Studio-Linux-x86_64-764.tar.gz": "5ff2ebc68a8268a6601221a013d233ea49c4029dae6c109dc2234302c7b38a96",
-  "SparkLine-Studio-Linux-x86_64-764.tar.gz.sha256": "64be19d16e4f5d8ac1ec527e9e177b597087fa971f4af3bf43e16baf26f5d2f9",
-  "SparkLine-Studio-Windows-x64-764.zip": "f3aa61dd9a8651fec40e2ea0645778eba7d4ccafb0273e2d6f9c4d00e50246d9",
-  "SparkLine-Studio-Windows-x64-764.zip.sha256": "04c269c42d246e85d8dbac2e0e9141ba396babe3725ba16043e2fecebe2a5e25",
-  "SparkLine-Studio-macOS-arm64-764.dmg": "476cb7a7938ed937a13de171be56404a7746e472b53d2138758d5be562f728a7",
-  "SparkLine-Studio-macOS-arm64-764.dmg.sha256": "1cb3f77d79c2ad71ab4d63436c0a3f7ef71c2165c88554c74ee56c61df0ff1d7",
-  "SparkLine-Studio-macOS-x86_64-764.dmg": "541aebf38bf373abf00cb78aaf1790b3efd6c29624ce6664e8caa3b63f65b736",
-  "SparkLine-Studio-macOS-x86_64-764.dmg.sha256": "02ded0a0f7784bd6c11261b147203050dc874049fe794a672ab485b01b58f6af"
+  "SparkLine-Studio-Linux-aarch64-768.tar.gz": "ef831b6adca9c97c519c4bb433656d45118d0a6e2b10bba2724e81e7e0488a7d",
+  "SparkLine-Studio-Linux-aarch64-768.tar.gz.sha256": "39c07002afbd0651ca3836abae4160e1b23d522a81eacd7b18fda1d02ae1279d",
+  "SparkLine-Studio-Linux-x86_64-768.tar.gz": "5258986f122383db63957e0794cc3a7b4930402a2f6b2a44819373ae0ea468eb",
+  "SparkLine-Studio-Linux-x86_64-768.tar.gz.sha256": "b3f3ce7ed59f1b69721564609c6fad3324c48e71cce77b45639a52712fc94214",
+  "SparkLine-Studio-Windows-x64-768.zip": "7d34cd61a4f10f47099143f299cb6dfaeb1b4bacff294adccce011fea301ced8",
+  "SparkLine-Studio-Windows-x64-768.zip.sha256": "b22ac9d8740e71204b045bc42b8607c013c1c6e3974542fa46fb0c17bddf6d17",
+  "SparkLine-Studio-macOS-arm64-768.dmg": "8d9fb437b5d41ea0f7913ae0c3aec6250d9bcfe98dc84c7d5372a6093532d094",
+  "SparkLine-Studio-macOS-arm64-768.dmg.sha256": "aec3404a466097198ab06e43272991cc0ad9622169705cb985c6adadfb7e77a3",
+  "SparkLine-Studio-macOS-x86_64-768.dmg": "1f323fe5993688d304841d5aa2047719c4572f66defc3732ad6ba24ec9ad1aa9",
+  "SparkLine-Studio-macOS-x86_64-768.dmg.sha256": "397f2505fcf181466cb78bd7fcec7c76deab541cc74eefb5cbb572cd3aa9af00"
 }
