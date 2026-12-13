@@ -27,6 +27,7 @@ import unicodedata
 from pathlib import Path
 
 import release
+from tools.screenshot_privacy import check_screenshots
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "public"
@@ -869,6 +870,7 @@ def check_links(pages: dict[str, str]) -> list[str]:
 
 
 def build() -> int:
+    check_screenshots(ROOT / "static")
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "static", OUT / "static")

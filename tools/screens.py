@@ -30,6 +30,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import demo_project  # noqa: E402
+from screenshot_privacy import save_capture  # noqa: E402
 
 # The application checkout: its interface skill drives the private copy, and
 # the captures stay in its ignored evidence folder.
@@ -763,6 +764,14 @@ def take(theme, language, wanted=()):
     return failed
 
 
+def jpeg(source, out, limit):
+    with tempfile.TemporaryDirectory() as folder:
+        temporary = os.path.join(folder, "capture.jpg")
+        subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", *limit,
+                        source, "--out", temporary], check=True, capture_output=True)
+        save_capture(temporary, out)
+
+
 def cut(source, out, part, window=SIZE):
     """Write the part of a capture given in window points, as a JPEG no larger
     than DETAIL pixels on its long side. Without a part, the whole capture."""
@@ -774,8 +783,7 @@ def cut(source, out, part, window=SIZE):
         subprocess.run(["sips", "--cropToHeightWidth", str(height), str(width), "--cropOffset", str(y), str(x),
                         source, "--out", piece], check=True, capture_output=True)
         limit = ["-Z", str(DETAIL)] if max(width, height) > DETAIL else []
-        subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", *limit,
-                        piece, "--out", out], check=True, capture_output=True)
+        jpeg(piece, out, limit)
 
 
 def crops():
@@ -803,8 +811,7 @@ def publish():
                 elif name.startswith("d-"):
                     continue  # a detail no longer listed
                 else:
-                    subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "82", "-Z", str(SIZE[0]),
-                                    os.path.join(source, name), "--out", out], check=True, capture_output=True)
+                    jpeg(os.path.join(source, name), out, ["-Z", str(SIZE[0])])
                 count += 1
             for name, origin, part, *rest in crops():
                 capture = os.path.join(source, origin + ".png")

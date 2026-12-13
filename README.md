@@ -315,6 +315,14 @@ scena e i comandi di ciascuna, è la funzione `screens()` dello script. Una
 schermata rifiutata viene ritentata una volta da capo. Il generatore legge
 la misura di ogni immagine dal file.
 
+Durante la conversione lo script azzera i dati del monitor nel blocco
+Apple `mmod` dei profili ICC v2 riconosciuti. Conserva la calibrazione e
+i dati compressi. Prima di generare le pagine, `build.py` controlla anche
+i JPEG aggiunti a mano. In presenza di dati del monitor residui o di un
+profilo suddiviso o incompatibile, la generazione si ferma prima di
+sostituire `public/`. Riesaminare il profilo alla fonte e controllare
+anche i contenuti visibili prima di consegnare nuove immagini.
+
 Una schermata deve mostrare la funzione in uno stato sensato: niente
 finestre vuote, messaggi d’errore, caricamenti in corso o risultati a zero.
 Le nuove prove con IA usano esclusivamente Codex CLI nella copia privata
