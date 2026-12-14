@@ -29,8 +29,8 @@ class DownloadTests(unittest.TestCase):
             with patch.object(release, "DIGESTS", assets):
                 result = release.readme_section()
             self.assertIn("macOS Intel", result)
-            self.assertIn("https://ferx.github.io/sparkline-studio-site/)", result)
-            self.assertIn("https://ferx.github.io/sparkline-studio-site/en/)", result)
+            self.assertIn("https://sparkline.studio/)", result)
+            self.assertIn("https://sparkline.studio/en/)", result)
             self.assertIn(release.SOURCE_URL, result)
             self.assertIn("AGPL-3.0-only", result)
             self.assertEqual(result.count(release.BASE), len(assets))

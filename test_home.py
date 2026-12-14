@@ -1,0 +1,118 @@
+"""Contract for the localized film, project walkthrough and share cards."""
+from html.parser import HTMLParser
+import unittest
+from unittest.mock import patch
+
+import build
+import release
+
+
+class Elements(HTMLParser):
+    def __init__(self, page):
+        super().__init__()
+        self.tags = {}
+        self.feed(page)
+
+    def handle_starttag(self, name, attrs):
+        self.tags.setdefault(name, []).append(dict(attrs))
+
+    def all(self, name):
+        return self.tags.get(name, [])
+
+    def metadata(self):
+        return {m.get("property", m.get("name")): m.get("content") for m in self.all("meta")}
+
+
+class HomeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sites = [build.Site(lang) for lang in build.LANGS]
+        for site in cls.sites:
+            site.sites = cls.sites
+            site.build()
+
+    def test_one_localized_film_link_and_no_remote_media(self):
+        films = set()
+        for site in self.sites:
+            here = site.path("home")
+            page = Elements(site.pages[here + "index.html"])
+            links = [a["href"] for a in page.all("a")]
+            film = site.t["home"]["spot"]
+            self.assertRegex(film, r"^https://youtu\.be/[\w-]{11}$")
+            self.assertEqual([url for url in links if "youtu.be/" in url], [film])
+            films.add(film)
+            self.assertIn(site.link(here, "download"), links)
+            self.assertIn(site.link(here, "download") + "#demo", links)
+            self.assertFalse(page.all("iframe") or page.all("video"))
+            for tag in ("source", "img", "script"):
+                for media in page.all(tag):
+                    for attr in ("src", "srcset"):
+                        if attr in media:
+                            self.assertTrue(media[attr].startswith(site.root(here) + "static/"))
+            self.assertEqual(len([i for i in page.all("img") if i.get("fetchpriority") == "high"]), 1)
+        self.assertEqual(len(films), len(self.sites))
+
+    def test_navigation_keeps_all_shortcuts_and_matches_panel_controls(self):
+        for site in self.sites:
+            for active in site.areas:
+                here = site.path("features", active["slug"])
+                nav = Elements(site.menubar(here, active["slug"]))
+                controls = [button["aria-controls"] for button in nav.all("button")]
+                panels = [div["id"] for div in nav.all("div") if div["class"] == "panel"]
+                self.assertEqual(controls, panels)
+                self.assertEqual(len(set(controls)), 4)
+                self.assertTrue(all(b["aria-expanded"] == "false" for b in nav.all("button")))
+                self.assertTrue(all(svg["aria-hidden"] == "true" for svg in nav.all("svg")))
+                links = [a["href"] for a in nav.all("a")]
+                selected = [a["href"] for a in nav.all("a") if a.get("aria-current") == "page"]
+                self.assertEqual(selected, [site.link(here, "features", active["slug"])])
+                for area in site.areas:
+                    url = site.link(here, "features", area["slug"])
+                    self.assertEqual(links.count(url), 1)
+                    if "nav-" + area["menu"] in panels:
+                        for group in area["group"]:
+                            self.assertEqual(links.count(url + "#" + group["id"]), 1)
+
+    def test_three_phase_project_and_four_materials_reach_real_groups(self):
+        for site in self.sites:
+            here = site.path("home")
+            page = Elements(site.pages[here + "index.html"])
+            phases = [i for i in page.all("input") if i["type"] == "radio"]
+            self.assertEqual([i["id"] for i in phases], ["pick-setup", "pick-series", "pick-nesting"])
+            self.assertEqual([i["id"] for i in phases if "checked" in i], ["pick-series"])
+            panels = [d.get("id") for d in page.all("div")]
+            for radio in phases:
+                self.assertEqual(panels.count(radio["aria-controls"]), 1)
+            home = site.t["home"]
+            gallery = home["gallery"]["items"]
+            self.assertEqual([g["key"] for g in gallery], ["wood", "paper", "acrylic", "metal"])
+            for item in home["sample"]["phase"] + gallery:
+                url = site.link(here, "features", item["area"]) + "#" + item["group"]
+                self.assertIn(url, [a["href"] for a in page.all("a")])
+                detail = site.pages[site.path("features", item["area"]) + "index.html"]
+                self.assertIn(f'id="{item["group"]}"', detail)
+            labels = {label.get("for") for label in page.all("label")}
+            for control in page.all("input"):
+                if control["type"] == "range":
+                    self.assertIn(control["id"], labels)
+            for name in release.DOWNLOADS.values():
+                download = site.pages[site.path("download") + "index.html"]
+                self.assertEqual(download.count(f'href="{release.BASE}{name}"'), 1)
+
+    def test_share_artwork_follows_the_page_language_and_public_base(self):
+        for site in self.sites:
+            artwork = build.STUDIO_IMAGES + f"share-{site.lang}.jpg"
+            self.assertEqual(build.jpeg_size(build.ROOT / artwork), (1200, 630))
+            for path, html in site.pages.items():
+                metadata = Elements(html).metadata()
+                if path == "404.html":
+                    self.assertNotIn("og:url", metadata)
+                    continue
+                self.assertEqual(metadata["og:url"], build.SITE_URL + "/" + path.removesuffix("index.html"))
+                self.assertEqual(metadata["og:image"], build.SITE_URL + "/" + build.stamped(artwork))
+                self.assertEqual(metadata["og:image:alt"], site.t["home"]["share_alt"])
+                self.assertEqual(metadata["og:image:width"], "1200")
+                self.assertEqual(metadata["og:image:height"], "630")
+                self.assertEqual(metadata["twitter:card"], "summary_large_image")
+            with patch.object(build, "SITE_URL", ""):
+                self.assertEqual(site.social_card(site.path("home")), "")

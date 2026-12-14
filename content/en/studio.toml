@@ -1,0 +1,94 @@
+[library]
+title = "Project gallery"
+short = "Drawings to open and edit"
+headline = "Made with SparkLine"
+lead = "Choose a design, download the .spark file and open it in the app. Edit the lettering, move parts around or take a closer look at individual paths."
+type = "Project type"
+all = "All"
+materials = "Find an idea by material"
+filter = ["Personalization", "Nesting", "Drawing"]
+actions = ["Download project", "Explore the tool"]
+font = "Roboto font license"
+guide = "Before you start"
+note = "Use these files to explore the designs. Room 07 and Rosette have example settings for simulation. The other files have power set to zero. Set and verify parameters for your machine and material before using a real laser."
+art = "Vector previews taken from the drawings. Colors distinguish the paths."
+files = [
+ {id="room", name="Room 07", file="room-07", kind=0, area="text-and-symbols", anchor="text", caption="Change the room number on the hanger from the film. The hole, moon and stars stay in place."},
+ {id="series", name="All thirty rooms", file="rooms-01-30", kind=0, area="text-and-symbols", anchor="series", caption="The numbers run from 01 to 30. Each hanger is a group you can move or select for nesting."},
+ {id="alphabet", name="A sheet of letters", file="alphabet", kind=1, area="nesting", anchor="layout", caption="Select the 26 letters. Compare the original layout with the result of nesting with rotation enabled."},
+ {id="skyline", name="City skyline", file="skyline", kind=2, area="editing", anchor="offset", caption="Isolate the layers to see how the buildings overlap. Try creating a parallel outline."},
+ {id="rose", name="Rosette", file="rosette", kind=2, area="processing", anchor="layers", caption="Pick out the engraved petals and the cut lines. Follow the toolpath in Preview."},
+]
+
+[videos]
+title = "Videos"
+short = "The film and in-app demos"
+headline = "Thirty by Saturday."
+lead = "A door hanger on the counter, a photo and a few measurements. Watch Marco fill the order for all thirty rooms, then try the drawing yourself."
+language = "English"
+other = "Watch in Italian"
+youtube = "Watch on YouTube"
+channel = "Visit SparkLine Studio on YouTube"
+project = "Explore the film projects"
+recording = "Inside the app"
+example = "One house, two prompts"
+explain = "In this recording, the assistant draws a key fob. The next message makes it 60 mm wide and adds a second outline 3 mm away."
+more = "Explore the AI assistant"
+silent = "Screen recording without sound"
+
+[workshop]
+menu_hint = "Videos, gallery and the open-source project"
+intro = "Born in the workshop."
+story = "SparkLine Studio grew out of years of drawing and working with a laser, mostly on wood. Change the thickness of a panel and the joints have to change too. A new order means new numbers on the same door hanger. Everyday jobs like these shape the software."
+join = "Every workshop is different."
+ask = "Using another GRBL controller? Tell us how it went. You can also report a bug with a small example file, improve a translation or contribute code."
+help = "Ways to help"
+tools = "Explore the tools"
+tour = "Follow a job in five steps"
+contents = "Browse every command"
+overview = "Workspace"
+film = "Videos and demos"
+gallery = "All .spark projects"
+example = "Try the design"
+one = "One hanger"
+many = "All rooms"
+try = "Start with room"
+trial = "Change the number, then follow the path in Preview. You can leave your laser disconnected."
+series = "The 30 numbered groups are ready on a 990 × 606 mm sheet. Select them to try nesting."
+only = "Practice and simulation files. Check your settings before working with material."
+show = "Expand all"
+hide = "Collapse all"
+replay = "Replay animation"
+
+[packages]
+headline = "Download SparkLine Studio."
+os = "Operating system"
+variant = "Choose a version"
+start = "Download"
+guide = "Installation and requirements"
+all = "Other formats, source and checksums"
+next = "After installation"
+sim = "Try the simulator with the rosette"
+tip = ["Check the chip in About This Mac. Select Intel if your Mac does not use Apple silicon.", "For 64-bit Windows. Choose Setup to install the app for your user account.", "Choose DEB for Debian and derivatives or AppImage for a portable copy. Check your system architecture."]
+choose = "Select processor and format"
+availability = "Free and open-source beta · AGPL-3.0-only"
+beta = "Compatibility is still being verified. Read the notes for your system before installing."
+
+[play]
+label = "Interactive illustration"
+box = "Open the box to see how the panels fit together."
+carton = "Follow the folds from flat sheet to package."
+models = ["Wooden box", "Cardstock"]
+assembly = ["Assembled", "Panels apart"]
+fold = ["Flat sheet", "Folded"]
+place = "How much space is left on the sheet?"
+nest = ["Before", "After nesting"]
+nesting = ["Same sheet, ten hangers per row. The gap between two outlines is 24 mm.", "With sides touching, the rows span 740 mm instead of 956. Each shared segment can be cut once per pass."]
+number = "First room"
+serial = "Which number comes first?"
+serial_note = "One template, three consecutive numbers. The drawing stays the same."
+prompt = "How does a second prompt change the drawing?"
+word = "HOME"
+prompts = ["Draw a 40 × 50 mm house-shaped key fob with a hole and the word HOME.", "Make it 60 mm wide and add a second outline 3 mm outside the first."]
+ai = ["First drawing", "Edit"]
+offline = "Local illustration. No message goes to an AI service."

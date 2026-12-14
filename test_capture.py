@@ -59,6 +59,16 @@ class CaptureTests(unittest.TestCase):
         self.assertEqual(frame.read_bytes(), b"previous")
         self.copy.launch.assert_not_called()
 
+    def test_qr_waits_for_the_localized_link_before_capture(self):
+        screens = self.screens
+        self.assertNotIn("qr", [row[0] for row in screens.screens()])
+        screens.pose("light", "it", "qr")
+        self.copy.send_patiently.assert_any_call(
+            {"command": "open_dialog", "dialog": "code_editor", "kind": "qr"})
+        self.copy.shot.assert_not_called()
+        self.assertEqual({name for name, origin, *_ in screens.crops() if origin == "qr"},
+                         {"d-qr-sheet", "d-qr-caption"})
+
     def test_still_running_copy_cannot_reuse_an_old_profile(self):
         self.copy.running.return_value = True
         with self.assertRaises(SystemExit):

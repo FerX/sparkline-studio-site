@@ -7,6 +7,7 @@ import re
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/FerX/sparkline-studio"
+SITE_DOMAIN = "sparkline.studio"
 REVISION = (ROOT / "APP_REVISION").read_text().strip()
 if not re.fullmatch(r"[1-9][0-9]*", REVISION):
     raise ValueError("Invalid APP_REVISION")
@@ -137,7 +138,7 @@ def verify(response, directory=None):
 
 
 def readme_section():
-    site = "https://ferx.github.io/sparkline-studio-site/"
+    site = f"https://{SITE_DOMAIN}/"
     lines = [
         "# SparkLine Studio", "",
         f"[Download {TAG}]({PAGE}) · [User guide]({site}en/) · [Source]({SOURCE_URL})",

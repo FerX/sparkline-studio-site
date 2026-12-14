@@ -8,6 +8,8 @@ skip = "Skip to content"
 available = "Source code for revision {revision}"
 
 [paths]
+library = "projects"
+videos = "videos"
 features = "features"
 download = "download"
 status = "project"
@@ -62,20 +64,29 @@ lead = "Optional, with the service you choose"
 line = "Free laser design and cutting software. Licensed under AGPL-3.0-only."
 project = "Project"
 source = "GitHub"
+channel = "YouTube"
 issues = "Issues"
 language = "Language"
 revision = "Revision {revision}"
 
 [home]
-description = "Design, boxes, nesting and preview for GRBL lasers. Download the free SparkLine Studio beta for macOS, Windows or Linux."
-tag = "Free beta · macOS, Windows and Linux"
-title = "From drawing to laser cut, in one app."
-lead = "SparkLine Studio is a desktop app for anyone running a laser with a GRBL controller. Draw, generate boxes from their dimensions, nest the parts on the sheet, check the preview and send the job to the machine without switching programs."
-under = "Free, AGPL-3.0-only license · in English and Italian"
+description = "SparkLine Studio is free, open-source software for designing, engraving and cutting with a GRBL laser. Available for macOS, Windows and Linux."
+tag = "Free and open source"
+title = "From design"
+accent = "to finished piece."
+lead = "Draw, arrange your parts and control your GRBL laser in one app."
+under = "macOS, Windows and Linux"
+download = "Download beta"
+watch = "Watch the film"
+spot = "https://youtu.be/kWlN9aaWlFg"
+poster_alt = "A laser engraves a wooden door hanger for room 07 beside the outline of number 08."
+share_alt = "SparkLine Studio. From photo to laser. Free and open-source software. A wooden door hanger for room 07."
+workspace = "Inside SparkLine Studio"
+workspace_title = "One window for the whole job"
+workspace_lead = "Draw with the tools on the left. Set up cutting and engraving layers and control your machine on the right. You can try the job before you even connect a laser."
 actions = [
-  { label = "Download", href = "@download" },
-  { label = "See how a job goes", href = "#job" },
   { label = "Try the simulator", href = "@download#demo" },
+  { label = "Follow a job", href = "#job" },
 ]
 image = "main"
 image_alt = "The SparkLine Studio window: drawing tools on the left, the page with a sheet of parts in the middle, cut layers and the machine panel on the right"
@@ -84,7 +95,7 @@ story_id = "job"
 story_layer = "How it works"
 story_title = "One job, start to finish"
 story_lead = "A finger-jointed box, a name tag and a coaster, followed from the drawing to the assembled parts."
-fine = "This is an interactive illustration drawn for this page, not a recording of the app. The real screenshots are above and further down."
+fine = "Interactive illustration. Scroll through the steps and change the dimensions of the box."
 stage_label = "A finger-jointed box, a name tag and a coaster are drawn, nested on the sheet, engraved, laser cut and assembled"
 steps_label = "The steps of the story"
 step_label = "Step {n} of {total}"
@@ -94,7 +105,7 @@ controls = { w = "Width", d = "Depth", h = "Height", n = "Compartments" }
 areas_id = "features"
 areas_layer = "Features"
 areas_title = "The whole app, area by area"
-areas_lead = "Ten areas, each with its own page: what every tool does, with screenshots of the app."
+areas_lead = "Explore the tools in each area with screenshots of the app."
 
 principles_layer = "How it is built"
 principles_title = "Three design principles"
@@ -108,7 +119,53 @@ closing_actions = [
   { label = "Download SparkLine Studio", href = "@download" },
 ]
 
-# Five facts under the opening screenshot.
+[home.sample]
+id = "door-hangers"
+layer = "The project in the film"
+title = "Start with room 07."
+story = "Marco starts with a photo and the hanger’s dimensions. See how one drawing becomes a set of 30."
+choose = "Project stage"
+note = "Original screenshots in Italian"
+
+[[home.sample.phase]]
+image = "setup"
+label = "Set up"
+text = "Select the 74 × 176 mm design and the room number. Start at 1, set the count to 30 and choose two digits."
+alt = "The Serial Text dialog starts at 1 with 30 two-digit numbers. Door hanger 01 appears on the right."
+link = "Set up serial numbers"
+area = "text-and-symbols"
+group = "series"
+
+[[home.sample.phase]]
+image = "series"
+label = "Number"
+text = "Serial Text adds the room numbers from 01 to 30. The moon, the lettering and the hole stay in the same place on every door hanger."
+alt = "Thirty Do Not Disturb door hangers numbered 01 to 30 in three rows on a SparkLine Studio sheet."
+link = "Explore Serial Text"
+area = "text-and-symbols"
+group = "series"
+
+[[home.sample.phase]]
+image = "nesting"
+label = "Nest"
+text = "Nesting fits the hangers closer together to free up space on the sheet. With shared cuts, the laser runs along each common edge just once."
+alt = "Thirty door hangers in three tightly packed rows with touching edges and space left on the sheet."
+link = "Explore shared cuts"
+area = "nesting"
+group = "shared-cuts"
+
+[home.gallery]
+layer = "Materials and projects"
+title = "What will you make?"
+note = "Illustrative examples. The materials and processes you can use depend on your laser."
+items = [
+  { key = "wood", title = "Wooden box", link = "Joints and dividers", area = "boxes", group = "compartments" },
+  { key = "paper", title = "Cardstock packaging", link = "Cuts and folds", area = "boxes", group = "cartons" },
+  { key = "acrylic", title = "Acrylic sign", link = "Trace an image", area = "images", group = "vectorize" },
+  { key = "metal", title = "Anodized aluminum", link = "Engraving layers", area = "processing", group = "layers" },
+]
+
+# Five facts under the workspace screenshot.
 [[home.fact]]
 title = "One app"
 text = "Vector drawing, boxes generated from their dimensions, part layout on the sheet (nesting), preview and machine control in the same window."
@@ -248,15 +305,15 @@ link = "More about boxes and cartons"
 
 [[home.highlight]]
 label = "Preview"
-title = "Watch the job before it runs"
-text = "Laser path, travel moves and estimated time per layer, played forward and backward at the speed you want."
+title = "Check the laser path"
+text = "Follow the path for room 07. Turn off Travel to see only the cut and engraving. Turn it back on to check moves with the laser off."
 points = [
   "The same toolpath is exported as G-code or run on the machine",
   "Holes are cut before the outline that contains them",
   "Colors by layer, or shades by power",
 ]
-image = "preview"
-alt = "The Preview: laser path, travel moves, time per layer and the playback bar"
+image = "preview-room"
+alt = "Room 07 in Preview with the hole, engraving and times by layer. Travel moves are hidden."
 area = "processing"
 link = "More about job preparation"
 
@@ -337,14 +394,15 @@ text = "Today it talks to GRBL controllers and is used every day on a Creality F
 
 [features]
 title = "Features"
-lead = "What SparkLine Studio does, in eleven areas. Each area has its own page, with screenshots of the app."
+lead = "Search for a command or choose the job you want to do. Each of the eleven sections includes examples and screenshots."
 description = "The features of SparkLine Studio in eleven areas. Jobs and pages, drawing, editing, text, images, files, boxes, nesting, job preparation, machine and AI assistant."
 open = "Open the page"
 toc = "On this page"
 zoom = "Enlarge the screenshot"
 zoom_short = "Enlarge"
+actual_size = "Actual size"
 scene_label = "Animated illustration"
-scene_fine = "Illustration, not a screenshot of the app."
+scene_fine = "Feature illustration"
 scene_replay = "Click to play the animation again"
 # Labels inside a function of an area page: its `how` and its `after`.
 how = "How to use it"
@@ -443,7 +501,7 @@ text = "Macs with an Intel processor, macOS 11 or later: a separate .dmg image, 
 
 [[download.block.row]]
 name = "Windows"
-text = "Windows x64. Setup installs for your account. For portable use, extract the complete Portable ZIP. Windows builds lack Authenticode and SmartScreen may show a warning. Installation and removal still need testing on Windows."
+text = "Windows x64. Setup installs for your account. For portable use, extract the complete Portable ZIP. Windows builds lack Authenticode and SmartScreen may show a warning. We checked the extracted files. We have not tested installation or removal on Windows."
 
 [[download.block.row]]
 name = "Linux"
@@ -550,7 +608,7 @@ text = "Macs with Apple silicon, macOS 11 or later: the system the app is develo
 
 [[status.block.row]]
 name = "Windows"
-text = "Windows x64 Setup and ZIP contents were checked by extraction. Native tests are pending."
+text = "We extracted and checked the Windows x64 Setup and ZIP files. These checks did not include running the app on Windows."
 
 [[status.block.row]]
 name = "Linux"
@@ -610,11 +668,11 @@ links = [{ label = "Issues on GitHub", href = "@issues" }, { label = "Contributi
 
 [[status.block.row]]
 name = "Testing other machines"
-text = "This is the help needed most, and no agent can give it in your place. Today the program is used every day on a Creality Falcon2 Pro; the profiles for GRBL 1.1, grblHAL and FluidNC are checked against simulators and firmware transcripts. If you own a different laser, start with the frame run and open an issue with the model, the firmware and how it went."
+text = "We use SparkLine daily on a Creality Falcon2 Pro. Tests for GRBL 1.1, grblHAL and FluidNC include simulators and firmware transcripts. If you have another laser, tell us how framing went and include its model and firmware."
 
 [[status.block.row]]
 name = "New functions"
-text = "Missing something in drawing, preparation or the generators? Propose it in an issue, or build it: with your AI agent or by hand."
+text = "Describe the object you were making and where you got stuck. A photo or a small sample drawing helps explain what you need."
 
 [[status.block.row]]
 name = "Other controllers"
@@ -625,8 +683,12 @@ name = "Windows and Linux"
 text = "The Windows and Linux packages have not yet been tried on real machines. Using the app there and saying how it went is already a contribution."
 
 [[status.block.row]]
+name = "Translations"
+text = "Tell us the language, window and wording you would change. Include your suggestion and, if possible, a screenshot without personal information."
+
+[[status.block.row]]
 name = "How the work goes"
-text = "Every change starts from a described problem, updates the contract of the behavior it touches and comes with its evidence. Tests on a physical machine are always done by a person."
+text = "For code contributions, describe the problem, update the behavior documentation and include tests. A person must verify results on physical hardware."
 
 [[status.block]]
 id = "issues"

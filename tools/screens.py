@@ -11,6 +11,8 @@ shared development copy and the operator's review copy are never touched.
   screens.py all [names...]             every screen, both themes, every language
   screens.py one <theme> <lang> [names...]
                                         some screens in one look (dark|light, it|en)
+  screens.py pose <theme> <lang> qr     open the QR editor for a real URL and its caption
+  screens.py keep <theme> <lang> qr     capture it once the example is ready
   screens.py publish                    convert the captures to the site's JPEG files
   screens.py remove                     quit and delete the private copy
 
@@ -97,7 +99,6 @@ def screens():
         ("arrangement", "skyline", dialog("arrangement")),
         # The fonts of the system load in the background: the panel needs a moment.
         ("text", "insegna", dialog("text_editor", text="Atelier") + fit + [{"wait": 8}]),
-        ("qr", "insegna", dialog("code_editor", kind="qr") + fit),
         ("symbols", "bottega", dialog("symbols")),
         ("image", "puzzle", dialog("image_editor", select=pick("picture")) + fit),
         ("import-svg", "bottega", dialog("import_artwork", section="review")),
@@ -348,9 +349,7 @@ POSED = [
     ("d-text-arc", "insegna", "Normal tab, 120 typed in Circular bend, a click on the panel title", (125, 280, 870, 280)),
     ("d-text-union", "insegna", "Weld overlapping outlines ticked", (637, 520, 360, 130)),
     # The same scene with the code editor opened by the bridge.
-    ("d-qr-sheet", "insegna", "the QR editor as it opens", (125, 165, 870, 330)),
     ("d-qr-layer", "insegna", "Fill layer list open", (637, 520, 360, 180)),
-    ("d-qr-caption", "insegna", "Human-readable caption ticked, then Use encoded content", (125, 280, 870, 350)),
     # The same scene with the Symbols window opened by the bridge.
     ("d-symbols-set", "insegna", "the Symbols window as it opens", (76, 72, 850, 380)),
     ("d-symbols-insert", "insegna", "a click on Star", (270, 160, 656, 250)),
@@ -492,6 +491,8 @@ POSED = [
 # Cut from a capture that already shows them. Parts are in window points of
 # the source capture.
 CROPS = [
+    ("d-qr-sheet", "qr", (123, 133, 1314, 227)),
+    ("d-qr-caption", "qr", (1072, 492, 362, 129)),
     ("d-page-one", "workspace", (424, 150, 312, 222)),
     ("d-page-more", "workspace", (94, 150, 650, 222)),
     ("d-job-more", "workspace", (94, 150, 350, 640)),
@@ -544,14 +545,19 @@ CROPS = [
 
 
 def pose(theme, language, scene):
-    """Start the private copy on one scene and leave it open to be posed."""
+    """Keep the editor open for inputs the automated bridge cannot supply."""
     look(theme, language)
     COPY.quit()
     COPY.clear_recovery()
-    demo_project.write(os.path.join(COPY.data, "ux-modali.spark"), language, scene)
+    qr = scene == "qr"
+    window = SIZE if qr else POSED_WINDOW
+    demo_project.write(os.path.join(COPY.data, "ux-modali.spark"), language, "insegna" if qr else scene)
     COPY.launch()
-    COPY.send({"command": "resize", "width": POSED_WINDOW[0], "height": POSED_WINDOW[1]})
+    COPY.send({"command": "resize", "width": window[0], "height": window[1]})
     COPY.settle(4)
+    if qr:
+        COPY.send_patiently({"command": "open_dialog", "dialog": "code_editor", "kind": "qr"})
+        COPY.settle()
     COPY.send_patiently({"command": "fit"})
     COPY.settle()
 

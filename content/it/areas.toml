@@ -26,7 +26,7 @@ menu = "plan"
 scene = "pagine"
 title = "Job e pagine"
 short = "Più lavori e più fogli in un progetto"
-summary = "Un progetto tiene insieme più lavori, chiamati Job, ciascuno con le sue impostazioni di lavorazione e le sue pagine. Una pagina è un foglio di materiale: quello che metti in macchina."
+summary = "Per un ordine con più materiali, tieni tutto nello stesso progetto. Ogni lavoro, chiamato Job, ha le sue impostazioni e una pagina per ciascun foglio."
 
 [[area.group]]
 id = "struttura"
@@ -107,7 +107,7 @@ menu = "draw"
 scene = "disegnare"
 title = "Disegnare"
 short = "Forme, linee, curve e nodi"
-summary = "Diciannove strumenti per forme, cerchi, linee, archi e curve, con misure esatte in millimetri, e uno strumento nodi per rifinire qualunque tracciato. Per ognuno: a che cosa serve, come si usa, che cosa si cambia dopo."
+summary = "Disegna il contorno, quota le forme in millimetri e rifinisci le curve nodo per nodo. Hai a disposizione diciannove strumenti di disegno."
 
 # `cards = true` shows the functions of a group two to a row, each under its
 # picture. `keys` is the key that calls a function, `how` the way it is used,
@@ -237,8 +237,9 @@ slug = "modificare"
 menu = "draw"
 scene = "modificare"
 title = "Modificare e combinare"
+nav_title = "Modifica oggetti"
 short = "Booleane, offset, copie, effetti"
-summary = "Unisci e sottrai sagome, crea contorni paralleli, raccorda gli angoli, ripeti un elemento in serie e deforma il disegno con effetti che si possono sempre togliere."
+summary = "Unisci due sagome, sottrai un foro o arrotonda gli angoli. Crea contorni paralleli, ripeti un motivo e modifica gli effetti anche in seguito."
 
 [[area.group]]
 id = "combinare"
@@ -342,8 +343,9 @@ slug = "testo-e-simboli"
 menu = "draw"
 scene = "testo-e-simboli"
 title = "Testo, codici e simboli"
+nav_title = "Testo e codici"
 short = "Scritte, serie da CSV, QR, icone"
-summary = "Scritte da incidere o da tagliare, targhette in serie da un elenco di dati, codici QR e a barre, simboli pronti."
+summary = "Numera le camere di un albergo o incidi i nomi da un elenco. Puoi aggiungere simboli, codici QR e codici a barre."
 
 [[area.group]]
 id = "testo"
@@ -391,9 +393,9 @@ cards = true
 features = [
   { name = "Codice QR", text = "Un QR alla misura che serve, dal testo o dall’indirizzo che scrivi.", how = "Strumento codici, un clic sul foglio: Contenuto, Correzione errori da Bassa (L) ad Alta (H), Versione, Margine libero, e la misura data come Larghezza totale o Larghezza modulo.", after = "Sotto i campi leggi le dimensioni finali, il lato del modulo in millimetri e la versione del QR.", image = "d-qr-sheet", alt = "L'editor del codice QR aperto, con l'anteprima del codice sul foglio" },
   { name = "Codice a barre", text = "Code 128, per numeri di serie ed etichette.", how = "Lo stesso pannello, con «Altezza barre» e la larghezza del modulo.", after = "Compare sul foglio in anteprima mentre cambi i valori.", image = "d-barcode", alt = "Un codice a barre posato su una targhetta" },
-  { name = "Testo leggibile", text = "Sotto il codice puoi mettere il contenuto in chiaro, o una didascalia tua.", how = "Casella «Testo leggibile»: «Usa il contenuto del codice» oppure «Testo della didascalia», con «Altezza testo».", after = "La didascalia usa un carattere vettoriale incluso nel programma, uguale su ogni computer.", image = "d-qr-caption", alt = "Il codice QR con il testo leggibile sotto e le caselle della didascalia spuntate" },
+  { name = "Testo leggibile", text = "Sotto il codice puoi mettere il contenuto in chiaro, o una didascalia tua.", how = "Casella «Testo leggibile»: «Usa il contenuto del codice» oppure «Testo della didascalia», con «Altezza testo».", after = "La didascalia usa un carattere vettoriale incluso nel programma, uguale su ogni computer.", image = "d-qr-caption", alt = "Le opzioni Testo leggibile e Usa il contenuto del codice attive, con altezza di 3 mm" },
   { name = "Già su un livello di riempimento", text = "Il codice nasce pronto per l’incisione, senza passaggi in più.", how = "Menu «Livello di riempimento»: uno dei livelli Riempimento del lavoro, oppure «Nuovo livello di riempimento».", after = "Alla conferma una riga dice su quale livello è finito.", image = "d-qr-layer", alt = "L'elenco «Livello di riempimento» aperto nell'editor del codice" },
-  { name = "Preset dei codici", text = "Misure e opzioni salvate con un nome, per rifare lo stesso codice su un altro pezzo.", how = "Menu «Preset» in cima al pannello: salva con nome, aggiorna, rinomina, duplica, elimina, importa ed esporta.", after = "I preset dei codici sono separati da quelli del testo.", image = "d-code-presets", alt = "Il menu Preset del pannello QR / Codice a barre aperto, con un QR in anteprima sul foglio" },
+  { name = "Preset dei codici", text = "Misure e opzioni salvate con un nome, per rifare lo stesso codice su un altro pezzo.", how = "Menu «Preset» in cima al pannello: salva con nome, aggiorna, rinomina, duplica, elimina, importa ed esporta.", after = "I preset dei codici sono separati da quelli del testo.", image = "d-code-presets", alt = "Il menu Preset del pannello QR / Codice a barre con i comandi di salvataggio e importazione" },
 ]
 
 [[area.group]]
@@ -417,7 +419,7 @@ menu = "draw"
 scene = "immagini"
 title = "Immagini"
 short = "Foto da incidere, vettorizzazione"
-summary = "Foto e disegni preparati per l’incisione, oppure trasformati in tracciati da tagliare."
+summary = "Prepara una foto per l’incisione oppure segui i bordi di un disegno per ricavarne i tracciati da tagliare."
 
 [[area.group]]
 id = "regolare"
@@ -466,8 +468,9 @@ slug = "file"
 menu = "draw"
 scene = "importare"
 title = "Aprire, importare, esportare"
+nav_title = "File e formati"
 short = "LightBurn, SVG, PDF, G-code"
-summary = "Apre i progetti LightBurn, importa SVG, PDF e immagini, esporta G-code, SVG e PDF. Un avviso segnala le conversioni parziali."
+summary = "Riparti dai progetti LightBurn compatibili, da SVG, PDF o immagini. Controlla gli avvisi di conversione ed esporta in G-code, SVG o PDF."
 
 [[area.group]]
 id = "progetti"
@@ -523,7 +526,7 @@ menu = "make"
 scene = "scatole"
 title = "Scatole e cartoni"
 short = "Incastri, scomparti, coperchi, astucci"
-summary = "Scatole a incastri con scomparti e coperchi, e cartoni da piegare: dai le misure e ottieni i pezzi da tagliare."
+summary = "Scegli le dimensioni, sposta i divisori e controlla gli incastri in 3D. Per una confezione in cartoncino, verifica le pieghe prima di tagliare."
 
 [[area.group]]
 id = "scatola"
@@ -620,7 +623,7 @@ menu = "make"
 scene = "nesting"
 title = "Nesting"
 short = "Meno materiale, tagli condivisi"
-summary = "Dispone i pezzi sul foglio secondo la loro sagoma e accosta i lati dritti: quelli in comune si tagliano una volta per passata."
+summary = "Confronta due disposizioni degli stessi 30 cartellini. Il nesting accosta le sagome e permette di tagliare i lati condivisi una volta per passata."
 
 [[area.group]]
 id = "disposizione"
@@ -676,7 +679,7 @@ menu = "cut"
 scene = "lavorazione"
 title = "Preparare la lavorazione"
 short = "Livelli, materiali, anteprima, test"
-summary = "Velocità, potenza e passaggi per ogni livello, materiali salvati, ordine dei percorsi e un’anteprima che mostra quello che farà la macchina."
+summary = "Separa incisione e taglio per livello, imposta velocità, potenza e passaggi. Controlla ordine e percorsi in Anteprima prima di avviare il lavoro."
 
 [[area.group]]
 id = "livelli"
@@ -781,7 +784,7 @@ menu = "cut"
 scene = "macchina"
 title = "Macchina"
 short = "GRBL, giro di contorno, esecuzione"
-summary = "Collegamento ai controller GRBL, movimento manuale, giro di contorno ed esecuzione del lavoro, senza un programma a parte per inviare il G-code."
+summary = "Prova la sequenza con il simulatore GRBL. Quando colleghi un controller compatibile puoi spostare la testa, controllare il contorno e inviare il lavoro."
 
 [[area.group]]
 id = "dispositivi"
@@ -856,7 +859,7 @@ menu = "ai"
 scene = "assistente"
 title = "Assistente AI"
 short = "Chat sul disegno, con il servizio che scegli"
-summary = "Un pannello facoltativo che legge il disegno ed esegue i comandi del programma. Funziona con il servizio che scegli, e il programma è completo anche senza."
+summary = "Chiedi un disegno, controlla il risultato e scegli cosa cambiare. L’assistente usa gli strumenti di SparkLine con il servizio che configuri. È facoltativo."
 
 [[area.group]]
 id = "disegna"

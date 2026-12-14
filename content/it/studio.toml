@@ -1,0 +1,94 @@
+[library]
+title = "Galleria progetti"
+short = "Disegni da aprire e modificare"
+headline = "Realizzato con SparkLine"
+lead = "Scegli un disegno, scarica il file .spark e aprilo nell’app. Puoi cambiare il testo, spostare i pezzi o studiare i singoli tracciati."
+type = "Tipo di progetto"
+all = "Tutti"
+materials = "Trova un’idea per materiale"
+filter = ["Personalizzazione", "Nesting", "Disegno"]
+actions = ["Scarica il progetto", "Vedi la funzione"]
+font = "Licenza del carattere Roboto"
+guide = "Per la prima prova"
+note = "Usa questi file per studiare il disegno. Camera 07 e Rosone hanno impostazioni dimostrative per il simulatore. Negli altri file la potenza è a zero. Prima di usare un laser reale imposta e verifica i parametri per la tua macchina e il materiale."
+art = "Anteprime vettoriali ricavate dai disegni. I colori distinguono i tracciati."
+files = [
+ {id="room", name="Camera 07", file="camera-07", kind=0, area="testo-e-simboli", anchor="testo", caption="Cambia il numero sul cartellino dello spot. Il foro, la luna e le stelle restano al loro posto."},
+ {id="series", name="Le trenta camere", file="camere-01-30", kind=0, area="testo-e-simboli", anchor="serie", caption="La serie da 01 a 30 è già composta. Ogni cartellino è un gruppo che puoi spostare o disporre con il nesting."},
+ {id="alphabet", name="Un alfabeto sul foglio", file="alfabeto", kind=1, area="nesting", anchor="disposizione", caption="Seleziona le 26 lettere. Confronta la disposizione iniziale con quella che ottieni consentendo le rotazioni."},
+ {id="skyline", name="Profili di città", file="profilo", kind=2, area="modificare", anchor="offset", caption="Isola i livelli per vedere come si sovrappongono gli edifici. Prova a creare un contorno parallelo."},
+ {id="rose", name="Rosone", file="rosone", kind=2, area="lavorazione", anchor="livelli", caption="Distingui i petali incisi dalle linee di taglio. Segui il percorso nell’anteprima del programma."},
+]
+
+[videos]
+title = "Video"
+short = "Lo spot e le dimostrazioni nell’app"
+headline = "Trenta entro sabato."
+lead = "Un cartellino sul bancone, una foto e poche misure. Guarda come Marco prepara l’ordine per tutte le camere, poi prova il disegno dello spot."
+language = "Italiano"
+other = "Guarda in inglese"
+youtube = "Guarda su YouTube"
+channel = "Vai al canale SparkLine Studio"
+project = "Apri i progetti dello spot"
+recording = "Dentro il programma"
+example = "Una casetta, due richieste"
+explain = "Nella registrazione l’assistente disegna il portachiavi. Con il secondo messaggio lo porta a 60 mm di larghezza e aggiunge un contorno a 3 mm."
+more = "Scopri l’assistente AI"
+silent = "Registrazione dello schermo senza audio"
+
+[workshop]
+menu_hint = "Video, galleria e progetto open source"
+intro = "Nato in laboratorio."
+story = "SparkLine Studio nasce da anni di disegno e lavorazione laser, soprattutto sul legno. Quando cambia lo spessore di un pannello, cambiano anche gli incastri. Quando arriva un altro ordine, servono numeri nuovi sullo stesso cartellino. Sono lavori come questi a guidare il progetto."
+join = "Il tuo laboratorio è diverso."
+ask = "Usi un altro controller GRBL? Raccontaci come è andata. Puoi anche segnalare un problema con un piccolo file di esempio, migliorare una traduzione o contribuire al codice."
+help = "Come partecipare"
+tools = "Esplora le funzioni"
+tour = "Segui un lavoro in cinque passaggi"
+contents = "Sfoglia tutti i comandi"
+overview = "Area di lavoro"
+film = "Video e dimostrazioni"
+gallery = "Tutti i progetti .spark"
+example = "Prova il disegno"
+one = "Un cartellino"
+many = "Tutte le camere"
+try = "Comincia dalla camera"
+trial = "Cambia il numero, poi guarda il percorso in Anteprima. Per questa prova puoi lasciare il laser scollegato."
+series = "Trovi già 30 gruppi numerati su un foglio da 990 × 606 mm. Selezionali per provare il nesting."
+only = "Esempi per lo studio e la simulazione. Verifica le impostazioni prima di lavorare sul materiale."
+show = "Espandi tutti"
+hide = "Comprimi tutti"
+replay = "Ripeti animazione"
+
+[packages]
+headline = "Scarica SparkLine Studio."
+os = "Sistema operativo"
+variant = "Scegli la versione"
+start = "Scarica"
+guide = "Installazione e requisiti"
+all = "Altri formati, sorgenti e integrità"
+next = "Dopo l’installazione"
+sim = "Prova il simulatore con il rosone"
+tip = ["Controlla il chip in Informazioni su questo Mac. Scegli Intel se non hai un chip Apple.", "Per Windows a 64 bit. Scegli Setup per installare l’app solo per il tuo utente.", "Scegli DEB per Debian e derivate oppure AppImage per la versione portatile. Controlla l’architettura del tuo sistema."]
+choose = "Seleziona processore e formato"
+availability = "Beta gratuita e open source · AGPL-3.0-only"
+beta = "La compatibilità è ancora in verifica. Leggi le note per il tuo sistema prima di installare."
+
+[play]
+label = "Dimostrazione interattiva"
+box = "Apri la scatola e osserva come si uniscono i pannelli."
+carton = "Segui le pieghe dal foglio steso alla confezione."
+models = ["Scatola in legno", "Cartoncino"]
+assembly = ["Montata", "Pannelli separati"]
+fold = ["Foglio steso", "Piegata"]
+place = "Quanto spazio resta sul foglio?"
+nest = ["Prima", "Dopo il nesting"]
+nesting = ["Stesso foglio, dieci cartellini per fila. Fra due contorni ci sono 24 mm.", "Con i lati a contatto, le file occupano 740 mm invece di 956. I tratti comuni si possono tagliare una volta per passata."]
+number = "Prima camera"
+serial = "Da quale numero vuoi partire?"
+serial_note = "Un solo modello, tre numeri consecutivi. Il disegno resta lo stesso."
+prompt = "Come cambia il disegno con una seconda richiesta?"
+word = "CASA"
+prompts = ["Disegna un portachiavi a casetta di 40 × 50 mm, con il foro e la scritta CASA.", "Allargalo a 60 mm e aggiungi un secondo contorno esterno a 3 mm."]
+ai = ["Primo disegno", "Modifica"]
+offline = "Esempio illustrato locale. Nessun messaggio inviato a un servizio AI."

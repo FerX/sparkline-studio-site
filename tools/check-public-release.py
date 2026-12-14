@@ -15,6 +15,8 @@ def get(url):
 
 
 def check():
+    if (ROOT / "public" / "CNAME").read_text().strip() != release.SITE_DOMAIN:
+        raise ValueError("Unexpected GitHub Pages domain")
     api = "https://api.github.com/repos/FerX/sparkline-studio"
     releases = json.loads(get(api + "/releases?per_page=30"))
     current = next(r for r in releases if not r["draft"] and r["prerelease"])

@@ -27,6 +27,7 @@ import unicodedata
 from pathlib import Path
 
 import release
+import showcase
 from tools.screenshot_privacy import check_screenshots
 
 ROOT = Path(__file__).resolve().parent
@@ -40,10 +41,11 @@ LANGS = ["it", "en"]
 PORT = 4173
 # Public address of the site, without a trailing slash: when set, every page
 # declares its canonical address and its translations with absolute links.
-SITE_URL = "https://ferx.github.io/sparkline-studio-site"
+SITE_URL = f"https://{release.SITE_DOMAIN}"
 # Screenshots live in static/img/screens/<lang>/<theme>/; each page declares
 # the real size of the picture it shows, read from the file.
 THEMES = ("dark", "light")
+STUDIO_IMAGES = "static/img/studio/"
 
 e = html.escape
 
@@ -89,6 +91,39 @@ THEME_ICON = (
     '<circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/>'
     '<path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>'
 )
+DOWNLOAD_ICON = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+    'width="19" height="19" aria-hidden="true">'
+    '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>'
+)
+
+# Each glyph has a drawing stroke and an accent for the operation or control point.
+MENU_STROKES = {
+    "library": ("M3 5h7l2 3h9v12H3z", "m8 15 3-3 3 3 3-3"),
+    "videos": ("M3 4h18v16H3z", "m10 8 6 4-6 4Z"),
+    "plan": ("M7 3h14v14H7zM3 7v14h14", "M11 8h6m-6 4h4"),
+    "ai": ("M10 4c0 6 3 9 9 9-6 0-9 3-9 9 0-6-3-9-9-9 6 0 9-3 9-9Z", "M19 2v6m-3-3h6"),
+    "disegnare": ("M3 19C10 19 9 5 20 5M3 19h6M14 5h6", "M2 17h4v4H2zM18 3h4v4h-4zM10 10h4v4h-4z"),
+    "modificare": ("M3 3h13v13H3z", "M21.5 15a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0Z"),
+    "testo-e-simboli": ("M3 8V4h14v4M10 4v15M6 19h8", "M17 11h5m-2.5 0v9M17 20h5"),
+    "immagini": ("M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6", "M18 8.5a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"),
+    "importare": ("M3 10V4h7l2 3h9v13H3v-6", "M2 13h12m-4-4 4 4-4 4"),
+    "scatole": ("M2.5 7 12 2l9.5 5v10L12 22l-9.5-5zM2.5 7l9.5 5 9.5-5M12 12v10", "M7 4.7l9.5 5v4"),
+    "nesting": ("M3 3h7v7H3zM3 13h7v8H3zM13 3h8v7h-8z", "M13 13h8v8h-8z"),
+    "lavorazione": ("M7 2v5l3 4h4l3-4V2M7 6h10M3 21h18", "M12 11v6m-5-3 2 2m8-2-2 2M8 19h8"),
+    "macchina": ("M3 4h18v16H3zM3 9h6m6 0h6M9 7h6v5H9z", "M12 12v4m-5 1h10"),
+    "project": ("M12 2 2 7l10 5 10-5zM2 12l10 5 10-5", "M2 17l10 5 10-5"),
+    "architecture": ("M12 8v4M5 16v-4h14v4M2 16h6v5H2zM16 16h6v5h-6z", "M9 3h6v5H9z"),
+}
+
+
+def menu_icon(key: str) -> str:
+    drawing, accent = MENU_STROKES[{"pagine": "plan", "assistente": "ai"}.get(key, key)]
+    return (
+        '<svg class="nav-icon" width="30" height="30" viewBox="0 0 24 24" '
+        'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" '
+        f'stroke-width="1.55" aria-hidden="true"><path d="{drawing}"/><path d="{accent}"/></svg>'
+    )
 
 
 def command_layout(areas: list[dict]) -> list:
@@ -108,7 +143,7 @@ def feature_id(group: dict, feature: dict) -> str:
 class Site:
     def __init__(self, lang: str) -> None:
         self.lang = lang
-        self.t = load(lang, "site")
+        self.t = {**load(lang, "site"), **load(lang, "studio")}
         self.technical, = (b for b in self.t["status"]["block"] if "architecture" in b)
         if len(self.technical["architecture"]["step"]) != 3:
             raise ValueError(f"{lang}: expected three rosette steps")
@@ -189,7 +224,7 @@ class Site:
         """Every page in reading order: home, the areas, the project, download.
         A visitor who keeps pressing the button at the foot of a page sees them all."""
         areas = [("features", index) for index in range(len(self.areas))]
-        return [("home", -1), *areas, ("status", -1), ("download", -1)]
+        return [("home", -1), ("videos", -1), ("library", -1), *areas, ("status", -1), ("download", -1)]
 
     def pager(self, here: str, key: str, area: int = -1) -> str:
         """The foot of a page: where it stands in the tour, the way on and the way back."""
@@ -227,52 +262,68 @@ class Site:
         """Top bar: one drop-down per menu, listing its areas and their groups."""
         t, current = self.t, ' aria-current="page"'
         items = []
+
+        def label(icon, title, hint):
+            return (menu_icon(icon) + f'<span>{e(title)}'
+                    f'<small aria-hidden="true">{e(hint)}</small></span>')
+
+        def dropdown(key, heading, on, content):
+            return (
+                f'<div class="menu {key}-menu"><button type="button" class="item{" on" if on else ""}" '
+                f'aria-expanded="false" aria-controls="nav-{key}">{heading}</button>'
+                f'<div class="panel" id="nav-{key}">{content}</div></div>'
+            )
+
+        def entry(icon, url, title, subtitle, selected=False):
+            return (
+                f'<a class="entry" href="{url}"{current if selected else ""}>'
+                f'{menu_icon(icon)}<strong>{e(title)}</strong><small>{e(subtitle)}</small></a>'
+            )
+
         for menu in t["menu"]:
             areas = [a for a in self.areas if a["menu"] == menu["key"]]
             on = any(a["slug"] == active for a in areas)
+            icon = menu["key"] if len(areas) == 1 else areas[0]["scene"]
+            heading = label(icon, menu["title"], menu["lead"])
             if len(areas) == 1:
                 slug = areas[0]["slug"]
                 items.append(
                     f'<a class="item" href="{self.link(here, "features", slug)}"'
-                    f'{current if on else ""}>{e(menu["title"])}</a>'
+                    f'{current if on else ""}>{heading}</a>'
                 )
                 continue
             columns = ""
             for a in areas:
                 url = self.link(here, "features", a["slug"])
                 groups = "".join(
-                    f'<li><a class="chip small" href="{url}#{g["id"]}">{e(g["title"])}</a></li>'
+                    f'<li><a href="{url}#{g["id"]}">{e(g["title"])}</a></li>'
                     for g in a["group"]
                 )
                 columns += (
-                    f'<div class="col"><a class="button entry" href="{url}"'
-                    f'{current if a["slug"] == active else ""}>'
-                    f'<strong>{e(a["title"])}</strong><small>{e(a["short"])}</small></a>'
-                    f'<ul class="groups">{groups}</ul></div>'
+                    '<div class="col">'
+                    + entry(a["scene"], url, a.get("nav_title", a["title"]), a["short"], a["slug"] == active)
+                    + f'<ul class="nav-links">{groups}</ul></div>'
                 )
-            items.append(
-                f'<div class="menu"><button type="button" class="item{" on" if on else ""}" '
-                f'aria-expanded="false">{e(menu["title"])}</button>'
-                f'<div class="panel"><p class="panel-lead"><span>{e(menu["lead"])}</span>'
-                f'<a class="chip small go" href="{self.link(here, "features")}">{e(t["nav"]["all"])}</a></p>'
-                f'<div class="cols">{columns}</div></div></div>'
-            )
+            items.append(dropdown(
+                menu["key"], heading, on,
+                f'<p class="panel-lead"><span>{e(menu["lead"])}</span>'
+                f'<a class="go" href="{self.link(here, "features")}">{e(t["nav"]["all"])}</a></p>'
+                f'<div class="cols">{columns}</div>'
+            ))
         project = self.link(here, "status")
-        on = active == "status"
-        items.append(
-            f'<div class="menu project-menu"><button type="button" class="item{" on" if on else ""}" '
-            f'aria-expanded="false">{e(t["nav"]["status"])}</button>'
-            f'<div class="panel"><div class="cols">'
-            f'<a class="button entry" href="{project}"{current if on else ""}>'
-            f'<strong>{e(t["nav"]["status_long"])}</strong><small>{e(t["status"]["short"])}</small></a>'
-            f'<a class="button entry" href="{project}#{e(self.technical["id"])}">'
-            f'<strong>{e(self.technical["title"])}</strong>'
-            f'<small>{e(self.technical["architecture"]["summary"])}</small></a></div></div></div>'
-        )
+        on = active in ("status", "library", "videos")
+        items.append(dropdown(
+            "project", label("project", t["nav"]["status"], t["workshop"]["menu_hint"]), on,
+            entry("project", project, t["nav"]["status_long"], t["status"]["short"], active == "status")
+            + entry("videos", self.link(here, "videos"), t["videos"]["title"], t["videos"]["short"], active == "videos")
+            + entry("library", self.link(here, "library"), t["library"]["title"], t["library"]["short"], active == "library")
+            + entry("architecture", project + "#" + e(self.technical["id"]),
+                    self.technical["title"], self.technical["architecture"]["summary"])
+        ))
         # On a wide screen Download is the button at the end of the bar.
         items.append(
             f'<a class="item narrow" href="{self.link(here, "download")}"'
-            f'{current if active == "download" else ""}>{e(t["nav"]["download"])}</a>'
+            f'{current if active == "download" else ""}>{DOWNLOAD_ICON}{e(t["nav"]["download"])}</a>'
         )
         return "".join(items)
 
@@ -291,12 +342,15 @@ class Site:
         ) + chip(t["nav"]["all"], self.link(here, "features"), active == "features", " go")
         project = (
             chip(t["nav"]["download"], self.link(here, "download"), active == "download")
+            + chip(t["videos"]["title"], self.link(here, "videos"), active == "videos")
+            + chip(t["library"]["title"], self.link(here, "library"), active == "library")
             + chip(t["nav"]["status_long"], self.link(here, "status"), active == "status")
             + chip(self.technical["title"], self.link(here, "status") + "#" + self.technical["id"])
             + chip(f["source"], release.REPO)
             + chip(f["issues"], release.REPO + "/issues")
+            + chip(f["channel"], "https://www.youtube.com/@SparklineStudioLaser")
         )
-        return f"""<footer class="foot">
+        return f"""<footer class="foot" id="site-links">
 <div class="foot-in">
 <div class="foot-brand">
 <a class="brand" href="{self.link(here, 'home')}"><img src="{self.root(here)}static/img/icon.png" width="26" height="26" alt="">{e(t['name'])}</a>
@@ -308,6 +362,23 @@ class Site:
 <h2>{e(f['language'])}</h2><ul>{languages}</ul></nav>
 </div>
 </footer>"""
+
+    def social_card(self, here: str) -> str:
+        """Localized artwork with a stable page URL and a versioned image URL."""
+        if not SITE_URL:
+            return ""
+        image = f"{STUDIO_IMAGES}share-{self.lang}.jpg"
+        width, height = jpeg_size(ROOT / image)
+        return (
+            f'<meta property="og:url" content="{SITE_URL}/{here}">\n'
+            f'<meta property="og:site_name" content="{e(self.t["name"])}">\n'
+            f'<meta property="og:image" content="{SITE_URL}/{stamped(image)}">\n'
+            f'<meta property="og:image:type" content="image/jpeg">\n'
+            f'<meta property="og:image:width" content="{width}">\n'
+            f'<meta property="og:image:height" content="{height}">\n'
+            f'<meta property="og:image:alt" content="{e(self.t["home"]["share_alt"])}">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n'
+        )
 
     def layout(
         self,
@@ -326,13 +397,9 @@ class Site:
         alternates, switch, named = self.languages(here, key, area)
         full_title = title if active == "home" else f"{title} · {t['name']}"
         tags = "".join(
-            f'<script src="{root}{stamped("static/" + name)}"></script>\n' for name in ("chrome.js", *scripts)
+            f'<script src="{root}{stamped("static/" + name)}"></script>\n' for name in ("chrome.js", "studio.js", *scripts)
         )
-        # A preview picture needs an absolute address: only with a public one.
-        card = (
-            f'<meta property="og:image" content="{SITE_URL}/static/img/screens/{self.lang}/light/main.jpg">\n'
-            if SITE_URL else ""
-        )
+        card = self.social_card(here) if active != "missing" else ""
         base = f'<base href="{SITE_URL}/">\n' if SITE_URL and active == "missing" else ""
         name = "404.html" if active == "missing" else here + "index.html"
         self.pages[name] = f"""<!doctype html>
@@ -348,22 +415,28 @@ class Site:
 {card}{alternates if active != "missing" else ""}<link rel="icon" href="{root}static/img/icon.png">
 {THEME}
 <link rel="stylesheet" href="{root}{stamped('static/style.css')}">
+<link rel="stylesheet" href="{root}{stamped('static/studio.css')}">
 </head>
 <body>
 <a class="skip" href="#main">{e(t['skip'])}</a>
 <header class="top">
 <a class="brand" href="{self.link(here, 'home')}"><img src="{root}static/img/icon.png" width="26" height="26" alt=""><span>{e(t['name'])}</span></a>
-<button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menubar">{e(t['nav']['open'])}</button>
+<button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menubar" aria-label="{e(t['nav']['open'])}" data-close="{e(t['nav']['close'])}"><span>{e(t['nav']['open'])}</span></button>
+<noscript><a class="burger" href="#site-links">{e(t['nav']['open'])}</a></noscript>
 <nav class="menubar" id="menubar" aria-label="{e(t['nav']['label'])}">{self.menubar(here, active)}</nav>
 <a class="theme find-link" href="{self.link(here, 'features')}#search" aria-label="{e(t['search']['label'])}" title="{e(t['search']['label'])}"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M12.5 12.5 18 18"/></svg></a>
 {switch}<button type="button" class="theme" id="theme" aria-label="{e(t['nav']['theme'])}" title="{e(t['nav']['theme'])}">{THEME_ICON}</button>
-<a class="button primary small wide-only" href="{self.link(here, 'download')}">{e(t['nav']['download'])}</a>
+<a class="button primary small wide-only" href="{self.link(here, 'download')}">{DOWNLOAD_ICON}{e(t['nav']['download'])}</a>
 </header>
-<main id="main">
+<main id="main"{' class="home"' if active == "home" else ""}>
 {body}
 </main>
 {self.footer(here, active, named)}
-<dialog class="lightbox" id="lightbox" aria-label="{e(t['features']['zoom'])}"><form method="dialog"><button class="close" aria-label="{e(t['nav']['close'])}">×</button></form><img alt=""></dialog>
+<dialog class="lightbox" id="lightbox" aria-label="{e(t['features']['zoom'])}">
+<form method="dialog">
+<button type="button" class="scale" aria-label="{e(t['features']['actual_size'])}" title="{e(t['features']['actual_size'])}" aria-pressed="false">1:1</button>
+<button class="close" aria-label="{e(t['nav']['close'])}">×</button>
+</form><div class="frame"><img alt=""></div></dialog>
 {data(strings) if strings else ''}
 {tags}</body>
 </html>
@@ -384,7 +457,7 @@ class Site:
                 )
                 # The button names its page for a screen reader; its hit area is the whole card.
                 cards += (
-                    f'<article class="card"><h3>{e(a["title"])}</h3>'
+                    f'<article class="card">{menu_icon(a["scene"])}<h3>{e(a["title"])}</h3>'
                     f'<p>{e(a["summary"])}</p><ul class="groups">{groups}</ul>'
                     f'<a class="button small go card-go" href="{url}" '
                     f'aria-label="{e(f["open"])}: {e(a["title"])}">{e(f["open"])}</a></article>'
@@ -449,6 +522,82 @@ class Site:
 {note}</div>
 {after}</section>"""
 
+    def opening(self, here: str, h: dict) -> str:
+        """Use the film artwork, with live text and a plain link to the localized film."""
+        image = self.root(here) + stamped(STUDIO_IMAGES + "laser.webp")
+        small = self.root(here) + stamped(STUDIO_IMAGES + "laser-small.webp")
+        return f"""<section class="hero">
+<picture class="hero-art">
+<source media="(max-width: 600px)" srcset="{small}">
+<img src="{image}" width="1672" height="941" fetchpriority="high" alt="{e(h['poster_alt'])}">
+</picture>
+<div class="hero-copy">
+<p class="layer">{e(h['tag'])}</p>
+<h1>{e(h['title'])} <span>{e(h['accent'])}</span></h1>
+<p class="lead">{e(h['lead'])}</p>
+<div class="actions">
+<a class="button primary" href="{self.link(here, 'download')}">
+{DOWNLOAD_ICON}{e(h['download'])}</a>
+<a class="button watch" href="{e(h['spot'])}" rel="noreferrer" title="YouTube">
+<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" width="20" height="20" aria-hidden="true">
+<circle cx="12" cy="12" r="9.5" fill="none"/><path d="M10 8l6 4-6 4Z"/></svg>
+{e(h['watch'])} <time datetime="PT1M37S">1:37</time></a>
+</div>
+<p class="fine">{e(h['under'])}</p>
+</div></section>"""
+
+    def sample(self, here: str, sample: dict) -> str:
+        """A single project in three states. Native radio buttons also work offline."""
+        choices, phases = "", ""
+        zoom = self.t["features"]
+        for item in sample["phase"]:
+            key = e(item["image"])
+            src = self.root(here) + stamped(STUDIO_IMAGES + key + ".webp")
+            link = self.link(here, "features", item["area"]) + "#" + item["group"]
+            checked = " checked" if key == "series" else ""
+            choices += (
+                f'<label><input type="radio" name="phase" id="pick-{key}" '
+                f'aria-controls="phase-{key}"{checked}><span>{e(item["label"])}</span></label>'
+            )
+            note = f'<figcaption>{e(sample["note"])}</figcaption>' if sample["note"] else ""
+            phases += f"""<div class="phase" id="phase-{key}">
+<h3>{e(item['label'])}</h3>
+<figure class="shot"><a href="{src}" title="{e(zoom['zoom'])}">
+<img src="{src}" width="1600" height="1000" loading="lazy" alt="{e(item['alt'])}">
+<span class="chip small zoom" aria-hidden="true">{e(zoom['zoom_short'])}</span></a>{note}</figure>
+<div class="phase-copy">
+<p>{e(item['text'])}</p>
+<a class="go feature-link" href="{e(link)}">{e(item['link'])}</a></div>
+</div>"""
+        return f"""<section class="sample" id="{e(sample['id'])}">
+<div class="sample-heading">
+<p class="layer">{e(sample['layer'])}</p>
+<h2>{e(sample['title'])}</h2>
+<p class="sample-story">{e(sample['story'])}</p>
+<fieldset aria-label="{e(sample['choose'])}">{choices}</fieldset>
+</div>
+<div class="phases" aria-live="polite">{phases}</div>
+<div class="sample-get">{showcase.project_links(self, here)}
+<a class="feature-link go" href="{self.link(here, 'videos')}">{e(self.t['workshop']['film'])}</a></div>
+</section>"""
+
+    def gallery(self, here: str, gallery: dict) -> str:
+        """Each material links to the group that explains the associated tool."""
+        sheet = self.root(here) + stamped(STUDIO_IMAGES + "materials.webp")
+        items = ""
+        for item in gallery["items"]:
+            link = self.link(here, "features", item["area"]) + "#" + item["group"]
+            items += (
+                f'<li><a href="{e(link)}"><span class="material material-{e(item["key"])}">'
+                f'<img src="{sheet}" width="1536" height="1024" alt="" loading="lazy"></span>'
+                f'<strong>{e(item["title"])}</strong><span class="feature-link go">{e(item["link"])}</span>'
+                f'</a></li>'
+            )
+        return f"""<section class="gallery">
+<p class="layer">{e(gallery['layer'])}</p>
+<h2>{e(gallery['title'])}</h2>
+<ul>{items}</ul><p class="fine">{e(gallery['note'])}</p></section>"""
+
     # -- pages ------------------------------------------------------------
 
     def home(self) -> None:
@@ -467,8 +616,9 @@ class Site:
             if s.get("controls"):
                 ranges = {"w": (60, 140, 5, 100), "d": (40, 110, 5, 70), "h": (20, 60, 5, 40), "n": (1, 3, 1, 2)}
                 parts.append('<form class="controls">' + "".join(
-                    f'<label><span>{e(h["controls"][key])} <output id="o-{key}"></output></span>'
-                    f'<input type="range" id="i-{key}" min="{lo}" max="{hi}" step="{by}" value="{value}"></label>'
+                    f'<div><label for="i-{key}">{e(h["controls"][key])}</label>'
+                    f'<output for="i-{key}" id="o-{key}"></output>'
+                    f'<input type="range" id="i-{key}" min="{lo}" max="{hi}" step="{by}" value="{value}"></div>'
                     for key, (lo, hi, by, value) in ranges.items()
                 ) + '</form><p class="readout" id="summary"></p>')
             parts += [
@@ -491,45 +641,48 @@ class Site:
         steps = "".join(step(i, s, i == total) for i, s in enumerate(h["step"], 1))
         # One button per step beside the stage: where the story is, and a way to jump.
         stepper = "".join(
-            f'<a class="chip small" href="#s{i}"><b>{i}</b><span>{e(s["label"])}</span></a>'
+            f'<a class="chip small" href="#s{i}" aria-label="{i} · {e(s["label"])}">'
+            f'<b>{i}</b><span>{e(s["label"])}</span></a>'
             for i, s in enumerate(h["step"], 1)
         )
-        facts = "".join(
-            f'<div><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p></div>' for x in h["fact"]
-        )
+        w = t["workshop"]
+        areas = [w["overview"], *[x["label"] for x in h["highlight"]]]
+        controls = showcase.options(areas, h["workspace"], "tour-choices")
         highlights = ""
-        for index, x in enumerate(h["highlight"]):
+        for x in h["highlight"]:
             points = "".join(f"<li>{e(point)}</li>" for point in x["points"])
             highlights += (
-                f'<section class="after highlight{" flip" if index % 2 else ""}"><div class="highlight-text">'
-                f'<p class="layer">{e(x["label"])}</p><h2>{e(x["title"])}</h2>'
-                f'<p class="lead">{e(x["text"])}</p><ul class="ticks">{points}</ul>'
-                f'<p class="actions"><a class="button go" href="{self.link(here, "features", x["area"])}">'
-                f'{e(x["link"])}</a></p>'
-                f'</div>{self.shot(here, x["image"], x["alt"])}</section>\n'
+                f'<section class="highlight"><div class="highlight-text">'
+                f'<h3>{e(x["title"])}</h3><p>{e(x["text"])}</p><ul class="ticks">{points}</ul>'
+                f'<a class="feature-link go" href="{self.link(here, "features", x["area"])}">'
+                f'{e(x["link"])}</a></div>{self.shot(here, x["image"], x["alt"])}</section>\n'
             )
-        principles = "".join(
-            f'<article class="feature"><h3>{e(p["title"])}</h3><p>{e(p["text"])}</p></article>'
-            for p in h["principle"]
-        )
         faq = "".join(
             f'<details><summary>{e(x["q"])}</summary><p>{e(x["a"])}</p></details>' for x in h["faq"]
         )
         o = h["open"]
-        opened = "".join(
-            f'<article class="feature"><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p></article>'
-            for x in o["item"]
-        )
-        body = f"""<section class="hero">
-<p class="tag">{e(h['tag'])}</p>
-<div class="engrave" id="engrave"><h1>{e(h['title'])}</h1><span class="scan" aria-hidden="true"></span></div>
-<p class="lead">{e(h['lead'])}</p>
-{self.buttons(here, h['actions'])}
-<p class="fine">{e(h['under'])}</p>
-{self.shot(here, h['image'], h['image_alt'], eager=True)}
+        inlay = self.root(here) + stamped(STUDIO_IMAGES + "inlay.webp")
+        body = f"""{self.opening(here, h)}
+<div class="home-content">
+{self.sample(here, h['sample'])}
+<div class="material-strip">
+{self.gallery(here, h['gallery'])}
+<a class="feature-link go" href="{self.link(here, 'library')}">{e(w['gallery'])}</a></div>
+<section class="tool-tour" id="{e(h['areas_id'])}">
+<div class="tour-heading"><h2>{e(h['workspace'])}</h2>
+<a class="feature-link go" href="{self.link(here,'features')}">{e(w['contents'])}</a></div>
+{controls}
+<div class="tour-pages">
+<section class="highlight workspace">
+<div class="highlight-text"><h3>{e(h['workspace_title'])}</h3>
+<p>{e(h['workspace_lead'])}</p>
+<a class="feature-link go" href="{self.link(here,'download')}#demo">{e(h['actions'][0]['label'])}</a>
+</div>{self.shot(here, h['image'], h['image_alt'])}</section>
+{highlights}</div>
 </section>
-<section class="facts">{facts}</section>
-<div class="story" id="{e(h['story_id'])}">
+<details class="walk" id="{e(h['story_id'])}">
+<summary>{menu_icon('scatole')}<span>{e(w['tour'])}<small>{e(h['story_lead'])}</small></span></summary>
+<div class="story">
 <div class="stage-col"><div class="stage-sticky">
 <div class="stage-head"><p class="caption" id="caption" aria-hidden="true"></p>
 <nav class="stepper" id="stepper" aria-label="{e(h['steps_label'])}">{stepper}</nav></div>
@@ -545,36 +698,21 @@ class Site:
 {steps}
 </div>
 </div>
-{highlights}<section class="after" id="{e(h['areas_id'])}">
-<p class="layer">{e(h['areas_layer'])}</p>
-<h2>{e(h['areas_title'])}</h2>
-<p class="lead wide">{e(h['areas_lead'])}</p>
-{self.overview(here)}
-</section>
-<section class="after">
-<p class="layer">{e(h['principles_layer'])}</p>
-<h2>{e(h['principles_title'])}</h2>
-<div class="features">{principles}</div>
-</section>
-<section class="after open">
-<p class="layer">{e(o['layer'])}</p>
-<h2>{e(o['title'])}</h2>
-<p class="lead wide">{e(o['lead'])}</p>
-<div class="features">{opened}</div>
-{self.buttons(here, o['actions'])}
-</section>
-<section class="after faq">
-<p class="layer">{e(h['faq_layer'])}</p>
-<h2>{e(h['faq_title'])}</h2>
-{faq}
-</section>
-<section class="after closing">
+</details>
+<section class="after faq" id="faq">
+<div><p class="layer">{e(h['faq_layer'])}</p><h2>{e(h['faq_title'])}</h2></div>
+<div>{faq}</div></section>
+<section class="participate"><div><p class="layer">{e(o['layer'])}</p><h2>{e(w['join'])}</h2></div>
+<div><p>{e(w['ask'])}</p>{self.buttons(here, o['actions'], main=False)}</div></section>
+<section class="closing">
+<div>
 <h2>{e(h['closing_title'])}</h2>
 <p class="lead wide">{e(h['closing_text'])}</p>
 {self.buttons(here, h['closing_actions'])}
+</div><img src="{inlay}" loading="lazy" width="1104" height="622" alt="">
 </section>
-{self.pager(here, "home")}"""
-        title = f"{t['name']} — {h['title']}"
+{self.pager(here, "home")}</div>"""
+        title = f"{t['name']} — {h['title']} {h['accent']}"
         self.layout(here, title, h["description"], body, "home", ("story.js",), h["strings"])
 
     def directory(self, here: str) -> str:
@@ -711,34 +849,29 @@ class Site:
         f = t["features"]
         menu = next(m for m in t["menu"] if m["key"] == a["menu"])
 
-        def row(x: dict, cards: bool, fragment: str) -> str:
-            """One function: its name, with the key that calls it, what it is
-            for, how it is used and what can be changed afterwards. In a group
-            of cards the picture comes first; in a list it follows the text."""
+        def row(x: dict, fragment: str) -> str:
             key = f' <kbd>{e(x["keys"])}</kbd>' if x.get("keys") else ""
             use = "".join(
                 f"<dt>{e(f[label])}</dt><dd>{e(x[label])}</dd>" for label in ("how", "after") if x.get(label)
             )
-            words = (
-                f"<strong>{e(x['name'])}{key}</strong><span>{e(x['text'])}</span>"
-                + (f'<dl class="use">{use}</dl>' if use else "")
-            )
             picture = self.shot(here, x["image"], x["alt"], small=True) if x.get("image") else ""
-            content = picture + words if cards else words + picture
-            return f'<li tabindex="-1" id="{fragment}">{content}</li>'
+            notes = f'<dl class="use">{use}</dl>' if use else ""
+            return (f'<li><details id="{fragment}"><summary><strong>{e(x["name"])}{key}</strong></summary>'
+                    f'<div><p>{e(x["text"])}</p>{notes}{picture}</div></details></li>')
 
         sections = ""
         for g in a["group"]:
-            # A group of cards shows its functions two to a row, picture first.
-            cards = bool(g.get("cards"))
-            rows = "".join(row(x, cards, feature_id(g, x)) for x in g["features"])
+            rows = "".join(row(x, feature_id(g, x)) for x in g["features"])
+            w = t["workshop"]
+            toggle = (f'<button type="button" class="expand" hidden data-close="{e(w["hide"])}">'
+                      f'{e(w["show"])}</button>') if len(g["features"]) > 1 else ""
             picture = self.shot(here, g["image"], g["alt"], g["alt"]) if g.get("image") else ""
             if g.get("film"):
                 picture = self.film(here, g["film"], g["alt"])
             sections += (
                 f'<section class="group" id="{g["id"]}">'
                 f'<h2>{e(g["title"])}</h2><p class="lead wide">{e(g["text"])}</p>'
-                f'{picture}<ul class="specs{" cards" if cards else ""}">{rows}</ul></section>\n'
+                f'{picture}{toggle}<ul class="specs manual">{rows}</ul></section>\n'
             )
         toc = "".join(f'<a class="chip" href="#{g["id"]}">{e(g["title"])}</a>' for g in a["group"])
         # The index of the page stays in view under the top bar; chrome.js marks
@@ -753,13 +886,17 @@ class Site:
         )
         scene = (
             f'<figure class="sheet" data-scene="{a["scene"]}" role="img" '
-            f'aria-label="{e(f["scene_label"])}: {e(a["title"])}" title="{e(f["scene_replay"])}">'
+            f'aria-label="{e(f["scene_label"])}: {e(a["title"])}" data-replay="{e(t["workshop"]["replay"])}">'
             f'<figcaption class="fine">{e(f["scene_fine"])}</figcaption></figure>\n'
         )
 
+        interactive = showcase.play(a["scene"], t["play"])
+        if interactive:
+            scene = interactive
         body = f"""{self.head(a['title'], a['summary'], before, plain=False, after=scene)}
 {local}{sections}{self.pager(here, "features", index)}"""
-        self.layout(here, a["title"], a["summary"], body, a["slug"], ("scenes.js",), t["scenes"], area=index)
+        self.layout(here, a["title"], a["summary"], body, a["slug"],
+                    () if interactive else ("scenes.js",), None if interactive else t["scenes"], area=index)
 
     def simple(self, key: str) -> None:
         """A text page: heading, lead, then titled blocks of paragraphs, rows,
@@ -768,6 +905,8 @@ class Site:
         p = t[key]
         blocks = []
         for block in p["block"]:
+            if key == "download" and (block in p["block"][:2] or "row" in block):
+                continue
             if "architecture" in block:
                 blocks.append(self.architecture(here))
                 continue
@@ -806,11 +945,7 @@ class Site:
                 f'<div class="more">{toc}</div></nav>\n'
             )
         lead = p["lead"].replace("{revision}", REVISION)
-        note = self.buttons(here, p["actions"]) if "actions" in p else ""
-        if "under" in p:
-            note += f'<p class="fine">{e(p["under"].replace("{revision}", REVISION))}</p>'
-        if key == "download":
-            blocks.insert(2, self.demo(here))
+        note = ""
         if key in ("download", "status"):
             source = t["sources"]
             if release.SOURCE in release.DIGESTS:
@@ -827,7 +962,17 @@ class Site:
                     {"label": "Ed25519", "href": release.BASE + "SHA256SUMS.sig"},
                 ], main=False)
         prose = "prose project" if key == "status" else "prose"
-        body = f"""{self.head(p['title'], lead, note=note)}
+        if key == "download":
+            image = self.root(here) + stamped(STUDIO_IMAGES + "laser.webp")
+            head = showcase.download(self, here, REVISION, DOWNLOAD_ICON, note, image)
+            blocks.insert(0, self.demo(here))
+        else:
+            image = self.root(here) + stamped(STUDIO_IMAGES + "inlay.webp")
+            head, background = showcase.workshop(self, here, image)
+            blocks.insert(1, background + note)
+            w = t["workshop"]
+            blocks.insert(-2, f'<div class="join"><h2>{e(w["join"])}</h2><p>{e(w["ask"])}</p></div>')
+        body = f"""{head}
 {local}<div class="{prose}">{''.join(blocks)}</div>
 {self.pager(here, key)}"""
         self.layout(here, p["title"], lead, body, key)
@@ -840,6 +985,9 @@ class Site:
 
     def build(self) -> dict[str, str]:
         self.home()
+        showcase.library(self)
+        cover = self.root(self.path("videos")) + stamped(STUDIO_IMAGES + f"share-{self.lang}.jpg")
+        showcase.videos(self, cover)
         self.features()
         for index in range(len(self.areas)):
             self.area(index)
@@ -880,6 +1028,8 @@ def build() -> int:
         shutil.rmtree(OUT)
     shutil.copytree(ROOT / "static", OUT / "static")
     (OUT / ".nojekyll").write_text("", "utf-8")
+    # tools/pages.sh replaces the entire published tree, including the Pages domain.
+    (OUT / "CNAME").write_text(release.SITE_DOMAIN + "\n", "utf-8")
     pages: dict[str, str] = {}
     sites = [Site(lang) for lang in LANGS]
     problems = []

@@ -8,6 +8,8 @@ skip = "Vai al contenuto"
 available = "Sorgenti della revisione {revision}"
 
 [paths]
+library = "progetti"
+videos = "video"
 features = "funzioni"
 download = "download"
 status = "progetto"
@@ -62,20 +64,29 @@ lead = "Facoltativo, con il servizio che scegli"
 line = "Programma gratuito per il disegno e il taglio laser. Licenza AGPL-3.0-only."
 project = "Progetto"
 source = "GitHub"
+channel = "YouTube"
 issues = "Segnalazioni"
 language = "Lingua"
 revision = "Revisione {revision}"
 
 [home]
-description = "Disegno, scatole, nesting e anteprima per laser GRBL. Scarica la beta gratuita di SparkLine Studio per macOS, Windows o Linux."
-tag = "Beta gratuita · macOS, Windows e Linux"
-title = "Dal disegno al taglio laser, in un solo programma."
-lead = "SparkLine Studio è un’applicazione desktop per chi lavora con un laser a controller GRBL. Disegni, generi scatole dalle misure, disponi i pezzi sul foglio, controlli l’anteprima e mandi il lavoro alla macchina senza cambiare programma."
-under = "Gratuito, licenza AGPL-3.0-only · in italiano e in inglese"
+description = "SparkLine Studio è il software gratuito e open source per disegnare, incidere e tagliare con un laser GRBL. Disponibile per macOS, Windows e Linux."
+tag = "Gratuito e open source"
+title = "Dal disegno"
+accent = "al pezzo."
+lead = "Disegna, disponi i pezzi e controlla il tuo laser GRBL in un solo programma."
+under = "macOS, Windows e Linux"
+download = "Scarica la beta"
+watch = "Guarda lo spot"
+spot = "https://youtu.be/_BTjrfQ1Dh8"
+poster_alt = "Un laser incide il cartellino in legno della camera 07 accanto al disegno del numero 08."
+share_alt = "SparkLine Studio. Dalla foto al laser. Software gratuito e open source. Il cartellino in legno della camera 07."
+workspace = "Dentro SparkLine Studio"
+workspace_title = "Tutto il lavoro in una finestra"
+workspace_lead = "A sinistra trovi gli strumenti per disegnare. A destra imposti i livelli di incisione e taglio e controlli la macchina. Puoi provare il lavoro anche senza collegare il laser."
 actions = [
-  { label = "Scarica", href = "@download" },
-  { label = "Guarda come si lavora", href = "#lavoro" },
   { label = "Prova il simulatore", href = "@download#demo" },
+  { label = "Segui un lavoro", href = "#lavoro" },
 ]
 image = "main"
 image_alt = "La finestra di SparkLine Studio: strumenti di disegno a sinistra, la pagina con un foglio di pezzi al centro, livelli di lavorazione e pannello della macchina a destra"
@@ -84,7 +95,7 @@ story_id = "lavoro"
 story_layer = "Come si lavora"
 story_title = "Un lavoro dall’inizio alla fine"
 story_lead = "Una scatola a incastri, una targhetta e un sottobicchiere, seguiti dal disegno ai pezzi montati."
-fine = "È un’illustrazione interattiva disegnata per questa pagina, non una registrazione del programma. Le schermate vere sono qui sopra e più sotto."
+fine = "Illustrazione interattiva. Scorri per seguire i passaggi e modifica le misure della scatola."
 stage_label = "Una scatola a incastri, una targhetta e un sottobicchiere vengono disegnati, disposti sul foglio, incisi, tagliati dal laser e montati"
 steps_label = "I passi della storia"
 step_label = "Passo {n} di {total}"
@@ -94,7 +105,7 @@ controls = { w = "Larghezza", d = "Profondità", h = "Altezza", n = "Scomparti" 
 areas_id = "funzioni"
 areas_layer = "Funzioni"
 areas_title = "Tutto il programma, area per area"
-areas_lead = "Dieci aree, ognuna con la sua pagina: che cosa fa ogni strumento, con le schermate del programma."
+areas_lead = "Esplora gli strumenti di ogni area con le schermate del programma."
 
 principles_layer = "Come è fatto"
 principles_title = "Tre scelte di progetto"
@@ -108,7 +119,53 @@ closing_actions = [
   { label = "Scarica SparkLine Studio", href = "@download" },
 ]
 
-# Five facts under the opening screenshot.
+[home.sample]
+id = "cartellini"
+layer = "Il progetto dello spot"
+title = "Comincia dalla camera 07."
+story = "Marco parte da una foto e dalle misure del cartellino. Guarda come un solo disegno diventa la serie da 01 a 30."
+choose = "Fase del lavoro"
+note = ""
+
+[[home.sample.phase]]
+image = "setup"
+label = "Imposta"
+text = "Seleziona il disegno da 74 × 176 mm e il numero della camera. Parti da 1 e imposta 30 copie con due cifre."
+alt = "In Testo in serie la numerazione parte da 1, con 30 valori a due cifre. A destra compare il cartellino 01."
+link = "Imposta la numerazione"
+area = "testo-e-simboli"
+group = "serie"
+
+[[home.sample.phase]]
+image = "series"
+label = "Numera"
+text = "Il testo in serie genera i numeri da 01 a 30. La luna, la scritta e il foro restano nella stessa posizione su ogni cartellino."
+alt = "Trenta cartellini Non disturbare numerati da 01 a 30 su tre righe nel foglio di SparkLine Studio."
+link = "Scopri il testo in serie"
+area = "testo-e-simboli"
+group = "serie"
+
+[[home.sample.phase]]
+image = "nesting"
+label = "Disponi"
+text = "Il nesting accosta i cartellini e libera spazio sul foglio. Con i tagli condivisi il laser percorre i lati in comune una volta per passata."
+alt = "I trenta cartellini disposti in tre file compatte con i lati a contatto e una parte del foglio libera."
+link = "Esplora i tagli condivisi"
+area = "nesting"
+group = "tagli-condivisi"
+
+[home.gallery]
+layer = "Materiali e progetti"
+title = "Cosa vuoi realizzare?"
+note = "Esempi illustrativi. La scelta del materiale e della lavorazione dipende dal tuo laser."
+items = [
+  { key = "wood", title = "Scatola in legno", link = "Incastri e divisori", area = "scatole", group = "scomparti" },
+  { key = "paper", title = "Confezione in cartoncino", link = "Tagli e pieghe", area = "scatole", group = "cartoni" },
+  { key = "acrylic", title = "Targa in acrilico", link = "Vettorizza un’immagine", area = "immagini", group = "vettorizzare" },
+  { key = "metal", title = "Alluminio anodizzato", link = "Livelli di incisione", area = "lavorazione", group = "livelli" },
+]
+
+# Five facts under the workspace screenshot.
 [[home.fact]]
 title = "Un programma solo"
 text = "Disegno vettoriale, scatole generate dalle misure, disposizione dei pezzi sul foglio (nesting), anteprima e controllo della macchina nella stessa finestra."
@@ -248,15 +305,15 @@ link = "Tutto su scatole e cartoni"
 
 [[home.highlight]]
 label = "Anteprima"
-title = "Il lavoro si guarda prima che parta"
-text = "Percorso del laser, spostamenti a vuoto e tempo stimato per livello, da riprodurre avanti e indietro alla velocità che vuoi."
+title = "Controlla il percorso del laser"
+text = "Segui il percorso del cartellino 07. Disattiva Spostamenti per vedere solo le linee di lavoro. Riattivali per controllare i tragitti a laser spento."
 points = [
   "Lo stesso percorso viene esportato in G-code o eseguito",
   "I fori si tagliano prima del contorno che li contiene",
   "Colori per livello, oppure tonalità secondo la potenza",
 ]
-image = "preview"
-alt = "L’Anteprima: percorso del laser, spostamenti a vuoto, tempi per livello e barra di riproduzione"
+image = "preview-room"
+alt = "Anteprima del cartellino 07 con il foro, l’incisione e i tempi per livello. Gli spostamenti a laser spento sono nascosti."
 area = "lavorazione"
 link = "Tutto sulla lavorazione"
 
@@ -337,14 +394,15 @@ text = "Oggi parla con i controller GRBL ed è usato ogni giorno su una Creality
 
 [features]
 title = "Funzioni"
-lead = "Che cosa fa SparkLine Studio, in undici aree. Ogni area ha la sua pagina, con le schermate del programma."
+lead = "Cerca un comando o scegli il lavoro che vuoi fare. Trovi esempi e schermate per ciascuna delle undici aree."
 description = "Le funzioni di SparkLine Studio in undici aree. Job e pagine, disegno, modifica, testo, immagini, file, scatole, nesting, lavorazione, macchina e assistente AI."
 open = "Apri la pagina"
 toc = "In questa pagina"
 zoom = "Ingrandisci la schermata"
 zoom_short = "Ingrandisci"
+actual_size = "Dimensione reale"
 scene_label = "Illustrazione animata"
-scene_fine = "Illustrazione, non una schermata del programma."
+scene_fine = "Illustrazione della funzione"
 scene_replay = "Clicca per rivedere l’animazione"
 # Labels inside a function of an area page: its `how` and its `after`.
 how = "Come si usa"
@@ -443,7 +501,7 @@ text = "Mac con processore Intel, macOS 11 o successivo: un’immagine .dmg a pa
 
 [[download.block.row]]
 name = "Windows"
-text = "Windows x64. Setup installa per il tuo utente. Per la versione portatile estrai tutto lo ZIP Portable. Manca Authenticode e SmartScreen può mostrare un avviso. Installazione e rimozione sono da confermare."
+text = "Windows x64. Setup installa per il tuo utente. Per la versione portatile estrai tutto lo ZIP Portable. Manca Authenticode e SmartScreen può mostrare un avviso. Abbiamo controllato il contenuto dei pacchetti per estrazione. Installazione e disinstallazione non sono state provate su Windows."
 
 [[download.block.row]]
 name = "Linux"
@@ -550,7 +608,7 @@ text = "Mac con Apple Silicon, macOS 11 o successivo: è il sistema su cui il pr
 
 [[status.block.row]]
 name = "Windows"
-text = "Setup e ZIP per Windows x64 verificati mediante estrazione. Prove native ancora aperte."
+text = "Abbiamo estratto e verificato i file di Setup e ZIP per Windows x64. La verifica non comprende l’avvio su Windows."
 
 [[status.block.row]]
 name = "Linux"
@@ -610,11 +668,11 @@ links = [{ label = "Segnalazioni su GitHub", href = "@issues" }, { label = "Guid
 
 [[status.block.row]]
 name = "Provare altre macchine"
-text = "È l’aiuto che serve di più, e nessun agente può darlo al posto tuo. Oggi il programma è usato ogni giorno su una Creality Falcon2 Pro; i profili per GRBL 1.1, grblHAL e FluidNC sono verificati su simulatori e su trascrizioni del firmware. Se hai un altro laser, comincia dal giro di contorno e apri una segnalazione con modello, firmware e com’è andata."
+text = "Usiamo SparkLine ogni giorno su una Creality Falcon2 Pro. Le prove dei profili GRBL 1.1, grblHAL e FluidNC comprendono simulatori e trascrizioni del firmware. Se hai un altro laser, raccontaci come è andato il giro di contorno indicando modello e firmware."
 
 [[status.block.row]]
 name = "Nuove funzioni"
-text = "Ti manca qualcosa nel disegno, nella preparazione o nei generatori? Proponila con una segnalazione, oppure realizzala: con il tuo agente AI o a mano."
+text = "Racconta quale oggetto stavi preparando e in quale punto ti sei fermato. Una foto o un piccolo disegno di esempio aiutano a capire cosa manca."
 
 [[status.block.row]]
 name = "Altri controller"
@@ -625,8 +683,12 @@ name = "Windows e Linux"
 text = "I pacchetti per Windows e Linux non sono ancora stati provati su macchine vere. Usare il programma lì e raccontare com’è andata è già un contributo."
 
 [[status.block.row]]
+name = "Traduzioni"
+text = "Indica la lingua, la finestra e il testo che cambieresti. Allega la proposta e, se possibile, una schermata senza dati personali."
+
+[[status.block.row]]
 name = "Come si lavora"
-text = "Ogni modifica parte da un problema descritto, aggiorna il contratto del comportamento che tocca e arriva con le sue prove. Le prove su una macchina fisica le fa sempre una persona."
+text = "Se proponi una modifica al codice, descrivi il problema, aggiorna la documentazione del comportamento e includi le prove. Solo una persona può verificare il risultato su una macchina fisica."
 
 [[status.block]]
 id = "segnalazioni"

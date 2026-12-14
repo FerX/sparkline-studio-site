@@ -2,10 +2,12 @@
 
 [English](README.md) · Italiano
 
-**Il sito è online: <https://ferx.github.io/sparkline-studio-site/>**
+**[Sito di SparkLine Studio](https://sparkline.studio/)**
 
 Sorgenti del sito che presenta SparkLine Studio. Il sito è statico e si
 genera in locale con Python 3.11 o successivo, senza altre dipendenze.
+
+[Piano e verifiche del restyling «Dal disegno al pezzo»](PIANO-SITO.md)
 
 ## Sorgenti
 
@@ -34,58 +36,51 @@ Download; pagina; piè di pagina con le aree, il progetto e la revisione
 dell’applicazione. Il tema è scuro; il pulsante in alto a destra passa a
 quello chiaro e la scelta resta memorizzata nel browser.
 
-- Il sito **si sfoglia**: ogni pagina è una pagina unica da scorrere, con in
-  fondo l’invito alla successiva («Continua», con il nome e il contenuto
-  della pagina) e il ritorno alla precedente («Indietro»), più il punto in
-  cui ci si trova («Pagina 3 di 14»). L’ordine è: home, Job e pagine, le
-  dieci aree di funzioni nell’ordine dei menu, Il progetto, Download. Chi
-  parte dalla home e preme sempre «Continua» vede tutto; chi cerca una cosa
-  precisa la sceglie dai menu. L’ordine è la funzione `tour()` di
-  `build.py`.
-- I **menu in alto** seguono il lavoro: Job e pagine, Disegna, Genera,
-  Taglia, Assistente AI. Ogni voce della barra è un pulsante; quello della pagina in vista ha
-  una riga arancione sotto. Ogni tendina elenca le aree del menu, ciascuna
-  con un pulsante (nome e contenuto) e un pulsante piccolo per gruppo. Sotto
-  i 1100 pixel la barra non contiene più i suoi pulsanti: passano in un
-  elenco unico dietro il pulsante «Menu», con Download in evidenza.
-- La **home** si apre con che cos’è il programma, per quali macchine, il
-  pulsante Scarica e la schermata vera della finestra principale. Seguono
-  cinque fatti, la storia di un lavoro in cinque passi su un palco fisso
-  (un’illustrazione interattiva, dichiarata come tale), cinque punti di
-  forza ciascuno con la sua schermata (il primo è Job e pagine), il quadro
-  delle aree, tre scelte di progetto, le domande frequenti e l’invito
-  finale a scaricare.
-- **Job e pagine** è la prima pagina dopo la home: spiega com’è fatto un
-  progetto (più Job, ciascuno con i suoi livelli, le sue note e le sue
-  pagine) con la vista d’insieme vera di un progetto di tre Job.
-- Ogni **pagina di area** ha titolo, sommario e una piccola illustrazione
-  animata, che gira una volta e si rivede con un clic. L’indice dei gruppi
-  è una barra che resta sotto quella in alto mentre si legge e segna il
-  gruppo in vista; su telefono scorre di lato. Ogni gruppo ha titolo, una
-  frase, la schermata a tutta larghezza con la sua didascalia (dove c’è) e
-  l’elenco delle funzioni.
+- Il percorso di lettura comprende 16 tappe. Dalla home passa ai Video,
+  alla Galleria progetti, alle undici aree, alla storia del progetto e al
+  Download. La pagina generale delle funzioni raccoglie la ricerca e
+  l’indice dei comandi. L’ordine è in `tour()` di `build.py`.
+- Nella **barra in alto** Job e pagine e Assistente AI portano direttamente
+  alle rispettive pagine. Disegna, Genera, Taglia e Progetto aprono tendine
+  con icone, titoli brevi e collegamenti. Passare il mouse mostra la tendina,
+  un clic la tiene aperta. Si può usare anche Invio o Spazio, poi Tab per
+  passare ai collegamenti ed Esc per chiudere. Sulle pagine di area è
+  evidenziato anche il gruppo in vista. Fino a 1100 pixel il pulsante
+  «Menu» apre un elenco a sezioni con gli stessi collegamenti ai gruppi e
+  il download. Su telefono il pulsante ha l’icona a tre linee.
+- La **home** si apre sul cartellino 07 dello spot. Si può scaricare
+  il programma o guardare il film nella lingua scelta. I tre passaggi del
+  progetto mostrano come impostare, numerare e disporre trenta cartellini.
+  Puoi scaricare il cartellino 07 o la serie da 01 a 30. Seguono esempi per
+  materiale, una panoramica a scelta delle funzioni, un percorso interattivo
+  espandibile, le domande frequenti e un invito a contribuire.
+- **Video** ospita il collegamento allo spot nella lingua corrente, una
+  copertina locale, i disegni da scaricare e la registrazione dell’assistente.
+  La pagina non carica il player di YouTube. Non inserire collegamenti a
+  filmati destinati a rimanere riservati.
+- **Galleria progetti** mostra il contenuto vettoriale dei file scaricabili
+  e conduce alla funzione associata a ogni disegno.
+- **Job e pagine** spiega come organizzare il progetto con livelli, note e
+  pagine separate per lavoro.
+- Ogni **pagina di area** ha un indice dei gruppi che resta sotto la barra
+  in alto. Le dimostrazioni sono locali. I comandi si aprono singolarmente,
+  tutti insieme nel gruppo o direttamente tramite un indirizzo con frammento.
 - Accanto al palco della **storia** della home c’è un pulsante per passo:
   segna il passo in corso e ci porta con un clic.
-- Un clic su una **schermata** la ingrandisce nella pagina; Esc o un altro
-  clic la chiudono. Un pulsantino «Ingrandisci» nell’angolo lo dice.
-- Le **domande frequenti** sono pulsanti larghi quanto la colonna: «+» apre
-  la risposta, «−» la chiude. I comandi della pagina Download hanno il
-  pulsante «Copia»; se il browser rifiuta la copia restano selezionati.
-- **Download** porta ai rilasci del repository e spiega pacchetto per
-  sistema, simulatore, collegamento del laser e disponibilità dei sorgenti.
-  **Il progetto** comprende «Architettura e test», sistemi, macchine,
-  formati, rete e riservatezza, licenza e segnalazioni. Il menu Progetto
-  offre anche un collegamento diretto alla sezione tecnica. I tre passi
-  del rosone devono funzionare da tastiera e senza JavaScript. L’esempio
-  scaricabile è lo stesso della pagina Download nella lingua scelta.
-- **Ogni collegamento è un pulsante**, mai una parola sottolineata, anche
-  nei menu in alto e nel piè di pagina: quello grande porta a una pagina o
-  avvia un’azione, quello piccolo porta a un punto della pagina o a una
-  pagina di un elenco. La freccia dice dove si va: avanti (→), indietro
-  (←), più giù nella stessa pagina (↓), fuori dal sito (↗). Il pulsante
-  della pagina o del punto in cui ci si trova è arancione. Fa eccezione
-  solo il marchio con il nome del programma, che porta alla home. Sotto un
-  dito i pulsanti piccoli diventano più alti.
+- Il pulsante «Ingrandisci» apre la **schermata** nella pagina. Il comando
+  `1:1` permette di leggere i dettagli e scorrere l’immagine anche sul
+  telefono. Esc richiude la vista.
+- Le **domande frequenti** si aprono con un clic o da tastiera.
+- **Download** raggruppa i pacchetti per piattaforma. La pagina può
+  suggerire il sistema del computer e lascia all’utente la scelta
+  dell’architettura quando ci sono più alternative. Senza JavaScript tutti
+  i collegamenti sono disponibili. Le istruzioni per la prima prova si
+  trovano accanto al cartellino e nella sezione del rosone.
+- **Il progetto** presenta le origini di SparkLine, architettura e prove,
+  sistemi, macchine, formati, riservatezza, licenza e come contribuire.
+  Il rosone è lo stesso della pagina Download nella lingua scelta.
+- I collegamenti principali sono pulsanti. Nel piè di pagina sono testuali
+  e raggruppati per argomento. Le frecce indicano destinazione o download.
 - Fogli di stile, script e schermate sono richiamati con un contrassegno
   del loro contenuto (`style.css?v=…`): quando un file cambia il browser lo
   riscarica, senza mostrare la versione vecchia tenuta in memoria.
@@ -109,8 +104,11 @@ repository prima di scriverla. I termini fissi sono elencati in testa a
 
 | Cosa | Dove |
 | --- | --- |
-| Menu in alto | `[[menu]]` in `content/<lingua>/site.toml`, e `menu` di ogni area |
+| Menu in alto | `[[menu]]` in `content/<lingua>/site.toml`, `menu` e, dove serve, `nav_title` di ogni area in `areas.toml` |
+| Icone dei menu | `MENU_STROKES` in `build.py`, indicizzate dalla scena o dalla voce di navigazione |
 | Apertura della home, pulsanti, fatti | `[home]` e `[[home.fact]]` in `content/<lingua>/site.toml` |
+| Spot, immagini social e marchio della chiusura | `[home]` e `static/img/studio/` |
+| Esempio dei cartellini e materiali | `[home.sample]`, `[[home.sample.phase]]` e `[home.gallery]` |
 | Passi della storia e frasi scritte dallo script | `[[home.step]]` e `[home.strings]` |
 | Punti di forza con schermata | `[[home.highlight]]` |
 | Scelte di progetto, domande frequenti | `[[home.principle]]`, `[[home.faq]]` |
@@ -120,14 +118,16 @@ repository prima di scriverla. I termini fissi sono elencati in testa a
 | Architettura e test | `[status.block.architecture]` in ogni `site.toml`, dati comuni in `content/verification.toml` |
 | Indirizzi del repository, dei rilasci e delle segnalazioni | `REPO` e `TAG` in `release.py` |
 | Aree, gruppi e funzioni | `content/<lingua>/areas.toml` |
-| Colori dei due temi, caratteri, spaziature | `static/style.css` |
+| Colori dei due temi, caratteri, spaziature | `static/style.css`, `static/studio.css` |
+| Progetti, Video, dimostrazioni, presentazione e selettore dei pacchetti | `content/<lingua>/studio.toml`, `showcase.py`, `static/studio.js` |
 | Tema, menu, ingrandimento delle schermate, indice delle pagine di area, copia dei comandi, scintille | `static/chrome.js` |
-| Storia animata della home, titolo inciso dal raggio all’apertura | `static/story.js`; stile in `.engrave` e `.scan` di `static/style.css` |
+| Scatola interattiva e luce dell’apertura | `static/story.js` per la scatola e `.hero-art` in `static/style.css` per il riflesso |
 | Illustrazioni delle pagine di area | `static/scenes.js` |
 | Schermate del programma | `static/img/screens/<lingua>/<tema>/`, rifatte da `tools/screens.py` |
 | Immagini di dettaglio delle funzioni | `image` e `alt` della funzione in `areas.toml`; elenco e ritagli in `details()` di `tools/screens.py` |
 | Disegni dimostrativi delle schermate | `tools/demo_project.py` |
-| Struttura delle pagine, lingue, indirizzo pubblico | `build.py` |
+| Struttura delle pagine e lingue | `build.py` |
+| Dominio di GitHub Pages e indirizzi della guida | `SITE_DOMAIN` in `release.py` |
 
 Gli script non contengono testo da leggere: `build.py` passa loro le frasi
 dei file TOML in un blocco JSON, così una nuova lingua non richiede di
@@ -174,7 +174,7 @@ una nuova versione.
 
 `areas.toml` contiene un `[[area]]` per pagina, nell’ordine dei menu. Ogni
 area dichiara il suo `menu`, la `scene` della testata (una chiave di
-`static/scenes.js`) e i suoi `[[area.group]]`. Un gruppo ha un `id`, che è
+`static/scenes.js` o di `showcase.play`) e i suoi `[[area.group]]`. Un gruppo ha un `id`, che è
 l’ancora usata dai menu, un titolo, una frase e le funzioni; se ha `image`,
 la schermata compare sopra l’elenco e `alt` ne è descrizione e didascalia.
 Anche una funzione può avere `image` e `alt`: è la sua immagine di
@@ -189,13 +189,9 @@ Una funzione che è uno strumento o un comando può dire anche come si usa:
 - `after` dice che cosa si può ancora cambiare a oggetto creato.
 
 Le etichette di `how` e `after` («Come si usa», «Dopo») stanno in
-`[features]` di `site.toml`. Un gruppo con `cards = true` mette le sue
-funzioni su due colonne, ciascuna con la sua immagine sopra il testo; sotto
-gli 860 pixel la colonna è una. Senza `cards` il gruppo resta l’elenco di
-sempre: oggi lo dichiarano solo quattro gruppi di «Disegnare» (forme,
-cerchi ed ellissi, linee e curve, nodi), e le altre pagine di area non
-cambiano aspetto. In un gruppo a schede le funzioni senza immagine vanno
-in fondo e in numero pari, così nessuna riga resta spaiata.
+`[features]` di `site.toml`. Tutte le aree usano lo stesso elenco di comandi
+espandibili con immagini originali ingrandibili. L’attributo storico `cards`
+non cambia più il formato. La ricerca mantiene gli indirizzi `#cmd-…`.
 
 `pending = true` segna una funzione consegnata ma non ancora provata
 dall’operatore. Le pagine non lo mostrano; serve come controllo prima di
@@ -207,14 +203,14 @@ python3 build.py --pending
 
 Per controllare un’illustrazione su un fotogramma fisso aggiungi `?t=` con
 un valore fra 0 e 1 all’indirizzo, per esempio
-`http://localhost:4173/funzioni/nesting/?t=0.7`.
+`http://localhost:4173/funzioni/disegnare/?t=0.7`.
 
 ## Lingue
 
 Il sito esiste in italiano e in inglese, le lingue dell’applicazione.
 `LANGS` in `build.py` le elenca: la prima sta alla radice del sito, le altre
 sotto `/<lingua>/` (l’inglese sotto `/en/`). Ogni lingua ha la sua cartella
-`content/<lingua>/` con `site.toml` e `areas.toml`, e traduce anche gli
+`content/<lingua>/` con `site.toml`, `studio.toml` e `areas.toml`, e traduce anche gli
 indirizzi: `[paths]`, lo `slug` delle aree e l’`id` dei gruppi.
 
 Le pagine si corrispondono per posizione: tutte le lingue tengono le stesse
@@ -224,18 +220,58 @@ restano uguali in tutte le lingue. `pending` si legge solo dalla prima
 lingua.
 
 Le pagine dichiarano le traduzioni con `hreflang` e l’indirizzo canonico.
-`SITE_URL` è configurato per GitHub Pages.
+`build.py` ricava `SITE_URL` e il file `public/CNAME` dallo stesso
+`SITE_DOMAIN`. Il controllo prima della pubblicazione verifica anche il dominio.
+È importante mantenere il file perché `tools/pages.sh` sostituisce il contenuto
+del ramo `gh-pages` con quello di `public/`.
 
 Per aggiungere una lingua: copia `content/it/` in `content/<lingua>/`,
 traduci, aggiungi la sigla a `LANGS` in `build.py` e a `LANGUAGES` in
 `tools/screens.py`, poi rifai le schermate. Una lingua che l’applicazione
 non ha può riusare le schermate inglesi copiandone la cartella.
 
+## File del laboratorio
+
+I file pronti per il sito sono in `static/examples`. Per rigenerare gli
+otto esempi aggiuntivi serve il progetto originale `Luna.spark` dello spot
+e il font Roboto Regular del programma indicato da `SPARKLINE_APP`.
+La normale generazione del sito è indipendente da questi sorgenti.
+
+```sh
+python3 -B tools/film_examples.py /percorso/privato/Luna.spark
+python3 -B -m unittest test_showcase
+```
+
+Il generatore ricostruisce i cartellini dal disegno, elimina riferimenti
+esterni e cronologia e incorpora solo il carattere del programma. Per la
+serie conserva 30 gruppi numerati, senza il modello dinamico che li ha
+generati. Sono esercizi. Nella serie, nelle lettere e nel profilo la
+potenza è zero. La beta 770 esclude quei livelli dal calcolo dei percorsi.
+Nel cartellino singolo c’è un valore dimostrativo per consentire
+l’Anteprima. Anche il rosone originale contiene impostazioni di esempio.
+Nessuno di questi file è un profilo per una macchina reale.
+
+Per riprendere `preview-room.jpg`, apri il singolo cartellino nella copia
+isolata, mostra Anteprima a fine percorso con colori per livello e togli
+la spunta da Spostamenti. Acquisisci con il ponte e usa `screens.jpeg` per
+la conversione e la verifica dei metadati in entrambe le lingue e i temi.
+La schermata `preview.jpg` della guida mantiene la vista degli spostamenti.
+
+Per il QR usa `python3 tools/screens.py pose light it qr`. Inserisci
+`https://sparkline.studio` in italiano o `https://sparkline.studio/en/`
+in inglese. Attiva «Testo leggibile» e «Usa il contenuto del codice»,
+poi togli il fuoco dal campo e usa `python3 tools/screens.py keep light it qr`.
+Ripeti per le due lingue e i due temi. La conversione con `publish` ricava
+anche i due dettagli. Le acquisizioni automatiche saltano questa schermata
+per evitare di sostituirla con il solo prefisso dell’indirizzo.
+
 ## Schermate
 
 Le immagini in `static/img/screens/<lingua>/<tema>/` sono fotogrammi veri
-dell’applicazione, 1440 × 900 per le schermate intere, in JPEG: una serie per ogni lingua e per
-ogni tema. Ogni figura del sito contiene la variante scura e quella chiara;
+dell’applicazione, 1440 × 900 per le schermate intere, in JPEG. Le tre
+schermate dei cartellini in `static/img/studio/` conservano invece il tema
+chiaro e l’interfaccia italiana dello spot. La versione inglese lo segnala.
+Le schermate del catalogo hanno la variante scura e quella chiara e
 il foglio di stile mostra quella del tema in uso e il browser non scarica
 l’altra, perché un’immagine nascosta con caricamento differito non viene
 richiesta.

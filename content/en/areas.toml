@@ -12,7 +12,7 @@ menu = "plan"
 scene = "pagine"
 title = "Jobs and pages"
 short = "Several jobs and sheets in one project"
-summary = "A project holds several pieces of work, called Jobs, each with its own processing settings and its own pages. A page is a sheet of material: what you put on the machine."
+summary = "Keep a multi-material order in one project. Each job has its own settings, with one page per sheet."
 
 [[area.group]]
 id = "structure"
@@ -93,7 +93,7 @@ menu = "draw"
 scene = "disegnare"
 title = "Drawing"
 short = "Shapes, lines, curves and nodes"
-summary = "Nineteen tools for shapes, circles, lines, arcs and curves, with exact dimensions in millimeters, and a node tool to refine any path. For each one: what it is for, how to use it, what you can change afterwards."
+summary = "Draw the outline, size shapes in millimeters and refine curves node by node. Choose from nineteen drawing tools."
 
 # `cards = true` shows the functions of a group two to a row, each under its
 # picture. `keys` is the key that calls a function, `how` the way it is used,
@@ -223,8 +223,9 @@ slug = "editing"
 menu = "draw"
 scene = "modificare"
 title = "Editing and combining"
+nav_title = "Edit objects"
 short = "Booleans, offset, arrays, effects"
-summary = "Unite and subtract outlines, create parallel contours, round corners, repeat an element in an array and distort the drawing with effects you can always remove."
+summary = "Join shapes, subtract a hole or round a corner. Offset a path, repeat a pattern and adjust effects later."
 
 [[area.group]]
 id = "combine"
@@ -328,8 +329,9 @@ slug = "text-and-symbols"
 menu = "draw"
 scene = "testo-e-simboli"
 title = "Text, codes and symbols"
+nav_title = "Text and codes"
 short = "Lettering, batches from CSV, QR, icons"
-summary = "Text to engrave or cut, batches of name tags from a list of data, QR codes and barcodes, ready-made symbols."
+summary = "Number hotel rooms or engrave names from a list. Add symbols, QR codes and barcodes."
 
 [[area.group]]
 id = "text"
@@ -377,9 +379,9 @@ cards = true
 features = [
   { name = "QR code", text = "A QR code at the size you need, from the text or address you type.", how = "Code tool, a click on the sheet: Content, Error correction from Low (L) to High (H), Version, Quiet zone, and the size given as Overall width or Module width.", after = "Below the fields you read the final size, the module side in millimetres and the QR version.", image = "d-qr-sheet", alt = "The QR code editor open, with the code previewed on the sheet" },
   { name = "Barcode", text = "Code 128, for serial numbers and labels.", how = "The same panel, with “Bar height” and the module width.", after = "It is previewed on the sheet while you change the values.", image = "d-barcode", alt = "A barcode placed on a tag" },
-  { name = "Readable caption", text = "Under the code you can put the content in plain text, or a caption of your own.", how = "The “Human-readable caption” box: “Use encoded content” or “Caption text”, with “Text height”.", after = "The caption uses a vector font shipped with the app, the same on every computer.", image = "d-qr-caption", alt = "The QR code with the human-readable caption below and the caption boxes ticked" },
+  { name = "Readable caption", text = "Under the code you can put the content in plain text, or a caption of your own.", how = "The “Human-readable caption” box: “Use encoded content” or “Caption text”, with “Text height”.", after = "The caption uses a vector font shipped with the app, the same on every computer.", image = "d-qr-caption", alt = "Human-readable caption and Use encoded content enabled with a text height of 3 mm" },
   { name = "Already on a fill layer", text = "The code is created ready to engrave, with no extra steps.", how = "The “Fill layer” menu: one of the job’s Fill layers, or “New Fill layer”.", after = "On confirmation a line says which layer it went to.", image = "d-qr-layer", alt = "The “Fill layer” list open in the code editor" },
-  { name = "Code presets", text = "Sizes and options saved under a name, to make the same code on another piece.", how = "The “Preset” menu at the top of the panel: save as, update, rename, duplicate, delete, import and export.", after = "Code presets are kept apart from text presets.", image = "d-code-presets", alt = "The Preset menu of the QR / Barcode panel open, with a QR code previewed on the sheet" },
+  { name = "Code presets", text = "Sizes and options saved under a name, to make the same code on another piece.", how = "The “Preset” menu at the top of the panel: save as, update, rename, duplicate, delete, import and export.", after = "Code presets are kept apart from text presets.", image = "d-code-presets", alt = "The QR / Barcode preset menu showing the save and import commands" },
 ]
 
 [[area.group]]
@@ -403,7 +405,7 @@ menu = "draw"
 scene = "immagini"
 title = "Images"
 short = "Photos to engrave, tracing"
-summary = "Photos and drawings prepared for engraving, or traced into paths to cut."
+summary = "Prepare a photo for engraving or trace a drawing to create paths for cutting."
 
 [[area.group]]
 id = "adjust"
@@ -452,8 +454,9 @@ slug = "files"
 menu = "draw"
 scene = "importare"
 title = "Opening, importing, exporting"
+nav_title = "Files and formats"
 short = "LightBurn, SVG, PDF, G-code"
-summary = "Opens LightBurn projects, imports SVG, PDF and images, exports G-code, SVG and PDF. A notice flags partial conversions."
+summary = "Start with compatible LightBurn projects, SVGs, PDFs or images. Check conversion warnings and export G-code, SVG or PDF."
 
 [[area.group]]
 id = "projects"
@@ -509,7 +512,7 @@ menu = "make"
 scene = "scatole"
 title = "Boxes and cartons"
 short = "Joints, compartments, lids, cartons"
-summary = "Finger-jointed boxes with compartments and lids, and folding cartons: enter the dimensions and get the parts to cut."
+summary = "Set the dimensions, move the dividers and inspect the joints in 3D. For cardstock packaging, check how the folds meet before cutting."
 
 [[area.group]]
 id = "box"
@@ -606,7 +609,7 @@ menu = "make"
 scene = "nesting"
 title = "Nesting"
 short = "Less material, shared cuts"
-summary = "Lays the parts out on the sheet by their true shape and butts straight edges together: a shared edge is cut once per pass."
+summary = "Compare two layouts of the same 30 hangers. Nesting brings the outlines together so shared edges can be cut once per pass."
 
 [[area.group]]
 id = "layout"
@@ -662,7 +665,7 @@ menu = "cut"
 scene = "lavorazione"
 title = "Preparing the job"
 short = "Layers, materials, preview, tests"
-summary = "Speed, power and passes for each layer, saved materials, path order and a preview that shows what the machine will do."
+summary = "Put engraving and cutting on separate layers. Set speed, power and passes, then check the order and toolpaths in Preview."
 
 [[area.group]]
 id = "layers"
@@ -767,7 +770,7 @@ menu = "cut"
 scene = "macchina"
 title = "Machine"
 short = "GRBL, frame, run"
-summary = "Connection to GRBL controllers, jogging, framing and running the job, with no separate G-code sender needed."
+summary = "Try the workflow with the GRBL simulator. With a compatible controller connected, jog the head, check the frame and send the job."
 
 [[area.group]]
 id = "devices"
@@ -842,7 +845,7 @@ menu = "ai"
 scene = "assistente"
 title = "AI assistant"
 short = "Chat on the drawing, with the service you choose"
-summary = "An optional panel that reads the drawing and runs the app’s own commands. It works with the service you choose, and the app is complete without it."
+summary = "Ask for a drawing, inspect the result and decide what to change. The optional assistant uses SparkLine tools with a service you configure."
 
 [[area.group]]
 id = "draw"

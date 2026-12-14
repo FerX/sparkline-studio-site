@@ -2,7 +2,7 @@
 
 English · [Italiano](README.it.md)
 
-[Visit the guide](https://ferx.github.io/sparkline-studio-site/en/) · [Application source](https://github.com/FerX/sparkline-studio) · [Downloads](https://github.com/FerX/sparkline-studio/releases)
+[Visit the guide](https://sparkline.studio/en/) · [Application source](https://github.com/FerX/sparkline-studio) · [Downloads](https://github.com/FerX/sparkline-studio/releases)
 
 The static site includes a bilingual feature catalog, example projects and
 download links. Use Python 3.11 or newer. Building the site works offline
