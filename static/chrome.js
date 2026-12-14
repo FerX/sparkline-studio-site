@@ -143,52 +143,96 @@ window.SL = (() => {
 
   const top = document.querySelector(".top"), burger = document.getElementById("burger");
   const menus = [...document.querySelectorAll(".menu")];
-  function openMenu(menu) {
+  const narrow = matchMedia("(max-width: 1100px)");
+  const menuLabel = burger.textContent;
+  let pinned = null, hoverTimer;
+
+  function openMenu(menu, pin = false) {
+    clearTimeout(hoverTimer);
+    pinned = pin ? menu : null;
     for (const other of menus) {
       other.classList.toggle("open", other === menu);
       other.firstElementChild.setAttribute("aria-expanded", other === menu);
     }
   }
-  const hovering = matchMedia("(hover: hover)");
   for (const menu of menus) {
-    // With a mouse the menu is already open under the pointer: a click goes
-    // to its first page. Touch and keyboard (a click with no pointer detail)
-    // toggle it.
-    menu.firstElementChild.addEventListener("click", (event) => {
-      const pointing = hovering.matches && event.detail > 0;
-      const first = menu.querySelector(".entry");
-      if (pointing && first) { location.href = first.href; return; }
-      openMenu(menu.classList.contains("open") ? null : menu);
+    const trigger = menu.firstElementChild;
+    // Hover previews the links. A click keeps them open while the pointer
+    // crosses other headings, and only an explicit link changes the page.
+    trigger.addEventListener("click", () => {
+      openMenu(pinned === menu ? null : menu, true);
+      if (narrow.matches && pinned) menu.parentElement.scrollTop = menu.offsetTop;
     });
-    menu.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") openMenu(menu); });
-    menu.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") openMenu(null); });
+    menu.addEventListener("pointerenter", (event) => {
+      if (narrow.matches || pinned || event.pointerType !== "mouse") return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => openMenu(menu), 100);
+    });
+    menu.addEventListener("pointerleave", (event) => {
+      if (narrow.matches || pinned || event.pointerType !== "mouse") return;
+      clearTimeout(hoverTimer);
+      if (!menu.querySelector(".panel:focus-within")) hoverTimer = setTimeout(() => openMenu(null), 180);
+    });
   }
-  function closeAll() {
+  function setNavigation(open) {
     openMenu(null);
-    top.classList.remove("open");
-    burger.setAttribute("aria-expanded", false);
+    if (top.classList.contains("open") === open) return;
+    top.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open);
+    burger.setAttribute("aria-label", open ? burger.dataset.close : menuLabel);
+    burger.firstElementChild.textContent = open ? burger.dataset.close : menuLabel;
+    if (open) top.querySelector(".menubar").scrollTop = 0;
   }
-  burger.addEventListener("click", () => burger.setAttribute("aria-expanded", top.classList.toggle("open")));
-  addEventListener("keydown", (event) => { if (event.key === "Escape") closeAll(); });
+  narrow.addEventListener("change", () => setNavigation(false));
+  burger.addEventListener("click", () => setNavigation(!top.classList.contains("open")));
+  addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (top.classList.contains("open")) burger.focus();
+    else top.querySelector(".menu.open:focus-within > button")?.focus();
+    setNavigation(false);
+  });
+  top.addEventListener("focusout", (event) => {
+    const next = event.relatedTarget;
+    if (!next) return;
+    if (!next.closest(".menubar") && next !== burger) setNavigation(false);
+    else if (!narrow.matches && !next.closest(".menu.open")) openMenu(null);
+  });
   addEventListener("click", (event) => {
-    if (event.target.closest(".menubar a") || !event.target.closest(".top")) closeAll();
+    if (!event.target.closest(".menubar, #burger") || event.target.closest(".menubar a")) setNavigation(false);
   });
 
   // ---- screenshots, enlarged in the page --------------------------------
 
   const box = document.getElementById("lightbox");
   if (box && box.showModal) {
-    const picture = box.querySelector("img");
+    const picture = box.querySelector("img"), scale = box.querySelector(".scale");
+    const frame = box.querySelector(".frame");
+    function sizePicture(actual) {
+      frame.classList.toggle("actual", actual);
+      scale.setAttribute("aria-pressed", actual);
+      frame.tabIndex = actual ? 0 : -1;
+    }
+    scale.addEventListener("click", () => sizePicture(!frame.classList.contains("actual")));
+    function checkSize() {
+      scale.hidden = picture.naturalWidth <= innerWidth * .96 && picture.naturalHeight <= innerHeight * .94;
+      if (scale.hidden) sizePicture(false);
+    }
+    picture.addEventListener("load", checkSize);
+    addEventListener("resize", () => { if (box.open) checkSize(); });
     addEventListener("click", (event) => {
       const link = event.target.closest(".shot a");
       if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
       event.preventDefault();
+      sizePicture(false);
+      scale.hidden = true;
       picture.src = link.href;
       picture.alt = link.querySelector("img").alt;
       box.showModal();
     });
-    // A click anywhere but the picture's own controls closes it.
-    box.addEventListener("click", () => box.close());
+    // At actual size the picture is a scrollable surface, including on phones.
+    box.addEventListener("click", (event) => {
+      if (event.target === box || (event.target === picture && !frame.classList.contains("actual"))) box.close();
+    });
   }
 
   // ---- area pages: the index marks the group in view -----------------------
@@ -197,6 +241,7 @@ window.SL = (() => {
   if (local) {
     const row = local.querySelector(".more"), links = [...local.querySelectorAll("a")];
     const groups = links.map((link) => document.getElementById(link.hash.slice(1)));
+    const shortcuts = [...top.querySelectorAll('.entry[aria-current="page"] + .nav-links a')];
     let shown = null, waiting = 0;
     const mark = () => {
       waiting = 0;
@@ -206,6 +251,10 @@ window.SL = (() => {
       groups.forEach((group, i) => { if (group.getBoundingClientRect().top <= line) current = links[i]; });
       if (current === shown) return;
       if (shown) shown.removeAttribute("aria-current");
+      for (const link of shortcuts) {
+        if (link.hash === current?.hash) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
       shown = current;
       if (!shown) return;
       shown.setAttribute("aria-current", "location");

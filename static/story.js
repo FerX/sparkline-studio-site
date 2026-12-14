@@ -288,6 +288,7 @@
 
   function render() {
     pending = 0;
+    if (!stage.clientWidth) return;
     const t = tau();
     const N = list.length;
 
@@ -412,6 +413,7 @@
   }
 
   function rebuild() {
+    if (!stage.clientWidth) return;
     layouts();
     build();
     for (const key of ["w", "d", "h", "n"]) $("o-" + key).textContent = key === "n" ? state[key] : state[key] + " mm";
@@ -426,30 +428,15 @@
     render();
   }
 
-  function animate(duration, frame, done) {
-    if (reduce) { frame(1); if (done) done(); return; }
+  function animate(duration, frame) {
+    if (reduce) { frame(1); return; }
     const t0 = performance.now();
     const tick = (now) => {
       const t = clamp((now - t0) / duration);
       frame(t);
       if (t < 1) requestAnimationFrame(tick);
-      else if (done) done();
     };
     requestAnimationFrame(tick);
-  }
-
-  // The title is engraved by one pass of the beam as the page opens.
-  function engraveTitle() {
-    const box = $("engrave");
-    if (!box || reduce) return;
-    box.style.setProperty("--scan", "0%");
-    animate(1500, (t) => {
-      const k = t;
-      box.style.setProperty("--scan", k * 100 + "%");
-      box.style.setProperty("--heat", t < 1 ? 1 : 0.6);
-      const r = box.getBoundingClientRect();
-      if (t < 1) emit(r.left + r.width * k, r.top + Math.random() * r.height, 2);
-    }, () => animate(900, (t) => box.style.setProperty("--heat", 0.6 * (1 - t))));
   }
 
   // The drawing of the opening is traced once, when the stage comes into view.
@@ -464,8 +451,8 @@
     seen.observe(stage);
   }
 
+  stage.closest('details').addEventListener('toggle', rebuild);
   rebuild();
-  engraveTitle();
   intro();
 
   for (const key of ["w", "d", "h", "n"]) {

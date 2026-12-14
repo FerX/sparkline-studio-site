@@ -1,5 +1,5 @@
-// Area pages: one small scene on a 200 × 120 mm plywood sheet. It plays once
-// when it comes into view and stays on its last frame; a click plays it again.
+// Area pages: one small scene on a 200 × 120 mm plywood sheet. The finished
+// drawing appears immediately. Its construction can be replayed on request.
 // Each scene is a list of timed acts over t in 0..1. Illustrations only.
 (() => {
   "use strict";
@@ -95,7 +95,7 @@
       }
       fade(text(22, 58, TXT.s_shapes), 0.12, 0.18);
       fade(text(18, 112, TXT.s_nodes), 0.46, 0.52);
-      fade(text(142, 96, TXT.s_copies), 0.82, 0.88);
+      fade(text(142, 106, TXT.s_copies), 0.82, 0.88);
     },
 
     "testo-e-simboli"() {
@@ -308,7 +308,7 @@
   // ?t=0.8 freezes the scene on one frame, for screenshots and checks.
   const still = new URLSearchParams(location.search).get("t");
   if (reduce || still !== null) { frame(still === null ? 1 : clamp(Number(still))); return; }
-  const DURATION = 7500;
+  const DURATION = 4800;
   let started = 0, playing = false;
   const tick = (now) => {
     const t = clamp((now - started) / DURATION);
@@ -324,11 +324,12 @@
   };
   // Until it plays, the sheet shows the finished drawing, not an empty one.
   frame(1);
-  const seen = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    seen.disconnect();
-    play();
-  }, { threshold: 0.5 });
-  seen.observe(host);
-  host.addEventListener("click", play);
+  const replay = document.createElement("button");
+  replay.type = "button";
+  replay.className = "replay";
+  replay.textContent = host.dataset.replay;
+  host.removeAttribute("role");
+  host.append(replay);
+  replay.addEventListener("click", play);
+  svg.addEventListener("click", play);
 })();
