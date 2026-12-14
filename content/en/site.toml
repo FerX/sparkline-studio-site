@@ -4,7 +4,7 @@ language = "English"
 skip = "Skip to content"
 
 [sources]
-pending = "Application source code for revision {revision} is not public yet. GitHub hosts beta packages and issue reports."
+
 available = "Source code for revision {revision}"
 
 [paths]
@@ -59,7 +59,7 @@ title = "AI assistant"
 lead = "Optional, with the service you choose"
 
 [footer]
-line = "Free laser design and cutting software. Licensed under GPL-3.0-only."
+line = "Free laser design and cutting software. Licensed under AGPL-3.0-only."
 project = "Project"
 source = "GitHub"
 issues = "Issues"
@@ -71,7 +71,7 @@ description = "Design, boxes, nesting and preview for GRBL lasers. Download the 
 tag = "Free beta · macOS, Windows and Linux"
 title = "From drawing to laser cut, in one app."
 lead = "SparkLine Studio is a desktop app for anyone running a laser with a GRBL controller. Draw, generate boxes from their dimensions, nest the parts on the sheet, check the preview and send the job to the machine without switching programs."
-under = "Free, GPL-3.0-only license · in English and Italian"
+under = "Free, AGPL-3.0-only license · in English and Italian"
 actions = [
   { label = "Download", href = "@download" },
   { label = "See how a job goes", href = "#job" },
@@ -127,7 +127,7 @@ text = "LightBurn projects, SVG, PDF and images. Exports G-code, SVG and PDF."
 
 [[home.fact]]
 title = "No subscription"
-text = "The beta is free and needs no license key. The Download page lists source availability."
+text = "The beta is free and open source. No license key is required."
 
 # The five steps of the scroll story. `links` are area slugs, `readouts` are
 # element ids filled by story.js.
@@ -312,7 +312,7 @@ a = "No: it is an optional panel. No service is bundled: you connect an API key 
 
 [[home.faq]]
 q = "Does it need an internet connection?"
-a = "Not for drawing, preparing and cutting. The app goes online only when you ask it to: to download an icon library or to use the AI assistant."
+a = "Drawing, preparation and machine control work offline. Automatic update checks contact GitHub when enabled. Icon library downloads and external AI services also use the network."
 
 [home.open]
 layer = "Get involved"
@@ -329,7 +329,7 @@ text = "The engine and interface are written in Rust. Long computations run in t
 
 [[home.open.item]]
 title = "macOS, Windows and Linux"
-text = "Two disk images for Mac, a ZIP for Windows and two archives for Linux. Apple silicon is the main development platform."
+text = "Installers and portable builds for macOS, Windows and Linux."
 
 [[home.open.item]]
 title = "More machines, more functions"
@@ -389,15 +389,35 @@ s_trace = "paths"
 [download]
 title = "Download"
 short = "The packages for macOS, Windows and Linux"
-lead = "Choose the free beta for your computer. Licensed under GPL-3.0-only."
-under = "Revision {revision}. On a Mac, check About This Mac for an Apple chip or an Intel processor. All files includes SHA-256 checksums for each package."
+lead = "Choose the free beta for your computer. Licensed under AGPL-3.0-only."
+under = "Beta {revision}. Check About This Mac for the processor. On Linux, use DEB for Debian and derivatives or choose a portable AppImage below."
 actions = [
-  { label = "Download for macOS (Apple silicon)", href = "@get:mac-arm" },
-  { label = "Download for macOS (Intel)", href = "@get:mac-intel" },
-  { label = "Download for Windows (64-bit)", href = "@get:windows" },
-  { label = "Download for Linux (x86_64)", href = "@get:linux-x64" },
-  { label = "Download for Linux (ARM64)", href = "@get:linux-arm" },
+  { label = "macOS Apple Silicon · DMG", href = "@get:mac-arm" },
+  { label = "macOS Intel · DMG", href = "@get:mac-intel" },
+  { label = "Windows x64 · Setup", href = "@get:win-setup" },
+  { label = "Linux x86_64 · DEB", href = "@get:deb-x64" },
+  { label = "Linux ARM64 · DEB", href = "@get:deb-arm" },
   { label = "All files", href = "@releases" },
+]
+
+[[download.block]]
+title = "Portable downloads"
+text = ["Use a separate writable folder for each copy. Update portable copies and DEB manually. Keep Data and the portable ZIP marker portable.flag."]
+links = [
+  { label = "Apple Silicon · ZIP", href = "@get:mac-arm-zip" },
+  { label = "Mac Intel · ZIP", href = "@get:mac-intel-zip" },
+  { label = "Windows x64 · Portable ZIP", href = "@get:win-zip" },
+  { label = "Linux x86_64 · AppImage", href = "@get:app-x64" },
+  { label = "Linux ARM64 · AppImage", href = "@get:app-arm" },
+]
+
+[[download.block]]
+title = "Alternative archives"
+text = ["These archives use the regular profile. SparkLine-Update files are for the app only."]
+links = [
+  { label = "Windows x64 · Regular ZIP", href = "@get:windows" },
+  { label = "Linux x86_64 · tar.gz", href = "@get:linux-x64" },
+  { label = "Linux ARM64 · tar.gz", href = "@get:linux-arm" },
 ]
 
 [[download.block]]
@@ -423,11 +443,11 @@ text = "Macs with an Intel processor, macOS 11 or later: a separate .dmg image, 
 
 [[download.block.row]]
 name = "Windows"
-text = "64-bit Windows. A portable ZIP: extract the whole folder and start sparkline-studio.exe, with no installation. The package has been built and checked, but it has never yet been started on a Windows computer. The executable is not signed: SmartScreen may show a warning. If something goes wrong, report it."
+text = "Windows x64. Setup installs for your account. For portable use, extract the complete Portable ZIP. Windows builds lack Authenticode and SmartScreen may show a warning. Installation and removal still need testing on Windows."
 
 [[download.block.row]]
 name = "Linux"
-text = "x86_64 and ARM64. It needs glibc 2.35 or later (Debian 12, Ubuntu 22.04 or newer) and an X11 or Wayland session with OpenGL. Extract the whole archive and start ./sparkline-studio. The package has been checked in a clean Debian 12, but not yet tried on a real desktop. If something goes wrong, report it."
+text = "Use DEB on Debian 12 or compatible systems with glibc 2.36 or later. Make the AppImage executable before opening it. Use an X11 or Wayland session with OpenGL. Container checks do not cover desktop use."
 
 [[download.block]]
 title = "Connecting the laser"
@@ -530,11 +550,11 @@ text = "Macs with Apple silicon, macOS 11 or later: the system the app is develo
 
 [[status.block.row]]
 name = "Windows"
-text = "64-bit Windows, with a portable ZIP: the package exists, but it has never yet been started on a Windows computer."
+text = "Windows x64 Setup and ZIP contents were checked by extraction. Native tests are pending."
 
 [[status.block.row]]
 name = "Linux"
-text = "x86_64 and ARM64, with an X11 or Wayland session and OpenGL: the package has been checked in a clean Debian 12, not yet on a real desktop."
+text = "DEB, AppImage and tar.gz for x86_64 and ARM64. Command-line checks ran in Debian 12 containers with emulation for x86_64."
 
 [[status.block.row]]
 name = "In the field"
@@ -569,24 +589,24 @@ id = "privacy"
 title = "Network and privacy"
 short = "Privacy"
 text = [
-  "Drawing, preparation and machine control work offline, and there are no accounts and no telemetry. The program connects to the Internet only when you ask it to: to download an icon library and, if you set it up, for the AI assistant, which asks for consent before sending the conversation.",
+  "Drawing, preparation and machine control work offline. Automatic update checks contact GitHub when enabled. Icon library downloads and external AI services also use the network. SparkLine requires no account.",
 ]
 
 [[status.block]]
 id = "license"
 title = "License"
 text = [
-  "SparkLine Studio is free to use under GPL-3.0-only. The Download page lists source availability for the distributed beta.",
+  "Starting with beta 770, the application uses AGPL-3.0-only. Nesting retains MIT and third-party components keep their own licenses. Older builds retain their original terms.",
 ]
 
 [[status.block]]
 id = "contribute"
 title = "Contribute"
-lead = "We are looking for contributors: people to try the program on new machines and people to add functions. SparkLine Studio is a vibe coding project: the code is written by AI agents directed by a person, within written rules."
+lead = "Help by testing, translating or proposing code changes. The maintainer directs development with assistance from AI tools."
 text = [
   "Report a problem or share a small project that reproduces it. Remove personal data before sharing a file.",
 ]
-links = [{ label = "Issues on GitHub", href = "@issues" }]
+links = [{ label = "Issues on GitHub", href = "@issues" }, { label = "Contribution guide", href = "https://github.com/FerX/sparkline-studio/blob/main/CONTRIBUTING.md" }]
 
 [[status.block.row]]
 name = "Testing other machines"

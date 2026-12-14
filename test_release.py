@@ -31,8 +31,8 @@ class DownloadTests(unittest.TestCase):
             self.assertIn("macOS Intel", result)
             self.assertIn("https://ferx.github.io/sparkline-studio-site/)", result)
             self.assertIn("https://ferx.github.io/sparkline-studio-site/en/)", result)
-            self.assertEqual("non sono ancora disponibili" in result, not sources)
-            self.assertEqual("not yet available" in result, not sources)
+            self.assertIn(release.SOURCE_URL, result)
+            self.assertIn("AGPL-3.0-only", result)
             self.assertEqual(result.count(release.BASE), len(assets))
             for name in assets:
                 self.assertEqual(result.count(f']({release.BASE}{name})'), 1)
@@ -144,11 +144,12 @@ class DownloadTests(unittest.TestCase):
                     site.simple("status")
                     for page in site.pages.values():
                         self.assertEqual(release.BASE + release.SOURCE in page, assets is sources)
-                        self.assertEqual(site.t["sources"]["pending"].replace(
-                            "{revision}", release.REVISION) in page, assets is packages)
+                        self.assertEqual(release.SOURCE_URL in page, assets is packages)
+                        self.assertIn("AGPL-3.0-only", page)
+                        self.assertNotIn("SparkLine-Update-", page)
                     download = site.pages[site.path("download") + "index.html"]
-                    for name in release.PACKAGES.values():
-                        self.assertEqual(download.count(release.BASE + name), 1)
+                    for name in release.DOWNLOADS.values():
+                        self.assertEqual(download.count(release.BASE + name + '"'), 1)
                     self.assertIn(release.PAGE, download)
 
     def test_bad_button_inventory(self):

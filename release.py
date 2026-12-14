@@ -10,7 +10,7 @@ REPO = "https://github.com/FerX/sparkline-studio"
 REVISION = (ROOT / "APP_REVISION").read_text().strip()
 if not re.fullmatch(r"[1-9][0-9]*", REVISION):
     raise ValueError("Invalid APP_REVISION")
-TAG = f"v0.1.0-beta.{REVISION}"
+TAG = f"v0.2.0-beta.{REVISION}"
 PAGE = f"{REPO}/releases/tag/{TAG}"
 BASE = f"{REPO}/releases/download/{TAG}/"
 PACKAGES = {
@@ -20,6 +20,22 @@ PACKAGES = {
     "linux-x64": f"SparkLine-Studio-Linux-x86_64-{REVISION}.tar.gz",
     "linux-arm": f"SparkLine-Studio-Linux-aarch64-{REVISION}.tar.gz",
 }
+INSTALLERS = {
+    "win-setup": f"SparkLine-Studio-Windows-x64-{REVISION}-Setup.exe",
+    "deb-x64": f"sparkline-studio_{TAG[1:]}_amd64.deb",
+    "deb-arm": f"sparkline-studio_{TAG[1:]}_arm64.deb",
+}
+PORTABLE = {
+    "mac-arm-zip": f"SparkLine-Studio-macOS-arm64-{REVISION}-Portable.zip",
+    "mac-intel-zip": f"SparkLine-Studio-macOS-x86_64-{REVISION}-Portable.zip",
+    "win-zip": f"SparkLine-Studio-Windows-x64-{REVISION}-Portable.zip",
+    "app-x64": f"SparkLine-Studio-Linux-x86_64-{REVISION}.AppImage",
+    "app-arm": f"SparkLine-Studio-Linux-aarch64-{REVISION}.AppImage",
+}
+PROOFS = {"SHA256SUMS", "SHA256SUMS.sig", "SparkLine-beta-public.pem"}
+DOWNLOADS = {**PACKAGES, **INSTALLERS, **PORTABLE}
+SOURCE_COMMIT = "6297fb327ce57e26e9fc8f8fbbb02d0d813c6cf6"
+SOURCE_URL = f"{REPO}/tree/{TAG}"
 SOURCE = f"SparkLine-Studio-source-{REVISION}.tar.gz"
 
 
@@ -28,7 +44,10 @@ def inventory(digests):
     names = set(PACKAGES.values())
     if SOURCE in digests:
         names.add(SOURCE)
-    if set(digests) != names | {name + ".sha256" for name in names}:
+    expected = names | {name + ".sha256" for name in names}
+    expected.update(INSTALLERS.values())
+    expected.update(PORTABLE.values())
+    if set(digests) != expected | PROOFS:
         raise ValueError(f"Missing, extra or mismatched assets for {TAG}")
     if not all(re.fullmatch(r"[a-f0-9]{64}", digest) for digest in digests.values()):
         raise ValueError("Invalid asset digest")
@@ -81,7 +100,7 @@ UPDATES = update_inventory(json.loads(update_file.read_text())) if update_file.e
 
 def validate_buttons(actions):
     targets = [a["href"][5:] for a in actions if a["href"].startswith("@get:")]
-    if targets != list(PACKAGES):
+    if targets != ["mac-arm", "mac-intel", *INSTALLERS]:
         raise ValueError("Download buttons must match the five platform keys in order")
 
 
@@ -119,35 +138,15 @@ def verify(response, directory=None):
 
 def readme_section():
     site = "https://ferx.github.io/sparkline-studio-site/"
-    available = SOURCE in DIGESTS
     lines = [
         "# SparkLine Studio", "",
-        "SparkLine Studio è un’applicazione desktop per disegnare, progettare scatole, "
-        "disporre i pezzi sul foglio e visualizzare l’anteprima di lavorazioni con controller GRBL.", "",
-        f"La [beta {REVISION}]({PAGE}) è in sviluppo. Le verifiche sui sistemi operativi e "
-        f"sui dispositivi sono in corso. Consulta la [guida alle funzioni]({site}) o segnala "
-        f"i problemi ordinari nelle [Issues]({REPO}/issues). Evita di pubblicare progetti "
-        "riservati, dati personali o dettagli di vulnerabilità.", "",
-        (f"L’archivio qui sotto contiene i sorgenti corrispondenti ai cinque pacchetti della beta {REVISION}."
-         if available else f"I sorgenti della beta {REVISION} non sono ancora disponibili in questo repository."),
-        "", "## English", "",
-        "SparkLine Studio is a desktop application for drawing, designing boxes, nesting parts "
-        "and previewing jobs for GRBL controllers.", "",
-        f"[Beta {REVISION}]({PAGE}) is under development. Operating system and device testing is ongoing. "
-        f"See the [feature guide]({site}en/) and use [Issues]({REPO}/issues) for ordinary bugs. "
-        "Keep private projects, personal information and vulnerability details out of public reports.", "",
-        (f"The archive below contains the sources corresponding to the five beta {REVISION} packages."
-         if available else f"The sources for beta {REVISION} are not yet available in this repository."),
-        "", f"## Download · {TAG}", "",
-        "| Sistema / System | File | Impronta / Checksum |", "| --- | --- | --- |",
+        f"[Download {TAG}]({PAGE}) · [User guide]({site}en/) · [Source]({SOURCE_URL})",
+        f"[Guida italiana]({site}) · [Sorgenti]({SOURCE_URL})", "",
+        "AGPL-3.0-only · [Component licenses](NOTICE.md)", "",
+        "## Downloads", "",
+        "Choose macOS Intel or Apple Silicon, Windows x64, or Linux x86_64 or ARM64.", "",
     ]
-    systems = {"mac-arm": "macOS Apple Silicon", "mac-intel": "macOS Intel", "windows": "Windows x64",
-               "linux-x64": "Linux x86_64", "linux-arm": "Linux ARM64"}
-    rows = [(systems[key], name) for key, name in PACKAGES.items()]
-    if available:
-        rows.append(("Sorgenti / Sources", SOURCE))
-    for label, name in rows:
-        lines.append(f"| {label} | [{name}]({BASE}{name}) | [SHA-256]({BASE}{name}.sha256) |")
+    lines.extend(f"- [{name}]({BASE}{name})" for name in sorted(DIGESTS))
     return "\n".join(lines)
 
 

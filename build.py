@@ -162,7 +162,7 @@ class Site:
         addresses, @name#part a place in that page, @get:file a package of the
         current release; anything else is taken as it is."""
         if target.startswith("@get:"):
-            return release.BASE + release.PACKAGES[target[5:]]
+            return release.BASE + release.DOWNLOADS[target[5:]]
         named = {
             "@source": release.REPO, "@releases": release.PAGE, "@issues": release.REPO + "/issues",
             "@download": self.link(here, "download"), "@features": self.link(here, "features"),
@@ -810,7 +810,7 @@ class Site:
         if "under" in p:
             note += f'<p class="fine">{e(p["under"].replace("{revision}", REVISION))}</p>'
         if key == "download":
-            blocks.insert(0, self.demo(here))
+            blocks.insert(2, self.demo(here))
         if key in ("download", "status"):
             source = t["sources"]
             if release.SOURCE in release.DIGESTS:
@@ -820,7 +820,12 @@ class Site:
                     {"label": "SHA-256", "href": release.BASE + release.SOURCE + ".sha256"},
                 ], main=False)
             else:
-                note += f'<p class="fine">{e(source["pending"].replace("{revision}", REVISION))}</p>'
+                note += self.buttons(here, [
+                    {"label": source["available"].replace("{revision}", REVISION),
+                     "href": release.SOURCE_URL},
+                    {"label": "SHA256SUMS", "href": release.BASE + "SHA256SUMS"},
+                    {"label": "Ed25519", "href": release.BASE + "SHA256SUMS.sig"},
+                ], main=False)
         prose = "prose project" if key == "status" else "prose"
         body = f"""{self.head(p['title'], lead, note=note)}
 {local}<div class="{prose}">{''.join(blocks)}</div>
