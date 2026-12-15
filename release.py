@@ -35,7 +35,7 @@ PORTABLE = {
 }
 PROOFS = {"SHA256SUMS", "SHA256SUMS.sig", "SparkLine-beta-public.pem"}
 DOWNLOADS = {**PACKAGES, **INSTALLERS, **PORTABLE}
-SOURCE_COMMIT = "6297fb327ce57e26e9fc8f8fbbb02d0d813c6cf6"
+SOURCE_COMMIT = "04eca6463ca0ed42700c24eee99a6841e9595381"
 SOURCE_URL = f"{REPO}/tree/{TAG}"
 SOURCE = f"SparkLine-Studio-source-{REVISION}.tar.gz"
 

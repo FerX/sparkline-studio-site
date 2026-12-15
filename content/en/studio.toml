@@ -72,7 +72,7 @@ sim = "Try the simulator with the rosette"
 tip = ["Check the chip in About This Mac. Select Intel if your Mac does not use Apple silicon.", "For 64-bit Windows. Choose Setup to install the app for your user account.", "Choose DEB for Debian and derivatives or AppImage for a portable copy. Check your system architecture."]
 choose = "Select processor and format"
 availability = "Free and open-source beta · AGPL-3.0-only"
-beta = "Compatibility is still being verified. Read the notes for your system before installing."
+beta = "Keep a copy of your original projects. Beta 770 cannot reopen files saved in 783 (schema 39). Read the notes for your system before installing."
 
 [play]
 label = "Interactive illustration"
