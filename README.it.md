@@ -85,10 +85,10 @@ quello chiaro e la scelta resta memorizzata nel browser.
   del loro contenuto (`style.css?v=…`): quando un file cambia il browser lo
   riscarica, senza mostrare la versione vecchia tenuta in memoria.
 
-Il sito si presenta come prodotto finito: non porta etichette di anteprima,
-di funzione in arrivo o di stato delle prove. Non usa righelli, coordinate
-o altre imitazioni dell’interfaccia del programma: l’audit esterno
-(`research/sito-audit-esterno-2026-12-08.md` nel programma) le ha trovate
+Il sito pubblicato descrive le funzioni della beta disponibile. Le diciture
+di anteprima e lo stato delle prove restano nella bozza locale.
+Evita righelli, coordinate o altre imitazioni dell’interfaccia. L’audit esterno
+(`research/sito-audit-esterno-2026-12-08.md` nel programma) li ha trovati
 d’ostacolo alla lettura.
 
 ### Regole di scrittura
@@ -180,6 +180,20 @@ la schermata compare sopra l’elenco e `alt` ne è descrizione e didascalia.
 Anche una funzione può avere `image` e `alt`: è la sua immagine di
 dettaglio, mostrata piccola sotto la descrizione e ingrandita con un clic.
 Le due lingue devono dichiararla sulla stessa funzione.
+
+Per una dimostrazione breve usa invece `steps`, con una voce per passaggio
+e i campi `image`, `label` e `alt`. Segui l’esempio di **Duplica avanzato**.
+Mantieni gli stessi nomi di immagine e lo stesso ordine in entrambe le
+lingue. La didascalia descrive il cambiamento visibile. La dimostrazione
+parte solo su richiesta. Senza JavaScript i passaggi rimangono in sequenza
+con il collegamento al fotogramma originale.
+
+Nella bozza per la prossima beta, `since` indica la prima build che
+contiene il comportamento descritto. Se supera `APP_REVISION`, la ricerca
+e la scheda riportano «In sviluppo». Prima di pubblicare, controlla che
+tutte le funzioni annunciate siano nella beta distribuita e verifica
+le note sul formato dei progetti. Mantieni separato il controllo interno
+delle prove dell’operatore.
 
 Una funzione che è uno strumento o un comando può dire anche come si usa:
 
@@ -276,7 +290,18 @@ il foglio di stile mostra quella del tema in uso e il browser non scarica
 l’altra, perché un’immagine nascosta con caricamento differito non viene
 richiesta.
 
-Le schermate non mostrano un progetto di prova ma disegni dimostrativi,
+Per la bozza delle novità fino alla 792, le immagini `d-studio-*` sono
+fotogrammi della 792 isolata, anche per i comandi già presenti nella 783.
+Sono indipendenti dalla serie ordinaria di `screens.py all`. Per rifarle
+usa la copia dedicata, lo stesso tema e la stessa lingua della pagina,
+poi ritaglia con `screens.cut`. Acquisisci le tre posizioni di Duplica,
+lo sviluppo del dodecaedro a 0, 60 e 100%, l’ordine automatico con i due
+esempi di distanza e i tre criteri di attesa sul profilo virtuale.
+Per le automazioni usa l’indirizzo riservato `example.invalid` senza
+premere il pulsante di prova reale. Verifica ciascuna immagine anche
+ingrandita e controlla le quattro combinazioni di tema e lingua.
+
+Le schermate ordinarie mostrano disegni dimostrativi,
 generati da `tools/demo_project.py` come veri file di progetto `.spark`.
 Ogni scena mette in luce una famiglia di funzioni:
 

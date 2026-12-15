@@ -128,7 +128,8 @@ def menu_icon(key: str) -> str:
 
 def command_layout(areas: list[dict]) -> list:
     """Validate the shared translation order before pairing localized names."""
-    return [(area["scene"], [[(item.get("image"), item.get("keys"))
+    return [(area["scene"], [[(item.get("image"), item.get("keys"), item.get("since"),
+                               [step["image"] for step in item.get("steps", [])])
                               for item in group["features"]] for group in area["group"]])
             for area in areas]
 
@@ -671,6 +672,7 @@ class Site:
 <section class="tool-tour" id="{e(h['areas_id'])}">
 <div class="tour-heading"><h2>{e(h['workspace'])}</h2>
 <a class="feature-link go" href="{self.link(here,'features')}">{e(w['contents'])}</a></div>
+{self.updates_link(here)}
 {controls}
 <div class="tour-pages">
 <section class="highlight workspace">
@@ -715,6 +717,69 @@ class Site:
         title = f"{t['name']} — {h['title']} {h['accent']}"
         self.layout(here, title, h["description"], body, "home", ("story.js",), h["strings"])
 
+    def availability(self, feature: dict) -> str:
+        if feature.get("since", 0) <= int(REVISION):
+            return ""
+        return f'<span class="in-development">{e(self.t["updates"]["preview"])} · {feature["since"]}</span>'
+
+    def updates_link(self, here: str) -> str:
+        u = self.t["updates"]
+        return (f'<a class="feature-link go" href="{self.link(here, "features")}#{e(u["id"])}">'
+                f'{e(u["link"])}</a>')
+
+    def updates(self, here: str) -> str:
+        u = self.t["updates"]
+        commands = [(x["since"], self.link(here, "features", a["slug"]) + "#" + feature_id(g, x), x["name"])
+                    for a in self.areas for g in a["group"] for x in g["features"] if "since" in x]
+        commands.sort(key=lambda row: -row[0])
+        groups = []
+        for preview in (False, True):
+            links = [f'<li><a href="{url}">{e(name)}</a></li>'
+                     for rev, url, name in commands
+                     if (rev > int(REVISION)) == preview]
+            if not links:
+                continue
+            title = u["preview"] if preview else u["released"].format(revision=REVISION)
+            note = f'<p>{e(u["notice"].format(revision=REVISION))}</p>' if preview else ""
+            compatibility = "" if preview else f'<p class="fine">{e(u["compatibility"])}</p>'
+            groups.append(f'<div><h3>{e(title)}</h3>{note}<ul>{"".join(links)}</ul>{compatibility}</div>')
+
+        return f"""<section class="updates" id="{e(u['id'])}">
+<h2>{e(u['title'])}</h2>
+{self.scan_example()}
+<div class="update-groups">{''.join(groups)}</div></section>"""
+
+    def scan_example(self) -> str:
+        u = self.t["updates"]
+        # Rounded software estimates in seconds for the same two 20 mm squares.
+        options, views = "", ""
+        for gap, times in ((1, (216, 221)), (80, (611, 222))):
+            checked = " checked" if gap == 80 else ""
+            options += (f'<label><input type="radio" name="gap" aria-controls="gap-{gap}"'
+                        f' value="{gap}"{checked}><span>{gap} mm</span></label>')
+            bars = ""
+            for mode, seconds in zip(("together", "individual"), times):
+                bars += (f'<div><span>{e(u[mode])}</span><b>{seconds // 60} min {seconds % 60:02} s</b></div>'
+                         f'<meter min="0" max="611" value="{seconds}" aria-label="{e(u[mode])}"></meter>')
+            winner = u["together"] if times[0] < times[1] else u["individual"]
+            x = (180 - gap - 40) / 2
+            views += f"""<div class="scan-view" id="gap-{gap}">
+<svg viewBox="0 0 180 32" fill="none" aria-hidden="true">
+<path stroke="var(--cut)" stroke-width=".6" stroke-dasharray="2 1" d="M{x+20} 16h{gap}"/>
+<g stroke="var(--shape)" stroke-width=".6" fill="url(#hatch)">
+<rect x="{x}" y="6" width="20" height="20"/><rect x="{x+20+gap}" y="6" width="20" height="20"/>
+</g></svg>
+{bars}<p>{e(u['chosen'])} · <strong>{e(winner)}</strong></p></div>"""
+        status = u["preview"] if int(REVISION) < 787 else u["released"].format(revision=REVISION)
+        return f"""<div class="scan-example">
+<div><p class="layer">{e(u['example'])} · {e(status)}</p>
+<h3>{e(u['question'])}</h3><p>{e(u['explanation'])}</p><p class="fine">{e(u['setup'])}</p></div>
+<fieldset><legend>{e(u['gap'])}</legend>{options}
+<svg width="0" height="0" aria-hidden="true"><defs>
+<pattern id="hatch" width="2" height="2" patternUnits="userSpaceOnUse">
+<path stroke="var(--shape)" stroke-width=".45" d="M0 1h2"/></pattern></defs></svg>
+{views}</fieldset></div>"""
+
     def directory(self, here: str) -> str:
         labels = self.t["search"]
         links = []
@@ -733,7 +798,7 @@ class Site:
                     links.append(
                         f'<li data-words="{e(words)}" data-alias="{e(aliases)}"><a href="{url}#{fragment}">'
                         f'<strong>{e(feature["name"])}</strong>{key}'
-                        f'<small>{e(area["title"])} · {e(group["title"])}</small></a></li>'
+                        f'<small>{e(area["title"])} · {e(group["title"])}</small>{self.availability(feature)}</a></li>'
                     )
         return f"""<section class="finder" id="search" aria-label="{e(labels['label'])}">
 <div role="search" hidden>
@@ -840,8 +905,27 @@ class Site:
         f = t["features"]
         body = f"""{self.head(f['title'], f['lead'])}
 {self.directory(here)}
+{self.updates(here)}
 <section class="section">{self.overview(here)}</section>"""
         self.layout(here, f["title"], f["description"], body, "features", ("search.js",))
+
+    def command_picture(self, here: str, feature: dict) -> str:
+        """Keep each step readable and zoomable even without scripting."""
+        steps = feature.get("steps")
+        if not steps:
+            if not feature.get("image"):
+                return ""
+            return self.shot(here, feature["image"], feature["alt"], small=True)
+        f = self.t["features"]
+        buttons = "".join(f'<button type="button">{e(step["label"])}</button>' for step in steps)
+        frames = "".join(self.shot(here, step["image"], step["alt"], step["alt"], small=True)
+                         for step in steps)
+        return f"""<div class="walkthrough">
+<div class="walkthrough-bar" hidden>
+<div class="choices" role="group" aria-label="{e(feature['name'])}">{buttons}</div>
+<button type="button" class="replay" data-play-label="{e(f['play_steps'])}"
+ data-pause-label="{e(f['pause_steps'])}">{e(f['play_steps'])}</button>
+</div>{frames}</div>"""
 
     def area(self, index: int) -> None:
         t, a = self.t, self.areas[index]
@@ -854,9 +938,9 @@ class Site:
             use = "".join(
                 f"<dt>{e(f[label])}</dt><dd>{e(x[label])}</dd>" for label in ("how", "after") if x.get(label)
             )
-            picture = self.shot(here, x["image"], x["alt"], small=True) if x.get("image") else ""
+            picture = self.command_picture(here, x)
             notes = f'<dl class="use">{use}</dl>' if use else ""
-            return (f'<li><details id="{fragment}"><summary><strong>{e(x["name"])}{key}</strong></summary>'
+            return (f'<li><details id="{fragment}"><summary><strong>{e(x["name"])}{key}{self.availability(x)}</strong></summary>'
                     f'<div><p>{e(x["text"])}</p>{notes}{picture}</div></details></li>')
 
         sections = ""

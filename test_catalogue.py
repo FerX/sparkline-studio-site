@@ -65,8 +65,72 @@ class CatalogueTests(unittest.TestCase):
             site.sites = sites
             listing = site.directory(site.path("features"))
             self.assertRegex(listing, f'data-alias="{alias}"><a href="[^"]+"><strong>{name}</strong>')
-            self.assertEqual(listing.count('data-alias="'), 360)
+            self.assertEqual(listing.count('data-alias="'), 380)
         sites[1].areas[0]["group"][0]["features"].reverse()
+        with self.assertRaisesRegex(ValueError, "translations"):
+            sites[0].directory(sites[0].path("features"))
+
+    def test_feature_availability_follows_download_revision_in_both_languages(self):
+        for lang in build.LANGS:
+            site = build.Site(lang)
+            here = site.path("features")
+            with patch.object(build, "REVISION", "783"):
+                pages = site.build()
+                news = site.updates(here)
+                self.assertIn(news, pages[here + "index.html"])
+                for page in ("home", "download"):
+                    self.assertIn(site.updates_link(site.path(page)), pages[site.path(page) + "index.html"])
+                links = re.findall(r'href="([^"]+#cmd-[^"]+)"', news)
+                self.assertEqual(len(set(links)), 20)
+                listing = site.directory(here)
+                self.assertTrue(all(f'href="{link}"' in listing for link in links))
+                self.assertEqual(listing.count('class="in-development"'), 16)
+                self.assertEqual(sum(body.count('class="in-development"')
+                                     for page, body in pages.items() if page != here + "index.html"), 16)
+            with patch.object(build, "REVISION", "791"):
+                self.assertEqual(site.directory(here).count('class="in-development"'), 5)
+            with patch.object(build, "REVISION", "792"):
+                self.assertNotIn('class="in-development"', site.directory(here))
+                self.assertNotIn(site.t["updates"]["preview"], site.updates(here))
+                self.assertTrue(all(f'href="{link}"' in site.updates(here) for link in links))
+
+    def test_update_pictures_have_localised_captions_and_both_themes(self):
+        for lang in build.LANGS:
+            site = build.Site(lang)
+            names = set()
+            tours = 0
+            for area in site.areas:
+                here = site.path("features", area["slug"])
+                for group in area["group"]:
+                    for item in group["features"]:
+                        if "since" not in item:
+                            continue
+                        picture = site.command_picture(here, item)
+                        frames = item.get("steps", [item])
+                        if "steps" in item:
+                            tours += 1
+                            self.assertEqual(len(frames), 3)
+                            self.assertIn('class="walkthrough-bar" hidden', picture)
+                            self.assertIn(site.t["features"]["play_steps"], picture)
+                            self.assertEqual(picture.count("<figcaption"), len(frames))
+                            for frame in frames:
+                                self.assertIn(build.e(frame["label"]), picture)
+                        for frame in frames:
+                            names.add(frame["image"])
+                            self.assertTrue(frame["alt"].strip())
+                            for theme in build.THEMES:
+                                path = f'static/img/screens/{lang}/{theme}/{frame["image"]}.jpg'
+                                self.assertGreater(min(build.jpeg_size(build.ROOT / path)), 120)
+                                self.assertEqual(picture.count(build.stamped(path)), 2)
+            self.assertEqual((tours, len(names)), (4, 28))
+
+    def test_translated_steps_cannot_silently_change_order(self):
+        sites = [build.Site(lang) for lang in build.LANGS]
+        for site in sites:
+            site.sites = sites
+        item = next(x for a in sites[1].areas for g in a["group"]
+                    for x in g["features"] if "steps" in x)
+        item["steps"].reverse()
         with self.assertRaisesRegex(ValueError, "translations"):
             sites[0].directory(sites[0].path("features"))
 
@@ -75,7 +139,8 @@ class CatalogueTests(unittest.TestCase):
         for site in sites:
             site.sites = sites
             pages = site.build()
-            listing = pages[site.path("features") + "index.html"]
+            listing = site.directory(site.path("features"))
+            self.assertIn(listing, pages[site.path("features") + "index.html"])
             links = re.findall(r'href="([^"]+#cmd-[^"]+)"', listing)
             expected = sum(len(group["features"]) for a in site.areas for group in a["group"])
             self.assertEqual(len(links), expected)

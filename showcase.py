@@ -161,6 +161,7 @@ def download(site, here, revision, icon, sources, image):
 {options(SYSTEMS.keys(), p['os'], 'systems')}
 {panels}
 <p class="fine">{e(p['beta'])}</p>
+{site.updates_link(here)}
 <details class="archives"><summary>{e(p['all'])}</summary>{more}
 <p>{e(page['under'].replace('{revision}', revision))}</p>
 {site.buttons(here, page['actions'][-1:], main=False)}{sources}</details></div>
