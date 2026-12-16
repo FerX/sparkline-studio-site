@@ -252,3 +252,72 @@ main :is(.experiment, .get-app, .design, .origin, .watch-page) p:not([class]) {
 @media (prefers-reduced-motion: reduce) {
   .experiment *, .tour-pages * { animation: none !important; transition: none !important; }
 }
+
+/* Release notes share their links and availability with the command index. */
+.in-development {
+  display: block; color: var(--cut); font-size: .8rem; font-weight: 550; margin-top: 3px;
+}
+.updates { padding: 36px 0; margin-bottom: var(--space); border-block: 1px solid var(--rule); }
+.scan-example, .update-groups {
+  display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 6vw, 90px);
+}
+.scan-example { align-items: center; padding: 32px 0; }
+.scan-example h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.15; text-wrap: balance; }
+.scan-example p:not(.layer), .update-groups p { margin: 14px 0 0; }
+.scan-example fieldset { border: 0; padding: 0; min-width: 0; margin: 0; text-align: center; }
+.scan-example legend { margin: 0 auto 10px; font-size: .95rem; }
+.scan-example label { display: inline-flex; cursor: pointer; margin: 0 3px; }
+.scan-example input { position: absolute; opacity: 0; }
+.scan-example label span { padding: 7px 22px; border: 1px solid var(--rule); border-radius: 6px; }
+.scan-example input:checked + span { background: var(--shape); color: var(--paper); }
+.scan-example input:focus-visible + span { outline: 2px solid var(--cut); outline-offset: 3px; }
+.scan-view { text-align: left; }
+.scan-view svg { width: 100%; display: block; }
+.scan-example fieldset:has([value="80"]:checked) #gap-1,
+.scan-example fieldset:has([value="1"]:checked) #gap-80 { display: none; }
+.scan-view div { display: flex; justify-content: space-between; gap: 8px; }
+.scan-view b { font: 1rem/1.5 var(--mono); }
+.scan-view meter { display: block; width: 100%; height: 12px; margin: 3px 0 10px; }
+.scan-view meter::-webkit-meter-bar { background: var(--rule); border: 0; }
+.scan-view meter::-webkit-meter-optimum-value { background: var(--shape); }
+.scan-view meter::-moz-meter-bar { background: var(--shape); }
+.scan-view strong { color: var(--cut); }
+.update-groups { grid-template-columns: 1fr 2fr; border-top: 1px solid var(--rule); padding-top: 26px; }
+.update-groups > :only-child { grid-column: 1 / -1; }
+.update-groups p { color: var(--muted); }
+.update-groups ul { list-style: none; padding: 0; margin: 12px 0; }
+.update-groups div:last-child ul { columns: 15rem 2; column-gap: 28px; }
+.update-groups li { padding: 5px 0; break-inside: avoid; }
+.update-groups a { color: var(--shape); text-underline-offset: 4px; }
+.update-groups a:hover { color: var(--cut); }
+@media (max-width: 760px) {
+  .scan-example, .update-groups { grid-template-columns: 1fr; }
+}
+
+.walkthrough-bar {
+  display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between;
+  margin-top: 16px; gap: 0 12px;
+}
+.walkthrough .choices { gap: 0 14px; }
+.walkthrough button { font-size: .88rem; padding-block: 10px; }
+.walkthrough .replay { color: var(--cut); }
+.walkthrough .replay::before { content: "▶"; font-size: .75em; margin-right: 6px; }
+.walkthrough .playing::before { content: "Ⅱ"; }
+.walkthrough .shot figcaption { text-align: left; margin-top: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .walkthrough .shot { animation: reveal-frame .2s ease-out; }
+  @keyframes reveal-frame { from { opacity: .35; } }
+}
+@media (min-width: 880px) {
+  .manual li:has(details[open] .walkthrough) { grid-column: 1 / -1; }
+  .manual details[open] > div:has(.walkthrough) {
+    display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr; column-gap: 48px; align-items: start; padding-right: 0;
+  }
+  .manual .walkthrough { grid-area: 1 / 2 / 3 / 3; }
+  .walkthrough-bar { margin-top: -10px; }
+}
+
+.guide-preview { margin: 1.5rem 0; padding-block: 1rem; border-block: 1px solid var(--rule); }
+.guide-preview .shot img { max-height: 28rem; object-fit: contain; }
+.guide-preview h4 { margin: .5rem 0; font-size: 1.2rem; }

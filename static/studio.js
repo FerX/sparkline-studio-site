@@ -14,6 +14,7 @@
     buttons.forEach((button, i) => button.addEventListener("click", () => choose(i)));
     choose(index);
     group.hidden = false;
+    return choose;
   }
   choices(one(".tour-choices"), (i) => show(all(".tour-pages > section"), i));
   choices(one(".file-options"), (i) => show(all(".file-option"), i));
@@ -64,6 +65,48 @@
     rows.forEach((row) => row.addEventListener("toggle", refresh));
     button.hidden = false;
     refresh();
+  }
+
+  // Manual steps and optional timed playback use the same zoomable captures.
+  for (const walkthrough of all(".walkthrough")) {
+    const bar = one(".walkthrough-bar", walkthrough);
+    const group = one(".choices", bar);
+    const play = one(".replay", bar);
+    const frames = all("figure", walkthrough);
+    let current = 0;
+    let timer;
+    function pause() {
+      clearInterval(timer);
+      timer = undefined;
+      play.textContent = play.dataset.playLabel;
+      play.classList.remove("playing");
+    }
+    const choose = choices(group, index => {
+      current = index;
+      show(frames, index);
+    });
+    bar.hidden = false;
+    group.addEventListener("click", pause);
+    walkthrough.addEventListener("click", event => {
+      if (event.target.closest(".shot a")) pause();
+    });
+    play.addEventListener("click", () => {
+      if (timer) return pause();
+      play.textContent = play.dataset.pauseLabel;
+      play.classList.add("playing");
+      timer = setInterval(() => {
+        if (document.hidden || !walkthrough.getClientRects().length) return pause();
+        choose((current + 1) % frames.length);
+      }, 3200);
+    });
+    walkthrough.closest("details").addEventListener("toggle", event => {
+      if (!event.target.open) pause();
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) pause();
+      }).observe(walkthrough);
+    }
   }
 
   const demo = one("[data-play]");
