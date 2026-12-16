@@ -81,7 +81,13 @@ class CatalogueTests(unittest.TestCase):
                 for page in ("home", "download"):
                     self.assertIn(site.updates_link(site.path(page)), pages[site.path(page) + "index.html"])
                 links = re.findall(r'href="([^"]+#cmd-[^"]+)"', news)
-                self.assertEqual(len(set(links)), 20)
+                self.assertEqual(len(set(links)), 21)
+                self.assertIn(site.t["updates"]["windows"], news)
+                self.assertIn("793", news)
+                html = "".join(pages.values())
+                self.assertEqual(html.count('class="guide-preview"'), 4)
+                for image in ("panel", "travel", "cube", "air"):
+                    self.assertEqual(html.count(build.stamped(f"static/img/guide/{image}.webp")), 2)
                 listing = site.directory(here)
                 self.assertTrue(all(f'href="{link}"' in listing for link in links))
                 self.assertEqual(listing.count('class="in-development"'), 16)

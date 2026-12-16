@@ -317,3 +317,7 @@ main :is(.experiment, .get-app, .design, .origin, .watch-page) p:not([class]) {
   .manual .walkthrough { grid-area: 1 / 2 / 3 / 3; }
   .walkthrough-bar { margin-top: -10px; }
 }
+
+.guide-preview { margin: 1.5rem 0; padding-block: 1rem; border-block: 1px solid var(--rule); }
+.guide-preview .shot img { max-height: 28rem; object-fit: contain; }
+.guide-preview h4 { margin: .5rem 0; font-size: 1.2rem; }

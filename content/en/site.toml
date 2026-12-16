@@ -67,7 +67,7 @@ source = "GitHub"
 channel = "YouTube"
 issues = "Issues"
 language = "Language"
-revision = "Revision {revision}"
+revision = "Beta {revision}"
 
 [home]
 description = "SparkLine Studio is free, open-source software for designing, engraving and cutting with a GRBL laser. Available for macOS, Windows and Linux."
@@ -727,9 +727,13 @@ meta = "54 objects · 200 × 200 mm · No machine needed"
 steps = ["Open the .spark file from the File menu. Look for the rosette with blue petals in the middle of the page.", "In the Machine panel, open the options next to Connect and choose “Connect to simulator”. Check that the built-in GRBL simulator is selected.", "Open the “Processing” tab and choose “Preview”. Press “Play” to follow the path. Drag the Position slider to jump to another point."]
 
 [updates]
+earlier = "Previous view"
+guide = "Beta 793"
+intro = "Screenshots show the Italian interface in dark mode."
+windows = "On Windows, build 793 distinguishes access denied, files in use and reported security blocks when an update fails to start. See About for details. The Windows packages for beta 793 have no Authenticode signature."
 id = "updates"
-link = "What’s new in SparkLine Studio"
-title = "What’s new in SparkLine Studio"
+link = "What’s new through build 793"
+title = "What’s new through build 793"
 released = "In beta {revision}"
 preview = "In development"
 notice = "These features are still in testing. The beta {revision} download does not include them."

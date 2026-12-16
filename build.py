@@ -731,6 +731,10 @@ class Site:
         u = self.t["updates"]
         commands = [(x["since"], self.link(here, "features", a["slug"]) + "#" + feature_id(g, x), x["name"])
                     for a in self.areas for g in a["group"] for x in g["features"] if "since" in x]
+        guide_links = "".join(
+            f'<li><a href="{self.link(here, "features", a["slug"])}#{feature_id(g, x)}">{e(x["guide_title"])}</a></li>'
+            for a in self.areas for g in a["group"] for x in g["features"] if "guide_image" in x
+        )
         commands.sort(key=lambda row: -row[0])
         groups = []
         for preview in (False, True):
@@ -746,6 +750,8 @@ class Site:
 
         return f"""<section class="updates" id="{e(u['id'])}">
 <h2>{e(u['title'])}</h2>
+<div class="update-groups"><div><h3>{e(u["guide"])}</h3><p>{e(u["intro"])}</p></div>
+<div><ul>{guide_links}</ul><p>{e(u["windows"])}</p></div></div>
 {self.scan_example()}
 <div class="update-groups">{''.join(groups)}</div></section>"""
 
@@ -793,7 +799,7 @@ class Site:
                 for k, feature in enumerate(group["features"]):
                     fragment = feature_id(group, feature)
                     aliases = " ".join(site.areas[i]["group"][j]["features"][k]["name"] for site in others)
-                    words = " ".join(feature.get(field, "") for field in ("text", "how", "after"))
+                    words = " ".join(feature.get(field, "") for field in ("text", "how", "after", "guide_title", "guide_text"))
                     key = f'<kbd>{e(feature["keys"])}</kbd>' if feature.get("keys") else ""
                     links.append(
                         f'<li data-words="{e(words)}" data-alias="{e(aliases)}"><a href="{url}#{fragment}">'
@@ -939,9 +945,20 @@ class Site:
                 f"<dt>{e(f[label])}</dt><dd>{e(x[label])}</dd>" for label in ("how", "after") if x.get(label)
             )
             picture = self.command_picture(here, x)
+            preview = ""
+            if "guide_image" in x:
+                src = self.root(here) + stamped(f'static/img/guide/{x["guide_image"]}.webp')
+                title = e(x["guide_title"])
+                words = e(x["guide_text"])
+                preview = f"""<div class="guide-preview">
+<p class="layer">{e(t["updates"]["guide"])}</p><h4>{title}</h4><p>{words}</p>
+<figure class="shot"><a href="{src}" title="{e(f['zoom'])}">
+<img src="{src}" alt="{title}" loading="lazy"><span class="chip small zoom" aria-hidden="true">{e(f['zoom_short'])}</span></a>
+<figcaption>{e(t["updates"]["intro"])}</figcaption></figure></div>"""
+                preview += f'<p class="layer">{e(t["updates"]["earlier"])}</p>'
             notes = f'<dl class="use">{use}</dl>' if use else ""
             return (f'<li><details id="{fragment}"><summary><strong>{e(x["name"])}{key}{self.availability(x)}</strong></summary>'
-                    f'<div><p>{e(x["text"])}</p>{notes}{picture}</div></details></li>')
+                    f'<div>{preview}<p>{e(x["text"])}</p>{notes}{picture}</div></details></li>')
 
         sections = ""
         for g in a["group"]:
