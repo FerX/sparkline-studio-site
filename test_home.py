@@ -43,6 +43,12 @@ class HomeTests(unittest.TestCase):
                     s = site.t["support"]
                     home = pages[site.path("home") + "index.html"]
                     self.assertEqual(s["label"] in home, bool(kofi or github))
+                    hero = home.split('class="hero-copy"', 1)[1].split('</section>', 1)[0]
+                    self.assertEqual('class="hero-support"' in hero, bool(kofi or github))
+                    if kofi or github:
+                        self.assertLess(hero.index('class="button primary"'), hero.index('class="hero-support"'))
+                    self.assertEqual([a["href"] for a in Elements(hero).all("a") if a["href"] in (kofi, github)],
+                                     [url for url in (kofi, github) if url])
                     if kofi or github:
                         self.assertIn(site.link(site.path("home"), "status") + "#" + s["id"], home)
                     for key in ("status", "download"):

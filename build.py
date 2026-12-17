@@ -47,7 +47,7 @@ SITE_URL = f"https://{release.SITE_DOMAIN}"
 THEMES = ("dark", "light")
 STUDIO_IMAGES = "static/img/studio/"
 # Add public creator links only after checking their payment options as a visitor.
-KOFI_URL = ""
+KOFI_URL = "https://ko-fi.com/sparklinestudio"
 GITHUB_SPONSORS_URL = "https://github.com/sponsors/FerX"
 
 e = html.escape
@@ -337,10 +337,28 @@ class Site:
         s = self.t["support"]
         return [{"label": s["label"], "href": "@status#" + s["id"]}]
 
+    def support_options(self) -> list[dict]:
+        s = self.t["support"]
+        return [{"label": s[key], "href": url} for key, url in
+                (("kofi", KOFI_URL), ("github", GITHUB_SPONSORS_URL)) if url]
+
+    def hero_support(self) -> str:
+        links = "".join(
+            f'<a href="{e(item["href"])}" rel="noreferrer">{e(item["label"])}</a>'
+            for item in self.support_options()
+        )
+        if not links:
+            return ""
+        s = self.t["support"]
+        return f"""<div class="hero-support" role="group" aria-label="{e(s['label'])}">
+<span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+<path d="M12 21 3.6 12.5C-1 7.6 5.2.1 10.1 4.7L12 6.6l1.9-1.9c4.9-4.6 11.1 2.9 6.5 7.8Z"/></svg>
+{e(s['title'])}</span>{links}</div>"""
+
     def support(self, here: str) -> str:
         s = self.t["support"]
-        options = [{"label": s[key], "href": url} for key, url in
-                   (("kofi", KOFI_URL), ("github", GITHUB_SPONSORS_URL)) if url]
+        options = self.support_options()
         if not options:
             return ""
         business = f'<p class="fine">{e(s["business"])}</p>' if GITHUB_SPONSORS_URL else ""
@@ -568,6 +586,7 @@ class Site:
 {e(h['watch'])} <time datetime="PT1M37S">1:37</time></a>
 </div>
 <p class="fine">{e(h['under'])}</p>
+{self.hero_support()}
 </div></section>"""
 
     def sample(self, here: str, sample: dict) -> str:
