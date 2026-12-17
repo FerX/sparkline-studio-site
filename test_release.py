@@ -13,7 +13,7 @@ import review_source
 
 
 def response():
-    return dict(tag_name=release.TAG, html_url=release.PAGE, draft=False, prerelease=True,
+    return dict(tag_name=release.TAG, html_url=release.PAGE, draft=False, prerelease=False,
                 assets=[dict(name=name, digest="sha256:" + digest, state="uploaded",
                              browser_download_url=release.BASE + name)
                         for name, digest in {**release.DIGESTS, **release.UPDATES}.items()])

@@ -68,7 +68,7 @@ source = "GitHub"
 channel = "YouTube"
 issues = "Issues"
 language = "Language"
-revision = "Beta {revision}"
+revision = "0.2.0 Stable · Build {revision}"
 
 [home]
 description = "SparkLine Studio is free, open-source software for designing, engraving and cutting with a GRBL laser. Available for macOS, Windows and Linux."
@@ -77,7 +77,7 @@ title = "From design"
 accent = "to finished piece."
 lead = "Draw, arrange your parts and control your GRBL laser in one app."
 under = "macOS, Windows and Linux"
-download = "Download beta"
+download = "Download SparkLine Studio"
 watch = "Watch the film"
 spot = "https://youtu.be/kWlN9aaWlFg"
 poster_alt = "A laser engraves a wooden door hanger for room 07 beside the outline of number 08."
@@ -185,7 +185,7 @@ text = "LightBurn projects, SVG, PDF and images. Exports G-code, SVG and PDF."
 
 [[home.fact]]
 title = "No subscription"
-text = "The beta is free and open source. No license key is required."
+text = "The app is free and open source. No license key is required."
 
 # The five steps of the scroll story. `links` are area slugs, `readouts` are
 # element ids filled by story.js.
@@ -346,7 +346,7 @@ text = "If a file contains something the app does not handle, it is listed befor
 
 [[home.faq]]
 q = "How much does it cost?"
-a = "Nothing. You can use the beta without a subscription or a license key."
+a = "Nothing. You can use the app without a subscription or a license key."
 
 [[home.faq]]
 q = "Which lasers does it work with?"
@@ -358,7 +358,7 @@ a = "Yes. The built-in GRBL simulator answers like a controller, so you can try 
 
 [[home.faq]]
 q = "Does it open my LightBurn projects?"
-a = "Many .lbrn and .lbrn2 files in format 1 can be opened. This beta may reject smooth nodes and mirrored projects. Text needs embedded outlines. Check the drawing and assign operations in SparkLine before saving as .spark."
+a = "Many .lbrn and .lbrn2 files in format 1 can be opened. This version may reject smooth nodes and mirrored projects. Text needs embedded outlines. Check the drawing and assign operations in SparkLine before saving as .spark."
 
 [[home.faq]]
 q = "Which files does it import and export?"
@@ -374,7 +374,7 @@ a = "Drawing, preparation and machine control work offline. Automatic update che
 
 [home.open]
 layer = "Get involved"
-title = "Help improve the beta"
+title = "Help improve SparkLine Studio"
 lead = "Tell us what went wrong, including your operating system and revision. A small sample project helps us reproduce the problem."
 actions = [
   { label = "How to contribute", href = "@status#contribute" },
@@ -450,8 +450,8 @@ s_trace = "paths"
 [download]
 title = "Download"
 short = "The packages for macOS, Windows and Linux"
-lead = "Choose the free beta for your computer. Licensed under AGPL-3.0-only."
-under = "Beta {revision}. Check About This Mac for the processor. On Linux, use DEB for Debian and derivatives or choose a portable AppImage below."
+lead = "Choose the free package for your computer. Licensed under AGPL-3.0-only."
+under = "0.2.0 Stable · Build {revision}. Check About This Mac for the processor. On Linux, use DEB for Debian and derivatives or choose a portable AppImage below."
 actions = [
   { label = "macOS Apple Silicon · DMG", href = "@get:mac-arm" },
   { label = "macOS Intel · DMG", href = "@get:mac-intel" },
@@ -520,14 +520,14 @@ text = [
 [status]
 title = "The project"
 short = "Architecture, tests, systems, machines and how to contribute"
-lead = "How SparkLine Studio works, where it has been tested and how to help improve the beta."
+lead = "How SparkLine Studio works, where it has been tested and how to help improve SparkLine Studio."
 
 [[status.block]]
 id = "what"
 title = "What it is"
 text = [
   "A native app that brings together what usually takes several programs: vector drawing, box generation, nesting, job preparation and machine control.",
-  "This is a beta version. The program is used every day on one machine, but not every function has been tried on every system and every laser: run new jobs on a scrap piece first and report what goes wrong.",
+  "The program is used every day on one machine, but not every function has been tried on every system and every laser: run new jobs on a scrap piece first and report what goes wrong.",
 ]
 
 [[status.block]]
@@ -730,15 +730,15 @@ steps = ["Open the .spark file from the File menu. Look for the rosette with blu
 
 [updates]
 earlier = "Previous view"
-guide = "Beta 793"
-intro = "Screenshots show the Italian interface in dark mode."
-windows = "On Windows, build 793 distinguishes access denied, files in use and reported security blocks when an update fails to start. See About for details. The Windows packages for beta 793 have no Authenticode signature."
+guide = "0.2.0 Stable"
+intro = "Build 796 includes interface zoom, a two-tone grid and panels that adapt to short windows. Screenshots show the Italian interface in dark mode."
+windows = "On Windows, build 793 distinguishes access denied, files in use and reported security blocks when an update fails to start. See About for details. The Windows packages for 0.2.0 Stable have no Authenticode signature."
 id = "updates"
-link = "What’s new through build 793"
-title = "What’s new through build 793"
-released = "In beta {revision}"
+link = "What’s new in 0.2.0 Stable"
+title = "What’s new in 0.2.0 Stable"
+released = "From build {revision}"
 preview = "In development"
-notice = "These features are still in testing. The beta {revision} download does not include them."
+notice = "These features are still in testing. The build {revision} download does not include them."
 compatibility = "Keep a copy of your originals. Starting with build 784, .spark projects use schema 40, which beta 783 cannot reopen."
 example = "Automatic scan order"
 question = "How much does the gap between parts matter?"

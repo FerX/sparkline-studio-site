@@ -68,7 +68,7 @@ source = "GitHub"
 channel = "YouTube"
 issues = "Segnalazioni"
 language = "Lingua"
-revision = "Beta {revision}"
+revision = "0.2.0 Stable · Build {revision}"
 
 [home]
 description = "SparkLine Studio è il software gratuito e open source per disegnare, incidere e tagliare con un laser GRBL. Disponibile per macOS, Windows e Linux."
@@ -77,7 +77,7 @@ title = "Dal disegno"
 accent = "al pezzo."
 lead = "Disegna, disponi i pezzi e controlla il tuo laser GRBL in un solo programma."
 under = "macOS, Windows e Linux"
-download = "Scarica la beta"
+download = "Scarica SparkLine Studio"
 watch = "Guarda lo spot"
 spot = "https://youtu.be/_BTjrfQ1Dh8"
 poster_alt = "Un laser incide il cartellino in legno della camera 07 accanto al disegno del numero 08."
@@ -185,7 +185,7 @@ text = "Progetti LightBurn, SVG, PDF e immagini. Esporta G-code, SVG e PDF."
 
 [[home.fact]]
 title = "Senza abbonamento"
-text = "La beta è gratuita e open source. Non occorre una chiave di licenza."
+text = "L’app è gratuita e open source. Non occorre una chiave di licenza."
 
 # The five steps of the scroll story. `links` are area slugs, `readouts` are
 # element ids filled by story.js.
@@ -346,7 +346,7 @@ text = "Se un file contiene qualcosa che il programma non gestisce, lo elenca pr
 
 [[home.faq]]
 q = "Quanto costa?"
-a = "Niente. Puoi usare la beta senza abbonamenti o chiavi di licenza."
+a = "Niente. Puoi usare il programma senza abbonamenti o chiavi di licenza."
 
 [[home.faq]]
 q = "Con quali laser funziona?"
@@ -358,7 +358,7 @@ a = "Sì. Il simulatore GRBL integrato risponde come un controller, così provi 
 
 [[home.faq]]
 q = "Apre i miei progetti LightBurn?"
-a = "Puoi aprire molti file .lbrn e .lbrn2 in formato 1. Questa beta può rifiutare nodi morbidi e progetti specchiati. Il testo richiede contorni incorporati. Controlla il disegno e assegna le lavorazioni in SparkLine prima di salvare in .spark."
+a = "Puoi aprire molti file .lbrn e .lbrn2 in formato 1. Questa versione può rifiutare nodi morbidi e progetti specchiati. Il testo richiede contorni incorporati. Controlla il disegno e assegna le lavorazioni in SparkLine prima di salvare in .spark."
 
 [[home.faq]]
 q = "Quali file importa ed esporta?"
@@ -374,7 +374,7 @@ a = "Disegno, preparazione e controllo della macchina funzionano offline. La ric
 
 [home.open]
 layer = "Partecipa"
-title = "Aiutaci a migliorare la beta"
+title = "Aiutaci a migliorare SparkLine Studio"
 lead = "Segnala un problema indicando il sistema e la revisione. Un piccolo progetto di esempio ci aiuta a riprodurlo."
 actions = [
   { label = "Come contribuire", href = "@status#collabora" },
@@ -450,8 +450,8 @@ s_trace = "tracciati"
 [download]
 title = "Download"
 short = "I pacchetti per macOS, Windows e Linux"
-lead = "Scegli il pacchetto della beta gratuita per il tuo computer. Licenza AGPL-3.0-only."
-under = "Beta {revision}. Su Mac controlla il processore in Informazioni su questo Mac. Su Linux scegli il DEB per Debian e derivate o AppImage tra le versioni portatili."
+lead = "Scegli il pacchetto gratuito per il tuo computer. Licenza AGPL-3.0-only."
+under = "0.2.0 Stable · Build {revision}. Su Mac controlla il processore in Informazioni su questo Mac. Su Linux scegli il DEB per Debian e derivate o AppImage tra le versioni portatili."
 actions = [
   { label = "macOS Apple Silicon · DMG", href = "@get:mac-arm" },
   { label = "macOS Intel · DMG", href = "@get:mac-intel" },
@@ -520,14 +520,14 @@ text = [
 [status]
 title = "Il progetto"
 short = "Architettura, test, sistemi, macchine e come contribuire"
-lead = "Come funziona SparkLine Studio, su quali sistemi è stato provato e come contribuire alla beta."
+lead = "Come funziona SparkLine Studio, su quali sistemi è stato provato e come contribuire al progetto."
 
 [[status.block]]
 id = "cosa"
 title = "Che cos’è"
 text = [
   "Un’applicazione nativa che riunisce quello che di solito si fa con più programmi: il disegno vettoriale, la generazione di scatole, il nesting, la preparazione della lavorazione e il controllo della macchina.",
-  "È una versione beta. Il programma è usato ogni giorno su una macchina, ma non tutte le funzioni sono state provate su ogni sistema e su ogni laser: prova i lavori nuovi su un pezzo di scarto e segnala ciò che non va.",
+  "Il programma è usato ogni giorno su una macchina, ma non tutte le funzioni sono state provate su ogni sistema e su ogni laser: prova i lavori nuovi su un pezzo di scarto e segnala ciò che non va.",
 ]
 
 [[status.block]]
@@ -730,15 +730,15 @@ steps = ["Apri il file .spark dal menu File. Al centro della pagina vedrai il ro
 
 [updates]
 earlier = "Vista precedente"
-guide = "Beta 793"
-intro = "Le immagini mostrano la versione italiana in tema scuro."
-windows = "Su Windows la 793 distingue accesso negato, file occupati e blocchi segnalati dalla protezione quando un aggiornamento non si avvia. Consulta Informazioni per i dettagli. I pacchetti Windows della beta 793 sono privi di firma Authenticode."
+guide = "0.2.0 Stable"
+intro = "La build 796 include lo zoom dell’interfaccia, una griglia a due intensità e pannelli che si adattano alle finestre basse. Le immagini mostrano la versione italiana in tema scuro."
+windows = "Su Windows la 793 distingue accesso negato, file occupati e blocchi segnalati dalla protezione quando un aggiornamento non si avvia. Consulta Informazioni per i dettagli. I pacchetti Windows della versione 0.2.0 Stable sono privi di firma Authenticode."
 id = "novita"
-link = "Novità fino alla build 793"
-title = "Novità fino alla build 793"
-released = "Nella beta {revision}"
+link = "Novità della 0.2.0 Stable"
+title = "Novità della 0.2.0 Stable"
+released = "Dalla build {revision}"
 preview = "In sviluppo"
-notice = "Le funzioni seguenti sono ancora in prova. Il download della beta {revision} non le include."
+notice = "Le funzioni seguenti sono ancora in prova. Il download della build {revision} non le include."
 compatibility = "Conserva una copia degli originali. Dalla build 784 i progetti .spark usano lo schema 40, che la beta 783 non può riaprire."
 example = "Ordine automatico di scansione"
 question = "Quanto conta la distanza tra i pezzi?"

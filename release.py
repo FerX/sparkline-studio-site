@@ -11,7 +11,7 @@ SITE_DOMAIN = "sparkline.studio"
 REVISION = (ROOT / "APP_REVISION").read_text().strip()
 if not re.fullmatch(r"[1-9][0-9]*", REVISION):
     raise ValueError("Invalid APP_REVISION")
-TAG = f"v0.2.0-beta.{REVISION}"
+TAG = "v0.2.0"
 PAGE = f"{REPO}/releases/tag/{TAG}"
 BASE = f"{REPO}/releases/download/{TAG}/"
 PACKAGES = {
@@ -23,8 +23,8 @@ PACKAGES = {
 }
 INSTALLERS = {
     "win-setup": f"SparkLine-Studio-Windows-x64-{REVISION}-Setup.exe",
-    "deb-x64": f"sparkline-studio_{TAG[1:]}_amd64.deb",
-    "deb-arm": f"sparkline-studio_{TAG[1:]}_arm64.deb",
+    "deb-x64": f"sparkline-studio_{TAG[1:]}-{REVISION}_amd64.deb",
+    "deb-arm": f"sparkline-studio_{TAG[1:]}-{REVISION}_arm64.deb",
 }
 PORTABLE = {
     "mac-arm-zip": f"SparkLine-Studio-macOS-arm64-{REVISION}-Portable.zip",
@@ -33,9 +33,9 @@ PORTABLE = {
     "app-x64": f"SparkLine-Studio-Linux-x86_64-{REVISION}.AppImage",
     "app-arm": f"SparkLine-Studio-Linux-aarch64-{REVISION}.AppImage",
 }
-PROOFS = {"SHA256SUMS", "SHA256SUMS.sig", "SparkLine-beta-public.pem"}
+PROOFS = {"SHA256SUMS", "SHA256SUMS.sig", "SparkLine-public.pem"}
 DOWNLOADS = {**PACKAGES, **INSTALLERS, **PORTABLE}
-SOURCE_COMMIT = "877a80a9dc11ad614c94795f1f6e04477dd678a5"
+SOURCE_COMMIT = "3b1b40bf9281c26517627760ff94fdb243135780"
 SOURCE_URL = f"{REPO}/tree/{TAG}"
 SOURCE = f"SparkLine-Studio-source-{REVISION}.tar.gz"
 
@@ -119,8 +119,8 @@ def check_local(path, digests):
 
 def verify(response, directory=None):
     if (response["tag_name"] != TAG or response["html_url"] != PAGE
-            or response["draft"] or not response["prerelease"]):
-        raise ValueError(f"Expected published beta {TAG}")
+            or response["draft"] or response["prerelease"]):
+        raise ValueError(f"Expected published stable release {TAG}")
     expected = {**DIGESTS, **UPDATES}
     seen = set()
     for asset in response["assets"]:

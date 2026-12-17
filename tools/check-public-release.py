@@ -19,7 +19,7 @@ def check():
         raise ValueError("Unexpected GitHub Pages domain")
     api = "https://api.github.com/repos/FerX/sparkline-studio"
     releases = json.loads(get(api + "/releases?per_page=30"))
-    current = next(r for r in releases if not r["draft"] and r["prerelease"])
+    current = next(r for r in releases if not r["draft"] and not r["prerelease"])
     release.verify(current)
     tag = json.loads(get(api + "/git/ref/tags/" + release.TAG))
     if tag["object"]["sha"] != release.SOURCE_COMMIT:
