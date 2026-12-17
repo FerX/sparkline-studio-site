@@ -64,6 +64,14 @@ main :is(.experiment, .get-app, .design, .origin, .watch-page) p:not([class]) {
 .faq summary, .faq details p { padding-inline: 0; }
 .faq details:first-child summary { padding-top: 0; }
 .participate .actions { margin-top: 14px; }
+.hero-support { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; margin-top: 12px; font-size: .9rem; }
+.hero-support span { display: inline-flex; gap: 7px; align-items: center; color: var(--gold); font-weight: 650; }
+.hero-support a { display: inline-flex; align-items: center; min-height: 36px; color: #e5eeec; text-decoration: underline; text-underline-offset: 4px; }
+.hero-support a:hover { color: var(--gold); }
+@media (max-width: 900px) {
+  .hero-support span { flex-basis: 100%; }
+  .hero-support a { min-height: 44px; }
+}
 .prose + .backing { margin-top: 0; padding-bottom: var(--space); }
 .backing h2 { font-size: clamp(1.55rem, 3vw, 2.4rem); text-wrap: balance; }
 .backing .actions .button { border-color: var(--cut); }
