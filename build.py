@@ -46,6 +46,9 @@ SITE_URL = f"https://{release.SITE_DOMAIN}"
 # the real size of the picture it shows, read from the file.
 THEMES = ("dark", "light")
 STUDIO_IMAGES = "static/img/studio/"
+# Add public creator links only after checking their payment options as a visitor.
+KOFI_URL = ""
+GITHUB_SPONSORS_URL = "https://github.com/sponsors/FerX"
 
 e = html.escape
 
@@ -328,6 +331,24 @@ class Site:
         )
         return "".join(items)
 
+    def support_link(self) -> list[dict]:
+        if not (KOFI_URL or GITHUB_SPONSORS_URL):
+            return []
+        s = self.t["support"]
+        return [{"label": s["label"], "href": "@status#" + s["id"]}]
+
+    def support(self, here: str) -> str:
+        s = self.t["support"]
+        options = [{"label": s[key], "href": url} for key, url in
+                   (("kofi", KOFI_URL), ("github", GITHUB_SPONSORS_URL)) if url]
+        if not options:
+            return ""
+        business = f'<p class="fine">{e(s["business"])}</p>' if GITHUB_SPONSORS_URL else ""
+        return f"""<section class="participate backing" id="{e(s['id'])}">
+<div><p class="layer">{e(s['label'])}</p><h2>{e(s['title'])}</h2></div>
+<div><p>{e(s['text'])}</p><p><strong>{e(s['frequency'])}</strong></p>
+{self.buttons(here, options, main=False)}{business}</div></section>"""
+
     def footer(self, here: str, active: str, languages: str) -> str:
         """Bottom of every page: the same destinations as the top bar, as buttons."""
         t = self.t
@@ -346,6 +367,7 @@ class Site:
             + chip(t["videos"]["title"], self.link(here, "videos"), active == "videos")
             + chip(t["library"]["title"], self.link(here, "library"), active == "library")
             + chip(t["nav"]["status_long"], self.link(here, "status"), active == "status")
+            + "".join(chip(b["label"], self.url(here, b["href"])) for b in self.support_link())
             + chip(t["privacy"]["title"], self.link(here, "privacy"), active == "privacy")
             + chip(self.technical["title"], self.link(here, "status") + "#" + self.technical["id"])
             + chip(f["source"], release.REPO)
@@ -706,7 +728,7 @@ class Site:
 <div><p class="layer">{e(h['faq_layer'])}</p><h2>{e(h['faq_title'])}</h2></div>
 <div>{faq}</div></section>
 <section class="participate"><div><p class="layer">{e(o['layer'])}</p><h2>{e(w['join'])}</h2></div>
-<div><p>{e(w['ask'])}</p>{self.buttons(here, o['actions'], main=False)}</div></section>
+<div><p>{e(w['ask'])}</p>{self.buttons(here, o['actions'] + self.support_link(), main=False)}</div></section>
 <section class="closing">
 <div>
 <h2>{e(h['closing_title'])}</h2>
@@ -1081,7 +1103,7 @@ class Site:
         pager = self.pager(here, key) if key != "privacy" else ""
         body = f"""{head}
 {local}<div class="{prose}">{''.join(blocks)}</div>
-{pager}"""
+{self.support(here) if key in ("status", "download") else ""}{pager}"""
         self.layout(here, p["title"], lead, body, key, ("privacy.js",) if key == "privacy" else ())
 
     def missing(self) -> None:

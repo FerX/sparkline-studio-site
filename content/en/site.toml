@@ -61,6 +61,16 @@ key = "ai"
 title = "AI assistant"
 lead = "Optional, with the service you choose"
 
+[support]
+id = "support"
+label = "Support SparkLine Studio"
+title = "Buy me a pizza?"
+text = "If you find SparkLine Studio useful, your support helps me test new projects in the workshop, fix bugs and record video lessons. The app stays free and open source for everyone."
+frequency = "Give once or support the project monthly."
+kofi = "Ko-fi · EUR"
+github = "GitHub Sponsors · USD"
+business = "Companies can also sponsor the project through their GitHub organization."
+
 [footer]
 line = "Free laser design and cutting software. Licensed under AGPL-3.0-only."
 project = "Project"

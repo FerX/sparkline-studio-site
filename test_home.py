@@ -31,6 +31,30 @@ class HomeTests(unittest.TestCase):
             site.sites = cls.sites
             site.build()
 
+    def test_support_uses_only_configured_channels_in_both_languages(self):
+        for kofi, github in [("", ""), ("https://example.org/kofi", ""),
+                              ("", "https://example.org/github"),
+                              ("https://example.org/kofi", "https://example.org/github")]:
+            with self.subTest(kofi=kofi, github=github), patch.object(build, "KOFI_URL", kofi), \
+                    patch.object(build, "GITHUB_SPONSORS_URL", github):
+                for lang in build.LANGS:
+                    site = build.Site(lang)
+                    pages = site.build()
+                    s = site.t["support"]
+                    home = pages[site.path("home") + "index.html"]
+                    self.assertEqual(s["label"] in home, bool(kofi or github))
+                    if kofi or github:
+                        self.assertIn(site.link(site.path("home"), "status") + "#" + s["id"], home)
+                    for key in ("status", "download"):
+                        page = pages[site.path(key) + "index.html"]
+                        self.assertEqual(f'id="{s["id"]}"' in page, bool(kofi or github))
+                        self.assertEqual(s["business"] in page, bool(github))
+                        self.assertEqual(s["frequency"] in page, bool(kofi or github))
+                        for label, url in (("kofi", kofi), ("github", github)):
+                            self.assertEqual(s[label] in page, bool(url))
+                            if url:
+                                self.assertEqual(page.count(f'href="{url}"'), 1)
+
     def test_localized_privacy_and_contact_without_plaintext_email(self):
         for site in self.sites:
             path = site.path("privacy")

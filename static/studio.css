@@ -64,6 +64,10 @@ main :is(.experiment, .get-app, .design, .origin, .watch-page) p:not([class]) {
 .faq summary, .faq details p { padding-inline: 0; }
 .faq details:first-child summary { padding-top: 0; }
 .participate .actions { margin-top: 14px; }
+.prose + .backing { margin-top: 0; padding-bottom: var(--space); }
+.backing h2 { font-size: clamp(1.55rem, 3vw, 2.4rem); text-wrap: balance; }
+.backing .actions .button { border-color: var(--cut); }
+.backing .actions + .fine { margin-top: 12px; }
 
 /* Film and library */
 .cover { display: block; }
