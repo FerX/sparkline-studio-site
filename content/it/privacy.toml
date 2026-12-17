@@ -1,0 +1,78 @@
+title = "Informativa sulla privacy"
+updated = "SparkLine Studio · 17 dicembre 2026"
+lead = "Puoi disegnare e preparare un lavoro laser senza account e senza Internet. Il semplice salvataggio di un progetto non lo invia allo sviluppatore. Qui trovi cosa cambia quando usi la rete, chiedi assistenza o visiti sparkline.studio."
+
+[[block]]
+id = "contatti"
+title = "Chi gestisce i dati"
+short = "Contatti"
+text = [
+  "Fernando Figaroli, Italia, è il titolare del trattamento per le attività del progetto SparkLine Studio descritte qui. Per domande sulla privacy o per esercitare i tuoi diritti usa il recapito email qui sotto. Evita di pubblicare dati personali nelle segnalazioni su GitHub.",
+  "Questa informativa riguarda l’app desktop, compresa l’edizione Microsoft Store, il sito e l’assistenza. Se lavori con nomi o immagini di clienti, scegli con attenzione dove salvare i progetti e quali dati condividere.",
+]
+contact = "Mostra indirizzo email"
+fallback = "Per scrivermi su Gmail, unisci il mio nome e cognome in minuscolo senza spazi, poi aggiungi la chiocciola e il dominio gmail.com."
+
+[[block]]
+id = "computer"
+title = "Cosa rimane sul computer"
+short = "Sul computer"
+text = [
+  "I disegni, le immagini, i testi, le tabelle importate e i file esportati restano nelle posizioni che scegli. L’app conserva anche preferenze, profili macchina, percorsi dei file recenti e copie di recupero. Se usi una cartella sincronizzata o un backup, il servizio scelto può copiarne il contenuto.",
+  "Puoi svuotare l’elenco dei recenti senza cancellare i documenti. Elimina separatamente file, esportazioni, copie di recupero e backup che non ti servono. Tieni conto delle copie presenti su altri dispositivi.",
+  "Quando invii una lavorazione, il controller selezionato riceve i comandi e i percorsi necessari a realizzarla. Le automazioni che configuri possono inviare richieste agli indirizzi indicati anche all’avvio e alla fine di un lavoro. Verifica gli indirizzi e disattiva le automazioni che non usi.",
+]
+
+[[block]]
+id = "assistente"
+title = "Assistente AI e microfono"
+short = "AI e voce"
+text = [
+  "L’assistente è facoltativo. Quando autorizzi una connessione e invii un messaggio, il servizio o il programma scelto può ricevere la conversazione, il contesto del disegno, testi, geometrie, immagini, allegati e risultati degli strumenti. Anche la verifica della connessione e la richiesta dei modelli possono contattare il fornitore. Un programma installato sul computer può a sua volta usare un servizio remoto.",
+  "Le chiavi API salvate dall’app usano il portachiavi del sistema operativo. Le connessioni tramite programmi esterni possono usare il loro accesso. Controlla prima dell’invio le condizioni del fornitore, in particolare conservazione e uso dei contenuti. Per revocare una chiave intervieni anche presso il fornitore.",
+  "Se abiliti la cronologia, il testo delle chat dei progetti salvati resta in chiaro sul computer, separato dai progetti, fino alla cancellazione. Disattivare il salvataggio non elimina le chat precedenti. Usa Elimina nella cronologia. Per i progetti non salvati la conversazione dura solo per la sessione. Eliminare una chat locale non la cancella dai sistemi del fornitore.",
+  "Dove disponibile, la dettatura usa il microfono per trascrivere la voce sul dispositivo. L’app non salva l’audio e non lo invia alla chat. Controlla la bozza prima di inviarla. Puoi revocare l’accesso al microfono nelle impostazioni del sistema.",
+]
+
+[[block]]
+id = "rete"
+title = "Risorse, aggiornamenti e sito"
+short = "Rete e sito"
+text = [
+  "Le edizioni con aggiornamenti GitHub possono controllare le versioni all’avvio se la ricerca automatica è attiva. Puoi disattivarla nelle impostazioni. Nell’edizione Microsoft Store gli aggiornamenti sono gestiti dallo Store. Il download delle librerie di simboli contatta GitHub. Queste richieste espongono al servizio l’indirizzo IP, i dati tecnici della connessione e la risorsa richiesta.",
+  "GitHub Pages ospita sparkline.studio e registra l’indirizzo IP per sicurezza. Il sito conserva la scelta del tema nel browser finché non cancelli i dati del sito. Non inseriamo pubblicità comportamentale né strumenti di profilazione. Le copertine dei video sono locali. Aprendo YouTube, GitHub o Microsoft Store visiti un servizio esterno.",
+]
+links = [
+  {label = "Privacy di GitHub", href = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"},
+  {label = "Privacy di Microsoft", href = "https://privacy.microsoft.com/it-it/privacystatement"},
+  {label = "Privacy di Google e YouTube", href = "https://policies.google.com/privacy?hl=it"},
+]
+
+[[block]]
+id = "assistenza"
+title = "Diagnostica e richieste di assistenza"
+short = "Assistenza"
+text = [
+  "La modalità debug è facoltativa e usa registri locali a rotazione. Crea segnalazione prepara uno ZIP non cifrato con versione, piattaforma, dati di visualizzazione, conteggi, attività, consumi AI ed eventi diagnostici disponibili. Puoi aggiungere il progetto, la conversazione e una schermata. Lo ZIP rimane sul computer finché non lo elimini. L’app non lo spedisce automaticamente.",
+  "Controlla ogni allegato e rimuovi dati di clienti, credenziali e dettagli riservati. Se chiedi assistenza, il titolare riceve il tuo recapito, il messaggio e ciò che alleghi. Il gestore della posta tratta i messaggi per recapitarli e conservarli. Le segnalazioni pubbliche su GitHub, inclusi gli allegati, possono essere lette e copiate da chiunque e restare accessibili anche dopo la chiusura.",
+]
+
+[[block]]
+id = "trattamento"
+title = "Finalità, tempi e destinatari"
+short = "Utilizzo dei dati"
+text = [
+  "Il titolare usa i dati ricevuti per rispondere, correggere problemi e proteggere il progetto, in base al legittimo interesse a fornire assistenza e mantenere il software sicuro (art. 6, par. 1, lett. f del GDPR). Scrivere è facoltativo. Senza recapito o informazioni sufficienti potrebbe essere impossibile rispondere. Le richieste sui diritti sono trattate per adempiere agli obblighi di legge (lett. c).",
+  "I messaggi privati e gli allegati sono conservati per il tempo necessario a gestire la richiesta e verificare la soluzione. Eventuali dati necessari per obblighi di legge o per tutelare un diritto sono conservati per il relativo periodo. Il titolare non vende i dati e non prende decisioni automatizzate sulle persone.",
+  "I fornitori di hosting, posta, distribuzione e servizi che scegli possono trattare dati fuori dallo Spazio economico europeo, anche negli Stati Uniti. A seconda del servizio si applicano decisioni di adeguatezza o garanzie come le clausole contrattuali standard. Puoi chiedere al titolare dettagli e copia delle garanzie per i suoi trattamenti. Per i servizi che configuri direttamente, verifica destinatari, tempi e trasferimenti nella loro informativa.",
+]
+
+[[block]]
+id = "diritti"
+title = "Come esercitare i tuoi diritti"
+short = "Diritti"
+text = [
+  "Scrivi al titolare indicando a quale comunicazione ti riferisci. Puoi chiedere accesso, rettifica, cancellazione e limitazione, opporti al trattamento basato sul legittimo interesse e richiedere la portabilità quando applicabile. Puoi presentare reclamo al Garante per la protezione dei dati personali o all’autorità competente del tuo Paese.",
+  "Il titolare non può eliminare a distanza i file sul tuo computer. Per i dati gestiti autonomamente dai fornitori puoi rivolgerti direttamente a loro.",
+]
+links = [{label = "Garante per la protezione dei dati personali", href = "https://www.garanteprivacy.it/"}]

@@ -8,6 +8,7 @@ skip = "Vai al contenuto"
 available = "Sorgenti della revisione {revision}"
 
 [paths]
+privacy = "privacy"
 library = "progetti"
 videos = "video"
 features = "funzioni"
@@ -648,8 +649,9 @@ text = "G-code, SVG, PDF e l’immagine dell’anteprima."
 id = "rete"
 title = "Rete e riservatezza"
 short = "Riservatezza"
+links = [{ label = "Informativa sulla privacy", href = "@privacy" }]
 text = [
-  "Disegno, preparazione e controllo della macchina funzionano offline. La ricerca automatica degli aggiornamenti, se attiva, contatta GitHub. Anche il download di librerie di icone e i servizi AI esterni usano la rete. SparkLine non richiede un account.",
+  "Puoi disegnare e preparare un lavoro offline, senza account. Leggi quali dati restano sul computer e cosa condividi quando usi l’assistente AI, scarichi risorse o chiedi assistenza.",
 ]
 
 [[status.block]]

@@ -31,6 +31,21 @@ class HomeTests(unittest.TestCase):
             site.sites = cls.sites
             site.build()
 
+    def test_localized_privacy_and_contact_without_plaintext_email(self):
+        for site in self.sites:
+            path = site.path("privacy")
+            page = site.pages[path + "index.html"]
+            self.assertIn("data-privacy-contact", page)
+            self.assertIn(site.t["privacy"]["block"][0]["fallback"], page)
+            self.assertNotIn("mailto:", page)
+            self.assertNotRegex(page, r"[\w.+-]+@[\w.-]+\.[a-z]+")
+            self.assertIn("static/privacy.js?", page)
+            for file, html in site.pages.items():
+                here = file.removesuffix("index.html") if file != "404.html" else ""
+                self.assertIn(f'href="{site.link(here, "privacy")}"', html)
+                if here != path:
+                    self.assertNotIn("static/privacy.js?", html)
+
     def test_one_localized_film_link_and_no_remote_media(self):
         films = set()
         for site in self.sites:

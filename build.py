@@ -144,7 +144,7 @@ def feature_id(group: dict, feature: dict) -> str:
 class Site:
     def __init__(self, lang: str) -> None:
         self.lang = lang
-        self.t = {**load(lang, "site"), **load(lang, "studio")}
+        self.t = {**load(lang, "site"), **load(lang, "studio"), "privacy": load(lang, "privacy")}
         self.technical, = (b for b in self.t["status"]["block"] if "architecture" in b)
         if len(self.technical["architecture"]["step"]) != 3:
             raise ValueError(f"{lang}: expected three rosette steps")
@@ -202,7 +202,7 @@ class Site:
         named = {
             "@source": release.REPO, "@releases": release.PAGE, "@issues": release.REPO + "/issues",
             "@download": self.link(here, "download"), "@features": self.link(here, "features"),
-            "@status": self.link(here, "status"),
+            "@status": self.link(here, "status"), "@privacy": self.link(here, "privacy"),
         }
         name, mark, part = target.partition("#")
         if name in named:
@@ -346,6 +346,7 @@ class Site:
             + chip(t["videos"]["title"], self.link(here, "videos"), active == "videos")
             + chip(t["library"]["title"], self.link(here, "library"), active == "library")
             + chip(t["nav"]["status_long"], self.link(here, "status"), active == "status")
+            + chip(t["privacy"]["title"], self.link(here, "privacy"), active == "privacy")
             + chip(self.technical["title"], self.link(here, "status") + "#" + self.technical["id"])
             + chip(f["source"], release.REPO)
             + chip(f["issues"], release.REPO + "/issues")
@@ -1015,6 +1016,8 @@ class Site:
             if "lead" in block:
                 parts.append(f'<p class="lead">{e(block["lead"])}</p>')
             parts += [f"<p>{e(text)}</p>" for text in block.get("text", [])]
+            if "contact" in block:
+                parts.append(f'<p data-privacy-contact="{e(block["contact"])}">{e(block["fallback"])}</p>')
             if "row" in block:
                 rows = "".join(
                     f"<tr><th scope=\"row\">{e(r['name'])}</th>"
@@ -1067,16 +1070,19 @@ class Site:
             image = self.root(here) + stamped(STUDIO_IMAGES + "laser.webp")
             head = showcase.download(self, here, REVISION, DOWNLOAD_ICON, note, image)
             blocks.insert(0, self.demo(here))
+        elif key == "privacy":
+            head = self.head(p["title"], lead, before=f'<p class="fine">{e(p["updated"])}</p>')
         else:
             image = self.root(here) + stamped(STUDIO_IMAGES + "inlay.webp")
             head, background = showcase.workshop(self, here, image)
             blocks.insert(1, background + note)
             w = t["workshop"]
             blocks.insert(-2, f'<div class="join"><h2>{e(w["join"])}</h2><p>{e(w["ask"])}</p></div>')
+        pager = self.pager(here, key) if key != "privacy" else ""
         body = f"""{head}
 {local}<div class="{prose}">{''.join(blocks)}</div>
-{self.pager(here, key)}"""
-        self.layout(here, p["title"], lead, body, key)
+{pager}"""
+        self.layout(here, p["title"], lead, body, key, ("privacy.js",) if key == "privacy" else ())
 
     def missing(self) -> None:
         """The page a wrong address gets; the first language only."""
@@ -1094,6 +1100,7 @@ class Site:
             self.area(index)
         self.simple("download")
         self.simple("status")
+        self.simple("privacy")
         if self.lang == LANGS[0]:
             self.missing()
         return self.pages
