@@ -22,3 +22,6 @@ git -c user.name="$(git -C "$root" config user.name)" \
     commit -q -m "Publish the site at $(git -C "$root" rev-parse --short HEAD)"
 git push -q "$remote" HEAD:refs/heads/gh-pages
 echo "gh-pages updated"
+if git cat-file -e "HEAD^:c695b63fa6f24192c59fbd2ac65252e5.txt" 2>/dev/null; then
+    git diff --no-renames --name-only HEAD^ HEAD | python3 "$root/tools/indexnow.py"
+fi

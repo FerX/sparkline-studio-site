@@ -456,6 +456,8 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
         card = self.social_card(here) if active != "missing" else ""
         base = f'<base href="{SITE_URL}/">\n' if SITE_URL and active == "missing" else ""
         name = "404.html" if active == "missing" else here + "index.html"
+        if name == "index.html":
+            base += '<meta name="msvalidate.01" content="747784AB0BF6E9E8BA2676E963A4653F" />\n'
         self.pages[name] = f"""<!doctype html>
 <html lang="{self.lang}">
 <head>
@@ -1245,6 +1247,8 @@ def build() -> int:
         (OUT / "sitemap.xml").write_text(
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + "".join(f"<url><loc>{e(url)}</loc></url>\n" for url in urls) + "</urlset>\n", "utf-8")
+        key = "c695b63fa6f24192c59fbd2ac65252e5"
+        (OUT / f"{key}.txt").write_text(key, "utf-8")
         (OUT / "robots.txt").write_text(f"Sitemap: {SITE_URL}/sitemap.xml\n", "utf-8")
     problems += check_links(pages)
     for problem in problems:
