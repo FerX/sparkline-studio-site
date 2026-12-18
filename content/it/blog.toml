@@ -1,0 +1,40 @@
+title = "Blog"
+short = "Tecniche e confronti"
+lead = "Prove da ripetere sul tuo computer, dal disegno all’anteprima del taglio."
+star = "Lascia una stella su GitHub"
+guide = "Apri la guida"
+back = "Tutti gli articoli"
+settings = "Preferenze statistiche"
+consent = "Possiamo usare Google Analytics per contare le visite e i clic su download e GitHub? Puoi cambiare scelta in fondo a ogni pagina."
+yes = "Accetta"
+no = "Rifiuta"
+
+[[post]]
+slug = "lightburn-linux"
+kind = "Confronto"
+title = "Da LightBurn a SparkLine Studio su Linux"
+lead = "Hai una cartella di file .lbrn2? Prova a riaprire un disegno e controlla che cosa passa da un programma all’altro."
+image = "main"
+alt = "Area di disegno di SparkLine Studio con forme vettoriali e testo"
+area = "file"
+source = "Installazione e sistemi supportati da LightBurn"
+sections = [
+ ["Quando conviene fare la prova", "LightBurn indica la 1.7 come ultima versione compatibile con Linux. Se hai già un lavoro configurato e verificato in LightBurn, conservalo. Per modificare la geometria su Linux puoi provare SparkLine Studio in formato AppImage o DEB. Il controllo diretto della macchina in SparkLine è pensato per controller GRBL."],
+ ["Confronta lo stesso pezzo", "Scegli una copia di un progetto con un rettangolo di dimensioni note, un foro e una scritta. Annota larghezza, diametro e posizione del foro in LightBurn. In SparkLine scegli File → Apri e seleziona il file .lbrn o .lbrn2. L’importazione riguarda i disegni compatibili in formato 1."],
+ ["Che cosa ricontrollare", "Leggi gli avvisi di conversione e confronta le misure annotate. Se manca una scritta, controlla se il file contiene i contorni del testo. Puoi convertire il testo in tracciati su una copia del disegno originale. Riassegna le lavorazioni e confronta l’anteprima con l’originale, soprattutto per il foro interno. Salva il risultato come nuovo progetto .spark."],
+]
+
+[[post]]
+slug = "nesting"
+kind = "Guida tecnica"
+title = "Nesting di 30 cartellini con tagli condivisi"
+lead = "Due disposizioni possono occupare lo stesso spazio e richiedere percorsi diversi. Ecco come confrontarle con il progetto di esempio."
+example = "series"
+image = "nesting"
+alt = "Disposizione dei pezzi sul foglio nella finestra di nesting"
+area = "nesting"
+sections = [
+ ["Parti dallo stesso foglio", "Dalla pagina Download scarica il progetto di esempio con i 30 cartellini per le camere. Aprilo, seleziona tutti i pezzi e avvia il nesting. Mantieni uguali dimensioni del foglio, margine e rotazioni consentite per entrambe le prove."],
+ ["Cambia un solo parametro", "Nella prima prova cerca una disposizione compatta. Annota quanti pezzi entrano e quante pagine servono. Riparti dall’originale e scegli «Ottimizza per» → «Tagli condivisi». Questa scelta cambia la disposizione. Per evitare un secondo passaggio, nella preparazione attiva «Taglia i bordi condivisi una volta per passata». Usa contorni chiusi in modalità Linea con le stesse impostazioni, senza compensazione del taglio."],
+ ["Leggi il percorso", "Se due lati da 40 mm coincidono per intero, sul tratto comune il percorso scende da 80 a 40 mm per passata. È un esempio geometrico. Il tempo totale dipende anche dagli spostamenti a laser spento. Controlla in anteprima i lati condivisi e verifica che ci siano tutti e 30 i pezzi prima di scegliere la disposizione."],
+]

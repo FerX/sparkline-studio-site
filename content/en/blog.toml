@@ -1,0 +1,40 @@
+title = "Blog"
+short = "Techniques and comparisons"
+lead = "Try these workflows on your own computer, from the first drawing to the job preview."
+star = "Star on GitHub"
+guide = "Open the guide"
+back = "All articles"
+settings = "Analytics preferences"
+consent = "May we use Google Analytics to count visits and clicks on downloads and GitHub? You can change your choice in the footer of any page."
+yes = "Accept"
+no = "Decline"
+
+[[post]]
+slug = "lightburn-linux"
+kind = "Comparison"
+title = "From LightBurn to SparkLine Studio on Linux"
+lead = "Have a folder full of .lbrn2 files? Open one drawing and check what carries over between the two applications."
+image = "main"
+alt = "SparkLine Studio canvas with vector shapes and text"
+area = "files"
+source = "LightBurn installation and supported systems"
+sections = [
+ ["When to try it", "LightBurn lists 1.7 as its last Linux-compatible version. Keep any jobs you have already set up and verified in LightBurn. To edit the geometry on Linux, try the SparkLine Studio AppImage or DEB. Direct machine control in SparkLine is designed for GRBL controllers."],
+ ["Compare the same part", "Choose a copy of a project with a rectangle of known size, a hole and a label. Record the width, hole diameter and hole position in LightBurn. In SparkLine, choose File → Open and select the .lbrn or .lbrn2 file. Import supports compatible format 1 drawings."],
+ ["What to check", "Read the conversion warnings and compare the measurements. If a label is missing, check whether the file contains text outlines. You can convert the text to paths in a copy of the original drawing. Reassign operations and compare the preview with the original, paying particular attention to the inner hole. Save the result as a new .spark project."],
+]
+
+[[post]]
+slug = "nesting"
+kind = "Technical guide"
+title = "Nesting 30 door hangers with shared cuts"
+lead = "Two layouts can cover the same area and still require different cutting distances. Compare them using the sample project."
+example = "series"
+image = "nesting"
+alt = "Parts arranged on a sheet in the nesting window"
+area = "nesting"
+sections = [
+ ["Start with the same sheet", "Download the sample project with 30 room door hangers from the download page. Open it, select all parts and start nesting. Use the same sheet dimensions, margins and allowed rotations in both trials."],
+ ["Change one setting", "First try a compact layout. Record how many parts fit and how many sheets you need. Reopen the original and choose Optimize for → Shared cuts. This changes the layout. To avoid a second pass over the same edge, enable “Cut shared edges once per pass” in job preparation. Use closed Line contours with matching settings and no kerf compensation."],
+ ["Read the path", "If two 40 mm edges overlap completely, the path along those edges drops from 80 to 40 mm per pass. That is a geometric example. Total time also depends on travel with the laser off. Preview the shared edges and check that all 30 parts are present before choosing a layout."],
+]

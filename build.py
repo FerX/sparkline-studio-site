@@ -148,6 +148,8 @@ class Site:
     def __init__(self, lang: str) -> None:
         self.lang = lang
         self.t = {**load(lang, "site"), **load(lang, "studio"), "privacy": load(lang, "privacy")}
+        self.t["blog"] = load(lang, "blog")
+        self.t["paths"]["blog"] = "blog"
         self.technical, = (b for b in self.t["status"]["block"] if "architecture" in b)
         if len(self.technical["architecture"]["step"]) != 3:
             raise ValueError(f"{lang}: expected three rosette steps")
@@ -176,6 +178,8 @@ class Site:
 
     def page(self, key: str, area: int = -1) -> str:
         """Path of a page named without words: areas go by position, not by slug."""
+        if key == "blog" and area >= 0:
+            return self.path(key, self.t["blog"]["post"][area]["slug"])
         return self.path(key, self.areas[area]["slug"] if area >= 0 else "")
 
     def languages(self, here: str, key: str, area: int) -> tuple[str, str, str]:
@@ -315,12 +319,13 @@ class Site:
                 f'<div class="cols">{columns}</div>'
             ))
         project = self.link(here, "status")
-        on = active in ("status", "library", "videos")
+        on = active in ("status", "library", "videos", "blog")
         items.append(dropdown(
             "project", label("project", t["nav"]["status"], t["workshop"]["menu_hint"]), on,
             entry("project", project, t["nav"]["status_long"], t["status"]["short"], active == "status")
             + entry("videos", self.link(here, "videos"), t["videos"]["title"], t["videos"]["short"], active == "videos")
             + entry("library", self.link(here, "library"), t["library"]["title"], t["library"]["short"], active == "library")
+            + entry("project", self.link(here, "blog"), "Blog", t["blog"]["short"], active == "blog")
             + entry("architecture", project + "#" + e(self.technical["id"]),
                     self.technical["title"], self.technical["architecture"]["summary"])
         ))
@@ -382,6 +387,7 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
         ) + chip(t["nav"]["all"], self.link(here, "features"), active == "features", " go")
         project = (
             chip(t["nav"]["download"], self.link(here, "download"), active == "download")
+            + chip("Blog", self.link(here, "blog"), active == "blog")
             + chip(t["videos"]["title"], self.link(here, "videos"), active == "videos")
             + chip(t["library"]["title"], self.link(here, "library"), active == "library")
             + chip(t["nav"]["status_long"], self.link(here, "status"), active == "status")
@@ -401,9 +407,15 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
 </div>
 <nav aria-label="{e(t['nav']['features'])}"><h2>{e(t['nav']['features'])}</h2><ul>{areas}</ul></nav>
 <nav aria-label="{e(f['project'])}"><h2>{e(f['project'])}</h2><ul>{project}</ul>
-<h2>{e(f['language'])}</h2><ul>{languages}</ul></nav>
+<h2>{e(f['language'])}</h2><ul>{languages}</ul>
+<button id="stats-settings" class="chip small" hidden>{e(t['blog']['settings'])}</button></nav>
 </div>
-</footer>"""
+</footer>
+<aside id="stats-choice" aria-label="{e(t['blog']['settings'])}" hidden>
+<p>{e(t['blog']['consent'])} <a href="{self.link(here, 'privacy')}">{e(t['privacy']['title'])}</a></p>
+<div><button class="button small" value="no">{e(t['blog']['no'])}</button>
+<button class="button small" value="yes">{e(t['blog']['yes'])}</button></div>
+</aside>"""
 
     def social_card(self, here: str) -> str:
         """Localized artwork with a stable page URL and a versioned image URL."""
@@ -435,11 +447,11 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
     ) -> None:
         """The frame around every page: top bar with the menus, page, footer."""
         t, root = self.t, self.root(here)
-        key = "features" if area >= 0 else "home" if active == "missing" else active
+        key = "features" if area >= 0 and active != "blog" else "home" if active == "missing" else active
         alternates, switch, named = self.languages(here, key, area)
         full_title = title if active == "home" else f"{title} · {t['name']}"
         tags = "".join(
-            f'<script src="{root}{stamped("static/" + name)}"></script>\n' for name in ("chrome.js", "studio.js", *scripts)
+            f'<script src="{root}{stamped("static/" + name)}"></script>\n' for name in ("chrome.js", "studio.js", "analytics.js", *scripts)
         )
         card = self.social_card(here) if active != "missing" else ""
         base = f'<base href="{SITE_URL}/">\n' if SITE_URL and active == "missing" else ""
@@ -451,7 +463,7 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {base}<title>{e(full_title)}</title>
 <meta name="description" content="{e(description)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{'article' if active == 'blog' and area >= 0 else 'website'}">
 <meta property="og:title" content="{e(full_title)}">
 <meta property="og:description" content="{e(description)}">
 {card}{alternates if active != "missing" else ""}<link rel="icon" href="{root}static/img/icon.png">
@@ -564,6 +576,38 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
 {note}</div>
 {after}</section>"""
 
+    def star(self) -> str:
+        return f'<a class="star-link" href="{release.REPO}"><span aria-hidden="true">☆</span> {e(self.t["blog"]["star"])}</a>'
+
+    def blog(self) -> None:
+        b = self.t["blog"]
+        index = self.path("blog")
+        entries = []
+        for i, post in enumerate(b["post"]):
+            here = self.page("blog", i)
+            title, lead, kind = (e(post[k]) for k in ("title", "lead", "kind"))
+            image = stamped(f'static/img/screens/{self.lang}/light/{post["image"]}.jpg')
+            entries.append(f"""<a class="post-link" href="{self.root(index) + here}">
+<img src="{self.root(index) + image}" alt="" loading="lazy">
+<div><span class="layer">{kind}</span><h2>{title} ↗</h2><p>{lead}</p></div></a>""")
+            sections = "".join(f'<h2>{e(h)}</h2><p>{e(p)}</p>' for h, p in post["sections"])
+            if "example" in post:
+                example = next(f for f in self.t["library"]["files"] if f["id"] == post["example"])
+                sections += f'<p><a download href="{self.root(here)}static/examples/{e(example["file"])}.spark">{e(example["name"])} · .spark</a></p>'
+            if "source" in post:
+                sections += f'<p><a href="https://docs.lightburnsoftware.com/latest/GetStarted/InstallLightBurn/">{e(post["source"])}</a></p>'
+            body = f"""<article class="article">
+<a href="{self.link(here, 'blog')}">← {e(b['back'])}</a>
+<p class="layer">{kind}</p><h1>{title}</h1><p class="lead">{lead}</p>
+{self.shot(here, post['image'], post['alt'])}
+{sections}
+<div class="actions"><a class="button primary" href="{self.link(here, 'download')}">{e(self.t['nav']['download'])}</a>
+<a class="button" href="{self.link(here, 'features', post['area'])}">{e(b['guide'])}</a>{self.star()}</div>
+</article>"""
+            self.layout(here, post["title"], post["lead"], body, "blog", area=i)
+        body = self.head(b["title"], b["lead"]) + '<div class="posts">' + "".join(entries) + '</div>'
+        self.layout(index, b["title"], b["lead"], body, "blog")
+
     def opening(self, here: str, h: dict) -> str:
         """Use the film artwork, with live text and a plain link to the localized film."""
         image = self.root(here) + stamped(STUDIO_IMAGES + "laser.webp")
@@ -586,6 +630,7 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
 {e(h['watch'])} <time datetime="PT1M37S">1:37</time></a>
 </div>
 <p class="fine">{e(h['under'])}</p>
+<div class="hero-links">{self.star()}<a href="{self.link(here, 'blog')}">Blog →</a></div>
 {self.hero_support()}
 </div></section>"""
 
@@ -1133,6 +1178,7 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
 
     def build(self) -> dict[str, str]:
         self.home()
+        self.blog()
         showcase.library(self)
         cover = self.root(self.path("videos")) + stamped(STUDIO_IMAGES + f"share-{self.lang}.jpg")
         showcase.videos(self, cover)
@@ -1187,11 +1233,19 @@ def build() -> int:
         # Pages are paired across languages by position: the structure must match.
         if [len(a["group"]) for a in site.areas] != [len(a["group"]) for a in sites[0].areas]:
             problems.append(f"content/{site.lang}/areas.toml: areas and groups differ from {LANGS[0]}")
+        if [p["slug"] for p in site.t["blog"]["post"]] != [p["slug"] for p in sites[0].t["blog"]["post"]]:
+            raise ValueError("Blog translations are out of sync")
         pages.update(site.build())
     for page, text in pages.items():
         target = OUT / page
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text, "utf-8")
+    if SITE_URL:
+        urls = [f"{SITE_URL}/{page.removesuffix('index.html')}" for page in pages if page.endswith("index.html")]
+        (OUT / "sitemap.xml").write_text(
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join(f"<url><loc>{e(url)}</loc></url>\n" for url in urls) + "</urlset>\n", "utf-8")
+        (OUT / "robots.txt").write_text(f"Sitemap: {SITE_URL}/sitemap.xml\n", "utf-8")
     problems += check_links(pages)
     for problem in problems:
         print(f"broken link — {problem}", file=sys.stderr)

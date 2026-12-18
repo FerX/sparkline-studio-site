@@ -31,6 +31,24 @@ class HomeTests(unittest.TestCase):
             site.sites = cls.sites
             site.build()
 
+    def test_blog_translations_and_consent(self):
+        for site in self.sites:
+            index = site.pages[site.path("blog") + "index.html"]
+            for i, post in enumerate(site.t["blog"]["post"]):
+                path = site.page("blog", i)
+                self.assertIn(post["title"], index)
+                article = site.pages[path + "index.html"]
+                self.assertIn(site.star(), article)
+                for other in self.sites:
+                    self.assertIn(build.SITE_URL + "/" + other.page("blog", i), article)
+            for key in ("home", "download"):
+                self.assertIn(site.star(), site.pages[site.path(key) + "index.html"])
+            for page in site.pages.values():
+                self.assertIn('id="stats-choice"', page)
+                self.assertIn('id="stats-settings"', page)
+                self.assertEqual(page.count("static/analytics.js?"), 1)
+                self.assertNotIn("googletagmanager.com", page)
+
     def test_support_uses_only_configured_channels_in_both_languages(self):
         for kofi, github in [("", ""), ("https://example.org/kofi", ""),
                               ("", "https://example.org/github"),

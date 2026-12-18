@@ -160,6 +160,7 @@ def download(site, here, revision, icon, sources, image):
 <h1>{e(p['headline'])}</h1><p>{e(p['availability'])}</p>
 {options(SYSTEMS.keys(), p['os'], 'systems')}
 {panels}
+{site.star()}
 <p class="fine">{e(p['beta'])}</p>
 {site.updates_link(here)}
 <details class="archives"><summary>{e(p['all'])}</summary>{more}

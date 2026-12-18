@@ -333,3 +333,36 @@ main :is(.experiment, .get-app, .design, .origin, .watch-page) p:not([class]) {
 .guide-preview { margin: 1.5rem 0; padding-block: 1rem; border-block: 1px solid var(--rule); }
 .guide-preview .shot img { max-height: 28rem; object-fit: contain; }
 .guide-preview h4 { margin: .5rem 0; font-size: 1.2rem; }
+
+.hero-links, .star-link { display:flex; flex-wrap:wrap; align-items:center; gap:1.5rem; }
+.hero-links a, .star-link { text-decoration:underline; text-underline-offset:4px; font-weight:600; }
+.hero-links a { color:#fffaf3; }
+.star-link { display:inline-flex; min-height:44px; gap:.4rem; color:var(--ink); }
+.star-link span { font-size:1.55rem; color:var(--cut); }
+.hero-links .star-link span { color:var(--gold); }
+.posts, .article { width:min(90%,1080px); margin:0 auto 6rem; }
+.post-link { display:grid; grid-template-columns: 44% 1fr; gap:clamp(20px,4vw,60px); align-items:center; padding:2rem 0; border-top:1px solid var(--rule); color:var(--ink); text-decoration:none; }
+.post-link img { display:block; width:100%; border:1px solid var(--rule); border-radius:10px; }
+.post-link h2 { font-size:clamp(1.5rem,3vw,2.4rem); line-height:1.12; margin:.6em 0; }
+.post-link:is(:hover,:focus-visible) h2 { color:var(--cut); }
+.post-link p,.article p:not(.layer) { color:var(--muted); line-height:1.65; }
+.article { max-width:760px; padding-top:clamp(28px,6vw,80px); }
+.article .layer { margin-top:2rem; }
+.article h1 { font-size:clamp(2rem,5vw,3.8rem); line-height:1.08; margin:.3em 0; }
+.article h2 { font-size:1.55rem; margin:1.8em 0 .4em; }
+.article p { font-size:1.125rem; }
+.article .actions { margin-top:2rem; }
+@media(max-width:680px) { .post-link { grid-template-columns:1fr; } }
+
+#stats-choice[hidden], #stats-settings[hidden] { display:none; }
+#stats-choice {
+  position:fixed; z-index:90; left:50%; transform:translateX(-50%); bottom:12px;
+  width:min(94%,900px); display:flex; align-items:center; gap:1rem;
+  padding:1rem 1.25rem; border:1px solid var(--rule); border-radius:14px;
+  background:var(--panel); color:var(--ink); box-shadow:0 6px 26px #0003;
+}
+#stats-choice p { margin:0; font-size:.94rem; line-height:1.45; }
+#stats-choice div { display:flex; gap:.6rem; }
+#stats-choice button { flex:1; min-height:44px; }
+#stats-settings { margin-top:.75rem; }
+@media(max-width:680px) { #stats-choice { flex-direction:column; align-items:stretch; } }
