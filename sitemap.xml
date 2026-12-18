@@ -1,5 +1,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://sparkline.studio/</loc></url>
+<url><loc>https://sparkline.studio/blog/single-line-fonts/</loc></url>
+<url><loc>https://sparkline.studio/blog/serial-numbers/</loc></url>
+<url><loc>https://sparkline.studio/blog/qr-code-128/</loc></url>
+<url><loc>https://sparkline.studio/blog/paper-box/</loc></url>
+<url><loc>https://sparkline.studio/blog/carton-folds/</loc></url>
 <url><loc>https://sparkline.studio/blog/lightburn-linux/</loc></url>
 <url><loc>https://sparkline.studio/blog/nesting/</loc></url>
 <url><loc>https://sparkline.studio/blog/</loc></url>
@@ -21,6 +26,11 @@
 <url><loc>https://sparkline.studio/progetto/</loc></url>
 <url><loc>https://sparkline.studio/privacy/</loc></url>
 <url><loc>https://sparkline.studio/en/</loc></url>
+<url><loc>https://sparkline.studio/en/blog/single-line-fonts/</loc></url>
+<url><loc>https://sparkline.studio/en/blog/serial-numbers/</loc></url>
+<url><loc>https://sparkline.studio/en/blog/qr-code-128/</loc></url>
+<url><loc>https://sparkline.studio/en/blog/paper-box/</loc></url>
+<url><loc>https://sparkline.studio/en/blog/carton-folds/</loc></url>
 <url><loc>https://sparkline.studio/en/blog/lightburn-linux/</loc></url>
 <url><loc>https://sparkline.studio/en/blog/nesting/</loc></url>
 <url><loc>https://sparkline.studio/en/blog/</loc></url>
