@@ -10,6 +10,82 @@ yes = "Accept"
 no = "Decline"
 
 [[post]]
+slug = "single-line-fonts"
+kind = "Comparison"
+title = "Six single-line fonts for engraving names and numbers"
+lead = "A name for Luna’s collar and an ID for the back of the tag. See how much space the same lettering takes up in each of the six fonts bundled with SparkLine Studio."
+image = "font-samples"
+alt = "Luna and A-018 in SparkLine Sans, Serif, Technical, Draft, Bird and Brush"
+area = "text-and-symbols"
+sections = [
+ ["Follow the stroke", "Type Luna in a regular font and zoom in on the L. Tracing its outline takes you down both sides of the stem. Switch to the “Single line” tab and choose SparkLine Sans. The L now has a vertical stroke and a horizontal one, much as you would draw it with a pen. All six fonts are available without installing anything else."],
+ ["Which zero is easier to read?", "Add A-018 below the name. Keep the height constant and compare SparkLine Sans, Serif and Technical. Look at the foot of the 1 in Serif and the slash through the zero in Technical. If your inventory uses both the letter O and the digit 0, put them side by side before you choose."],
+ ["A signature on the front and an ID on the back", "Try the slanted strokes of Draft, the narrow letters of Bird and the curves of Brush. In the specimen above, the L in Brush sweeps out to the left. Check that curve against the hole in the tag. You can still use Technical for the ID on the back if you pick Brush for the name."],
+ ["Compare the paths", "Place two versions on the same page, each inside a copy of the tag outline. Preview the closest strokes, particularly the middle of the 8. To compare estimated times, use identical settings and include travel between letters."],
+]
+
+[[post]]
+slug = "serial-numbers"
+kind = "Project"
+title = "Batch numbering 30 door hangers from 01 to 30"
+lead = "Start with Room 07 and change just the number. The moon, stars and hole stay in place. Check the transition from 09 to 10 to catch formatting mistakes."
+image = "d-series-numbering"
+alt = "Number sequence settings in the Serial text window"
+area = "text-and-symbols"
+example = "room"
+sections = [
+ ["Choose what changes", "Download Room 07 below and open a copy. Select the number along with the objects you want on every hanger. Open “Serial text…”. In the Template tab, check that the variable field is assigned to the number. Each value replaces the entire text of its assigned object."],
+ ["Keep the leading zero", "Under Data, open “Add or import values…” and choose the number sequence. Set Start to 1, Step to 1, Count to 30 and Digits to 2. Leave Prefix and Suffix blank. Rows 1, 9, 10 and 30 should read 01, 09, 10 and 30. For IDs such as A-01, enter A- in Prefix."],
+ ["How many sheets will you need?", "In the Layout tab, try “Matrix on Pages”. If your sheet fits three columns and two rows, one copy per number gives you five pages of six hangers. Include gaps and margins when checking the fit. If the grid is too wide, use fewer columns to keep the parts at their original size."],
+ ["Check the entire run", "Click “Check complete series” and look for 30 copies in the summary. After creating the copies, inspect the first and last generated pages. The original drawing stays in the project, so leave it out of your count. The sample file uses demonstration settings for the simulator."],
+]
+
+[[post]]
+slug = "qr-code-128"
+kind = "Comparison"
+title = "QR code or barcode for a label?"
+lead = "A parts drawer needs an ID that a scanner can read. A lid needs a link to a guide that opens on a phone. Make both labels and check the data you get back."
+image = "d-qr-sheet"
+alt = "QR code editor with a preview on the sheet and module dimensions"
+area = "text-and-symbols"
+sections = [
+ ["Try Code 128 for the drawer", "Select the code tool, click the sheet and choose Code 128. Enter A-018 in Content. Adjust the module width, the basic unit used to size the bars, then set the bar height. Turn on “Human-readable caption” and “Use encoded content” so you can identify the drawer without a scanner."],
+ ["Try a QR code for the guide", "Create a second code and select QR. Start with https://sparkline.studio/en/blog/ and set the overall width. Record the size of one square module. Replace the address with your guide’s URL and check whether the version and module size change. Keep the quiet zone clear on all four sides, especially if you add a frame."],
+ ["Read the data back", "Scan the finished Code 128 sample with your inventory scanner. Check the result against A-018, including the hyphen and zero. Read the QR code with a phone, check the address and open the page. If scanning is unreliable, try a larger version with the same content under the same lighting."],
+ ["When the number changes", "For A-019, edit the encoded content and scan it again. A custom caption can display a different number from the one inside the code. Even if you use Serial text to generate visible numbers, check the value returned by the scanner separately."],
+]
+
+[[post]]
+slug = "paper-box"
+kind = "Project"
+title = "Make a paperboard box with a lid for 20 business cards"
+lead = "The stack fits, but can you pick up a single card with two fingers? Measure the cards and make a paper prototype before choosing the final stock."
+image = "d-carton-lid"
+alt = "Flat patterns for the base and lid side by side in the Flat blank view"
+area = "boxes"
+sections = [
+ ["Measure the whole stack", "Stack 20 cards. Suppose the stack measures 85 × 55 mm and stands 8 mm tall. For a first trial, leave 2 mm on each side. That gives you an internal footprint of 89 × 59 mm. Try a height of 12 mm. Adjust these starting dimensions once you have tried lifting a card."],
+ ["Design the two trays", "In Box Designer, choose “Folding carton” and the “Base and lid” model. With “External measures” off, enter 89, 59 and 12 mm for length, width and height. Choose the material and enter the actual sheet thickness. Turn on “External measures” to read the corresponding outside dimensions without changing the die line."],
+ ["Check how far the lid comes down", "The lid fits over the base. Its height is two fifths of the base height, with a minimum of 10 mm. Two fifths of 12 mm is 4.8 mm, so this lid is 10 mm tall. The Flat blank view shows both patterns side by side. Click Generate to put each on a separate page."],
+ ["Try picking up a card", "Make full-size paper copies of the patterns and fold them. Put the cards in and try lifting one without tipping the box. If your fingers cannot reach it, increase just the inside width and repeat. Check the fit again with the final paperboard before making a batch, as the thickness affects the closure."],
+]
+
+[[post]]
+slug = "carton-folds"
+kind = "Technical guide"
+title = "How to fold paperboard without cracking the edge"
+lead = "Compare a light score with a perforation on a strip with three folds before committing to a whole carton."
+image = "d-carton-crease"
+alt = "Rectangular test strip with three transverse fold lines"
+area = "boxes"
+sections = [
+ ["Prepare two identical strips", "In Box Designer, select “Folding carton” and the “Crease test strip” model. Try a strip measuring 120 × 30 mm. Length and width describe the strip itself. Height has no effect here. Use the same stock and keep the grain running in the same direction on both samples."],
+ ["Change only the fold", "Under “Fold processing”, select “Light score” for the first sample. Choose “Perforation” for the second and record the dash and gap lengths. Look at the preview to see where small bridges of paperboard remain between the cut segments."],
+ ["Check the layers", "Click Generate to put the outline and folds on separate layers. If the fold layer already exists, it keeps its previous settings. Check them for each sample and record the actual values alongside the type of stock."],
+ ["Inspect the outside edge", "Fold both samples to a right angle. Look along the outside edge under low, angled light and open the strips again. Look for broken fibres, cracks in the coating and tears starting at the perforations. If the three folds on a single strip give different results, repeat the trial before choosing a process for the carton."],
+]
+
+[[post]]
 slug = "lightburn-linux"
 kind = "Comparison"
 title = "From LightBurn to SparkLine Studio on Linux"

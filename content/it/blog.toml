@@ -10,6 +10,82 @@ yes = "Accetta"
 no = "Rifiuta"
 
 [[post]]
+slug = "single-line-fonts"
+kind = "Confronto"
+title = "Sei font monolinea per incidere nomi e numeri"
+lead = "Una targhetta per Luna, una sigla per il collare. Prova i sei caratteri inclusi in SparkLine Studio e guarda quanto cambia lo spazio occupato dalla stessa scritta."
+image = "font-samples"
+alt = "Luna e A-018 nei caratteri SparkLine Sans, Serif, Technical, Draft, Bird e Brush"
+area = "testo-e-simboli"
+sections = [
+ ["Segui il tratto della lettera", "Scrivi Luna con un carattere normale e ingrandisci la L. Se segui il contorno, percorri entrambi i lati dell’asta. Nella scheda «Linea singola» scegli SparkLine Sans. La L diventa un tratto verticale e uno orizzontale, come se la disegnassi con una penna. Puoi provare tutti e sei i caratteri senza installare font sul computer."],
+ ["Quale zero leggi meglio?", "Aggiungi A-018 sotto il nome. Mantieni la stessa altezza e confronta SparkLine Sans, Serif e Technical. Guarda il piede dell’1 in Serif e la diagonale nello zero di Technical. Se nel tuo archivio compaiono sia la lettera O sia la cifra 0, mettile una accanto all’altra prima di scegliere."],
+ ["Una firma sul davanti, una sigla sul retro", "Per il nome prova il tratto inclinato di Draft, le lettere strette di Bird e le curve di Brush. Nella tavola la L di Brush si allarga a sinistra. Su una targhetta con un foro, controlla proprio quella curva. Per la sigla sul retro puoi tenere Technical anche se sul davanti hai scelto Brush."],
+ ["Confronta i percorsi", "Porta due varianti sulla stessa pagina, ciascuna dentro una copia della sagoma. Controlla in anteprima i tratti più vicini, soprattutto al centro dell’8. Per stimare il tempo confronta i percorsi alle stesse impostazioni, includendo gli spostamenti tra le lettere."],
+]
+
+[[post]]
+slug = "serial-numbers"
+kind = "Progetto"
+title = "Stampa in serie di numeri su 30 cartellini"
+lead = "Parti da Camera 07 e crea i numeri da 01 a 30. La luna, le stelle e il foro restano al loro posto. Il passaggio da 09 a 10 ti aiuta a controllare il risultato."
+image = "d-series-numbering"
+alt = "Campi per generare una sequenza numerica nella finestra Testo in serie"
+area = "testo-e-simboli"
+example = "room"
+sections = [
+ ["Scegli cosa deve cambiare", "Scarica Camera 07 in fondo alla pagina e aprine una copia. Seleziona il numero insieme agli oggetti che vuoi ripetere su ogni cartellino. Apri «Testo in serie…». Nella scheda «Modello» verifica che il campo variabile corrisponda al numero. Ogni valore sostituisce l’intera scritta a cui è associato."],
+ ["Mantieni lo zero iniziale", "In «Dati» apri «Aggiungi o importa valori…» e scegli la numerazione. Imposta Inizio 1, Passo 1, Numero 30 e Cifre 2. Lascia vuoti prefisso e suffisso. Guarda le righe 1, 9, 10 e 30. Devi leggere 01, 09, 10 e 30. Se preferisci una sigla come A-01, inserisci A- nel prefisso."],
+ ["Quanti fogli servono?", "Nella scheda «Disposizione» prova «Griglia sulle pagine». Se sul foglio entrano tre colonne e due righe, con una copia per numero ottieni cinque pagine di sei cartellini. Controlla anche margini e distanze. Se la griglia è troppo grande, riduci le colonne per conservare le dimensioni del pezzo."],
+ ["Controlla la serie completa", "Premi «Controlla tutta la serie» e verifica che il riepilogo indichi 30 copie. Dopo la creazione riapri la prima e l’ultima pagina generata. Il disegno originale rimane nel progetto, quindi tienilo fuori dal conteggio. Le impostazioni del file di esempio sono dimostrative per il simulatore."],
+]
+
+[[post]]
+slug = "qr-code-128"
+kind = "Confronto"
+title = "QR Code o codice a barre per una targhetta?"
+lead = "Sul cassetto dei ricambi vuoi leggere A-018 con uno scanner. Sul coperchio vuoi aprire una guida con il telefono. Progetta le due etichette e verifica che restituiscano il dato giusto."
+image = "d-qr-sheet"
+alt = "Editor del codice QR con anteprima sul foglio e dimensioni del modulo"
+area = "testo-e-simboli"
+sections = [
+ ["Per il cassetto prova Code 128", "Scegli lo strumento codici, fai clic sul foglio e seleziona Code 128. Inserisci A-018 in «Contenuto». Regola la larghezza del modulo, cioè l’unità di base delle barre, poi l’altezza delle barre. Attiva «Testo leggibile» e «Usa il contenuto del codice» per poter identificare il cassetto anche senza lettore."],
+ ["Per la guida prova un QR", "Crea un secondo codice e scegli QR. Come prova inserisci https://sparkline.studio/blog/ e imposta la larghezza totale. Annota la misura del modulo quadrato. Sostituisci ora l’indirizzo con quello della tua guida e guarda se cambiano la versione e la misura del modulo. Lascia libero il margine su tutti e quattro i lati, anche quando aggiungi una cornice."],
+ ["Leggi il contenuto di ritorno", "Sul campione finale leggi Code 128 con lo scanner che usi in magazzino e confronta il risultato con A-018, compresi trattino e zero. Con il telefono controlla l’indirizzo del QR e apri la pagina. Se la lettura è incerta, prova una versione più grande a parità di contenuto e confrontala nelle stesse condizioni di luce."],
+ ["Quando cambia il numero", "Per preparare A-019 modifica il contenuto del codice e ripeti la lettura. Una didascalia personalizzata può mostrare un numero diverso da quello codificato. Anche quando prepari i numeri visibili con «Testo in serie», verifica separatamente il valore restituito dal lettore."],
+]
+
+[[post]]
+slug = "paper-box"
+kind = "Progetto"
+title = "Una scatola di cartoncino con coperchio per 20 biglietti"
+lead = "Il mazzo entra nella base, ma riesci a prenderlo con due dita? Parti dalle misure dei biglietti e prepara un prototipo in carta prima di scegliere il cartoncino."
+image = "d-carton-lid"
+alt = "Sviluppi piani della base e del coperchio affiancati nella vista Foglio steso"
+area = "scatole"
+sections = [
+ ["Misura il mazzo intero", "Impila i 20 biglietti. Supponiamo che il mazzo misuri 85 × 55 mm e sia alto 8 mm. Per la prima prova lascia 2 mm per lato in pianta. Ottieni una base interna di 89 × 59 mm. Prova un’altezza di 12 mm. Sono misure di partenza da correggere in base alla presa delle dita."],
+ ["Disegna i due vassoi", "In «Progettazione scatole» scegli «Cartone da piegare» e il modello «Base più coperchio». Con «Misure esterne» disattivato inserisci 89, 59 e 12 mm per lunghezza, larghezza e altezza. Seleziona il materiale e indica lo spessore reale del foglio. Attivando «Misure esterne» puoi leggere l’ingombro corrispondente senza cambiare la fustella."],
+ ["Controlla quanto scende il coperchio", "Il coperchio calza all’esterno della base. La sua altezza è pari a due quinti di quella della base, con un minimo di 10 mm. Per questa scatola i due quinti fanno 4,8 mm, quindi il coperchio è alto 10 mm. Nel «Foglio steso» vedi i due sviluppi affiancati. Con «Genera» ciascuno finisce su una pagina distinta."],
+ ["Fai la prova della presa", "Riproduci le sagome in carta a grandezza naturale e piegale. Inserisci i biglietti e prova a estrarne uno senza rovesciare la scatola. Se le dita non passano, aumenta solo la larghezza interna e ripeti. Prima di fare più copie verifica anche la chiusura con il cartoncino definitivo, perché lo spessore cambia l’accoppiamento."],
+]
+
+[[post]]
+slug = "carton-folds"
+kind = "Guida tecnica"
+title = "Come piegare il cartoncino senza spezzare il bordo"
+lead = "Una striscia con tre pieghe ti permette di confrontare incisione leggera e tratteggio prima di preparare un intero astuccio."
+image = "d-carton-crease"
+alt = "Provino rettangolare con tre linee di piega trasversali"
+area = "scatole"
+sections = [
+ ["Prepara due strisce uguali", "In «Progettazione scatole» scegli «Cartone da piegare» e il modello «Provino di piega». Prova una striscia di 120 × 30 mm. Qui lunghezza e larghezza descrivono il provino e l’altezza non interviene. Usa lo stesso cartoncino e mantieni lo stesso orientamento delle fibre per entrambi i campioni."],
+ ["Cambia soltanto la piega", "In «Lavorazione delle pieghe» scegli «Incisione leggera» per il primo campione. Per il secondo scegli «Tratteggio» e annota «Tratto tagliato» e «Tratto saltato». Controlla in anteprima dove il tratteggio lascia piccoli ponti di cartoncino tra un segmento e l’altro."],
+ ["Controlla i livelli prima del confronto", "Con «Genera» il contorno e le pieghe arrivano su livelli separati. Se il livello delle pieghe esiste già, conserva le impostazioni precedenti. Ricontrollale per ciascun campione e annota i valori effettivi insieme al tipo di cartoncino."],
+ ["Guarda il lato esterno", "Piega i due campioni a squadra. Osserva il bordo esterno in luce radente e riapri le strisce. Cerca fibre rotte, crepe nel rivestimento e punti in cui il tratteggio comincia a strapparsi. Se il risultato cambia fra le tre pieghe dello stesso provino, ripeti la prova prima di scegliere la lavorazione per l’astuccio."],
+]
+
+[[post]]
 slug = "lightburn-linux"
 kind = "Confronto"
 title = "Da LightBurn a SparkLine Studio su Linux"
