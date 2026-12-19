@@ -1157,6 +1157,18 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
         if key == "download":
             image = self.root(here) + stamped(STUDIO_IMAGES + "laser.webp")
             head = showcase.download(self, here, REVISION, DOWNLOAD_ICON, note, image)
+            beta = t["packages"]
+            examples = "".join(
+                f'<figure><a href="{self.root(here) + stamped(STUDIO_IMAGES + name + "803.webp")}">'
+                f'<img loading="lazy" src="{self.root(here) + stamped(STUDIO_IMAGES + name + "803.webp")}" '
+                f'alt="{label}" width="1366" height="768"></a><figcaption>{e(beta["beta_" + name])}</figcaption></figure>'
+                for name, label in (("live", "Live"), ("console", "Console"))
+            )
+            head += f"""<section class="beta-preview" id="beta-803">
+<p class="layer">SparkLine Studio · 0.2.1 Beta · Build 803</p>
+<h2>{e(beta['beta_title'])}</h2><p>{e(beta['beta_intro'])}</p>
+<div>{examples}</div><p>{e(beta['beta_more'])}</p>
+<a class="button" href="{release.BETA_PAGE}">{e(beta['beta_action'])}</a></section>"""
             blocks.insert(0, self.demo(here))
         elif key == "privacy":
             head = self.head(p["title"], lead, before=f'<p class="fine">{e(p["updated"])}</p>')

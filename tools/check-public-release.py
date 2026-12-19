@@ -25,9 +25,17 @@ def check():
     if tag["object"]["sha"] != release.SOURCE_COMMIT:
         raise ValueError("Check the source tag against the compilation receipts")
     raw = "https://raw.githubusercontent.com/FerX/sparkline-studio/"
-    for ref in (release.SOURCE_COMMIT, "main"):
+    beta = next(r for r in releases if r["tag_name"] == release.BETA_TAG)
+    if beta["draft"] or not beta["prerelease"] or beta["html_url"] != release.BETA_PAGE:
+        raise ValueError("Expected a published beta")
+    ref = json.loads(get(api + "/git/ref/tags/" + release.BETA_TAG))
+    if ref["object"]["sha"] != release.BETA_COMMIT:
+        raise ValueError("Unexpected beta commit")
+    for ref, revision in ((release.SOURCE_COMMIT, release.REVISION),
+                          (release.BETA_COMMIT, release.BETA_REVISION),
+                          ("main", release.BETA_REVISION)):
         base = raw + ref + "/"
-        if get(base + "BUILD_REVISION").decode().strip() != release.REVISION:
+        if get(base + "BUILD_REVISION").decode().strip() != revision:
             raise ValueError(f"Different build revision at {ref}")
         if 'license = "AGPL-3.0-only"' not in get(base + "Cargo.toml").decode().split("[workspace]")[0]:
             raise ValueError(f"Unexpected license at {ref}")
@@ -36,6 +44,8 @@ def check():
         if release.SOURCE_URL not in html or "AGPL-3.0-only" not in html:
             raise ValueError(f"Missing license or source URL on {page}")
         if page.endswith("download"):
+            if html.count(f'href="{release.BETA_PAGE}"') != 1:
+                raise ValueError(f"Missing or duplicate beta link on {page}")
             for name in release.DOWNLOADS.values():
                 if html.count(f'href="{release.BASE}{name}"') != 1:
                     raise ValueError(f"Missing or duplicate {name} on {page}")
