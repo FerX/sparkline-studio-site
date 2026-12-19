@@ -138,10 +138,10 @@ main :is(.experiment, .get-app, .design, .origin, .watch-page) p:not([class]) {
 .first h2 em { color: var(--cut); font-style: normal; }
 .first .file-option { margin: 16px 0; }
 .first .fine { margin-bottom: 2px; }
-.get-app + .prose { max-width: none; }
-.get-app + .prose section:not(.demo) { max-width: 74ch; }
-.get-app + .prose .demo { grid-template-columns: minmax(0,3fr) minmax(180px,1fr); }
-.get-app + .prose .demo h2 { margin-top: 0; }
+.beta-preview + .prose { max-width: none; }
+.beta-preview + .prose section:not(.demo) { max-width: 74ch; }
+.beta-preview + .prose .demo { grid-template-columns: minmax(0,3fr) minmax(180px,1fr); }
+.beta-preview + .prose .demo h2 { margin-top: 0; }
 
 /* Reference */
 .group > .shot { max-width: 920px; margin: 24px auto; }
@@ -366,3 +366,10 @@ main :is(.experiment, .get-app, .design, .origin, .watch-page) p:not([class]) {
 #stats-choice button { flex:1; min-height:44px; }
 #stats-settings { margin-top:.75rem; }
 @media(max-width:680px) { #stats-choice { flex-direction:column; align-items:stretch; } }
+
+.beta-preview { border-top: 1px solid var(--rule); padding: 32px 0; scroll-margin-top: 90px; }
+.beta-preview > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:24px; margin:24px 0; }
+.beta-preview figure { margin:0; }
+.beta-preview img { width:100%; height:auto; border:1px solid var(--rule); border-radius:12px; }
+.beta-preview figcaption { margin-top:10px; }
+.beta-preview .button { margin-top:14px; }
