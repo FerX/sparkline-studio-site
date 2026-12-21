@@ -22,7 +22,7 @@
 <link rel="icon" href="../static/img/icon.png">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../static/style.css?v=0c7a0279">
-<link rel="stylesheet" href="../static/studio.css?v=a3b275af">
+<link rel="stylesheet" href="../static/studio.css?v=c3997266">
 </head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
@@ -69,10 +69,10 @@
 <div><h3>Come è fatto SparkLine Studio</h3><p>L’applicazione è nativa. Il motore di calcolo e l’interfaccia sono scritti in Rust.</p></div>
 <dl><dt>egui · eframe · OpenGL</dt><dd><strong>Finestra e disegno</strong>egui gestisce i controlli dell’editor. eframe apre la finestra e usa OpenGL per disegnare la vista.</dd><dt>Rust · f64</dt><dd><strong>Geometria e cronologia</strong>Menu, tastiera, barra degli strumenti e assistente usano lo stesso comando per spostare il petalo. La cronologia registra la modifica e ti permette di annullarla.</dd><dt>Rust · SQLite</dt><dd><strong>Librerie di simboli</strong>Un database locale conserva i simboli delle librerie esterne installate, pronti da cercare e riutilizzare.</dd><dt>Rust</dt><dd><strong>Immagini e calcoli lunghi</strong>Un modulo separato calcola toni e retinatura. Puoi annullare un’importazione, il nesting o il calcolo di un effetto mentre lavori. Se un file supera i limiti previsti, SparkLine lo segnala.</dd><dt>PDF · Python</dt><dd><strong>Processi separati</strong>La lettura dei PDF e l’esecuzione degli script Python avvengono in processi separati. SparkLine verifica i risultati prima di modificare il disegno.</dd></dl></div>
 <div class="technical-row" id="prestazioni">
-<div><p class="layer">Beta 793</p>
+<div><p class="layer">Beta 826</p>
 <h3>Che cosa abbiamo verificato</h3>
-<time datetime="2026-12-16">Verifica del 16/12/2026</time></div>
-<div><div class="test-counts"><p><strong>4.355</strong>test Rust superati per app e motore</p><p><strong>149</strong>test degli script superati</p></div><p>Uno dei test Rust nasconde un livello, salva il progetto e lo riapre. Controlla che il livello resti nascosto e che il disegno e l’esportazione SVG siano identici agli originali. Una delle prove degli script verifica che lo strumento che prepara i pacchetti Linux rifiuti un archivio danneggiato.</p>
+<time datetime="2026-12-21">Verifica del 21/12/2026</time></div>
+<div><div class="test-counts"><p><strong>4.529</strong>test Rust superati per app e motore</p><p><strong>157</strong>test degli script superati</p></div><p>Uno dei test Rust nasconde un livello, salva il progetto e lo riapre. Controlla che il livello resti nascosto e che il disegno e l’esportazione SVG siano identici agli originali. Una delle prove degli script verifica che lo strumento che prepara i pacchetti Linux rifiuti un archivio danneggiato.</p>
 <details class="simulator-tests"><summary>Due prove con il controller simulato</summary>
 <p class="layer">Revisione 489</p>
 <h4>Programma lungo</h4><p>Il simulatore ha confermato tutte le 4.305.500 righe trasmesse, anche quando il programma le inviava a frammenti. I dati ricevuti coincidevano con l’originale.</p>
