@@ -1164,8 +1164,8 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
                 f'alt="{label}" width="1366" height="768"></a><figcaption>{e(beta["beta_" + name])}</figcaption></figure>'
                 for name, label in (("live", "Live"), ("console", "Console"))
             )
-            head += f"""<section class="beta-preview" id="beta-803">
-<p class="layer">SparkLine Studio · 0.2.1 Beta · Build 803</p>
+            head += f"""<section class="beta-preview" id="beta-{release.BETA_REVISION}"><span id="beta-803"></span>
+<p class="layer">SparkLine Studio · 0.2.1 Beta · Build {release.BETA_REVISION}</p>
 <h2>{e(beta['beta_title'])}</h2><p>{e(beta['beta_intro'])}</p>
 <div>{examples}</div><p>{e(beta['beta_more'])}</p>
 <a class="button" href="{release.BETA_PAGE}">{e(beta['beta_action'])}</a></section>"""

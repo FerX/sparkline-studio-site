@@ -119,6 +119,9 @@ class ShowcaseTests(unittest.TestCase):
         self.assertCountEqual(keys, release.DOWNLOADS)
         for site in self.sites:
             tags = Elements(site.pages[site.path("download") + "index.html"])
+            locale = {"it": "it-IT", "en": "en-US"}[site.lang]
+            self.assertEqual([a["href"] for a in tags.all("a") if "apps.microsoft.com" in a["href"]],
+                             [f"https://apps.microsoft.com/detail/9nwgh9sg5fkc?hl={locale}"])
             self.assertEqual(len(tags.all("select")), 3)
             self.assertEqual([o["value"] for o in tags.all("option") if o["value"]], keys)
             self.assertEqual([a["href"] for a in tags.all("a") if a["href"].startswith(release.BASE)

@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import struct
 
+import release
+
 EXAMPLES = Path(__file__).parent / "static" / "examples"
 SYSTEMS = {
     "macOS": (["mac-arm", "mac-intel", "mac-arm-zip", "mac-intel-zip"], [0, 1]),
@@ -148,10 +150,14 @@ def download(site, here, revision, icon, sources, image):
                       f'{icon}<span>{e(p["start"])} {name}</span></a>')
         notes = "".join(f'<p><strong>{e(guide["row"][j]["name"])}</strong> · {e(guide["row"][j]["text"])}</p>'
                         for j in indices)
+        store = ""
+        if system == "Windows":
+            store_locale = {"it": "it-IT", "en": "en-US"}[site.lang]
+            store = f'<p><a class="button" href="https://apps.microsoft.com/detail/9nwgh9sg5fkc?hl={store_locale}">{e(p["store"])}</a></p>'
         panels += f"""<section class="packages"><h2>{system}</h2>
 <p>{e(p['tip'][i])}</p><label hidden>{e(p['variant'])}
 <select><option value="">{e(p['choose'])}</option>{formats}</select></label>
-<div class="package-links" aria-live="polite">{links}</div>
+<div class="package-links" aria-live="polite">{links}</div>{store}
 <details><summary>{e(p['guide'])}</summary>{notes}</details></section>"""
     more = "".join(f'<h3>{e(block["title"])}</h3><p>{e(block["text"][0])}</p>' for block in (portable, archives))
     return f"""<section class="get-app">
@@ -163,7 +169,7 @@ def download(site, here, revision, icon, sources, image):
 {site.star()}
 <p class="fine">{e(p['beta'])}</p>
 {site.updates_link(here)}
-<a class="chip" href="#beta-803">{e(p["beta_link"])}</a>
+<a class="chip" href="#beta-{release.BETA_REVISION}">{e(p["beta_link"].format(build=release.BETA_REVISION))}</a>
 <details class="archives"><summary>{e(p['all'])}</summary>{more}
 <p>{e(page['under'].replace('{revision}', revision))}</p>
 {site.buttons(here, page['actions'][-1:], main=False)}{sources}</details></div>
