@@ -63,11 +63,21 @@ replay = "Ripeti animazione"
 [packages]
 store = "Apri nel Microsoft Store"
 beta_link = "Prova la beta {build}"
-beta_title = "Segui il laser mentre disegni"
-beta_intro = "La Stable 796 resta la versione consigliata. Per provare le novità usa una copia del progetto e inizia dal simulatore."
-beta_live = "Live mostra la posizione comunicata dal controller e i tempi stimati. Torna al disegno senza cambiare il lavoro in corso."
-beta_console = "Abilita i comandi della Console per la singola connessione. Prima di scrivere un parametro GRBL puoi confrontarlo con il valore letto."
-beta_more = "La 804 corregge un errore di connessione GRBL riprodotto in simulazione. La verifica sulla TwoTrees TTS-20 Pro è ancora in corso. La beta include anche Air Assist per tutto il lavoro, macro compatte e backup del profilo."
+beta_news = "Scopri le novità della beta 826"
+beta_heading = "Posizionamento e controller"
+beta_cards = [
+  ["pattern826-it", "lavorazione", "Un anello con motivo floreale sul foglio", "Riempimenti a motivo", "Scegli tra 30 motivi, usa un simbolo o importa un SVG. Regola scala, angolo e distanza. L’anteprima sul foglio mostra come il motivo segue il bordo e lascia libero il foro."],
+  ["objects826-it", "pagine", "Elenco degli oggetti con gruppi espansi", "Trova un singolo pezzo", "Cerca per oggetto, gruppo o livello. Espandi un gruppo per individuare una forma anche quando più tracciati si sovrappongono."],
+  ["sheets826-it", "pagine", "Schema di quattro fogli e margine di bordo", "Dividi su più pagine", "Imposta le misure del foglio e il margine. Verifica dove cadono i pezzi prima di creare le pagine in scala reale."],
+  ["navigation826-it", "pagine", "Impostazioni di navigazione con vista libera e vincolata", "Una pagina alla volta", "Nelle impostazioni cerca Navigazione. Passa dalla vista libera a quella vincolata, scegli dove mettere la barra e decidi se salvare le viste nel progetto."],
+  ["check826-it", "lavorazione", "Avviso di doppio passaggio durante la verifica", "Controlla i percorsi", "Due oggetti possono far passare il laser due volte sullo stesso tratto. Apri Verifica e controlla i livelli indicati prima di procedere."],
+  ["report826-it", "macchina", "Messaggio TOOCAA simulato con anteprima dello ZIP e pulsante Salva", "Segnala una connessione fallita", "Se il controller risponde in modo inatteso, puoi preparare uno ZIP anche senza debug. Indica marca e modello, controlla il contenuto e allegalo manualmente su GitHub. Evita dati personali e numeri di serie."],
+  ["live803", "macchina", "Monitoraggio in tempo reale", "Monitoraggio in tempo reale", "Live mostra la posizione comunicata dal controller e i tempi stimati. Torna al disegno senza cambiare il lavoro in corso."],
+  ["console803", "macchina", "Console e parametri GRBL", "Console e parametri GRBL", "Abilita i comandi della Console per la singola connessione. Prima di scrivere un parametro GRBL puoi confrontarlo con il valore letto."],
+]
+beta_title = "Dal motivo sul foglio alla verifica del taglio"
+beta_intro = "Scegli un motivo per riempire una forma, distribuisci i pezzi su più fogli e verifica i percorsi prima di avviare il lavoro. Prova la beta nel simulatore su una copia del progetto. La Stable 796 resta la versione consigliata."
+beta_more = "La beta aggiunge un punto fisso per la sessione e migliora i controlli su Home e G54. Riconosce alcune notifiche TOOCAA in simulazione. La compatibilità con la NOVA fisica resta da confermare. Per segnalare un problema basta provare la connessione, senza avviare un lavoro."
 beta_action = "Note e download della beta su GitHub"
 headline = "Scarica SparkLine Studio."
 os = "Sistema operativo"
