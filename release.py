@@ -11,10 +11,10 @@ SITE_DOMAIN = "sparkline.studio"
 REVISION = (ROOT / "APP_REVISION").read_text().strip()
 if not re.fullmatch(r"[1-9][0-9]*", REVISION):
     raise ValueError("Invalid APP_REVISION")
-BETA_REVISION = "830"
+BETA_REVISION = "836"
 BETA_TAG = f"v0.2.1-beta.{BETA_REVISION}"
 BETA_PAGE = f"{REPO}/releases/tag/{BETA_TAG}"
-BETA_COMMIT = "996ec69ab96f805b5eeef794f857ac313ea55885"
+BETA_COMMIT = "cbaae7a481acc1e518c57fb755f9d180549ef9c0"
 TAG = "v0.2.0"
 PAGE = f"{REPO}/releases/tag/{TAG}"
 BASE = f"{REPO}/releases/download/{TAG}/"

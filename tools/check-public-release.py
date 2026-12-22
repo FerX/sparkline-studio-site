@@ -25,7 +25,9 @@ def check():
     if tag["object"]["sha"] != release.SOURCE_COMMIT:
         raise ValueError("Check the source tag against the compilation receipts")
     raw = "https://raw.githubusercontent.com/FerX/sparkline-studio/"
-    beta = next(r for r in releases if r["tag_name"] == release.BETA_TAG)
+    beta = json.loads(get(api + "/releases/tags/" + release.BETA_TAG))
+    if beta["tag_name"] != release.BETA_TAG:
+        raise ValueError("Unexpected beta release tag")
     if beta["draft"] or not beta["prerelease"] or beta["html_url"] != release.BETA_PAGE:
         raise ValueError("Expected a published beta")
     ref = json.loads(get(api + "/git/ref/tags/" + release.BETA_TAG))

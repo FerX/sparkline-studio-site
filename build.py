@@ -1181,7 +1181,7 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
             image = self.root(here) + stamped(STUDIO_IMAGES + "laser.webp")
             head = showcase.download(self, here, REVISION, DOWNLOAD_ICON, note, image)
             beta = t["packages"]
-            head += f"""<section class="beta-preview" id="beta-{release.BETA_REVISION}"><span id="beta-803"></span><span id="beta-804"></span>
+            head += f"""<section class="beta-preview" id="beta-{release.BETA_REVISION}"><span id="beta-803"></span><span id="beta-804"></span><span id="beta-826"></span><span id="beta-830"></span>
 <p class="layer">SparkLine Studio · 0.2.1 Beta · Build {release.BETA_REVISION}</p>
 <h2>{e(beta['beta_title'])}</h2><p>{e(beta['beta_intro'])}</p>
 <a class="button" href="{release.BETA_PAGE}">{e(beta['beta_action'])}</a>

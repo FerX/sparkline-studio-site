@@ -132,17 +132,20 @@ class ShowcaseTests(unittest.TestCase):
         for site in self.sites:
             here = site.path("download")
             page = site.pages[here + "index.html"]
-            self.assertLess(page.index(release.BETA_PAGE), page.index("compat830-" + site.lang))
+            self.assertLess(page.index(release.BETA_PAGE), page.index("guide836-" + site.lang))
             self.assertIn(release.BASE, page)
             for key in ["home", "features"]:
                 self.assertIn(site.beta_link(site.path(key)), site.pages[site.path(key) + "index.html"])
-            for asset, scene, alt, title, body in site.t["packages"]["beta_cards"]:
+            cards = site.t["packages"]["beta_cards"]
+            for feature in ("guide", "report", "sim", "console", "macro"):
+                self.assertIn(feature + "836-" + site.lang, {card[0] for card in cards})
+            for asset, scene, alt, title, body in cards:
                 area = next(a for a in site.areas if a["scene"] == scene)
                 html = site.pages[site.path("features", area["slug"]) + "index.html"]
                 self.assertTrue(alt and title and body)
                 self.assertIn(asset + ".webp", html)
                 self.assertIn(asset + ".webp", page)
-                if asset.startswith("compat830-") or "826" in asset:
+                if "836" in asset or "826" in asset:
                     self.assertTrue(asset.endswith("-" + site.lang))
 
     def test_every_command_is_an_addressable_disclosure(self):

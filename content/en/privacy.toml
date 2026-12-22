@@ -1,5 +1,5 @@
 title = "Privacy policy"
-updated = "SparkLine Studio · December 18, 2026"
+updated = "SparkLine Studio · December 22, 2026"
 lead = "You can design and prepare laser jobs offline without an account. Saving a project does not send it to the developer. This page explains what changes when you go online, request support or visit sparkline.studio."
 
 [[block]]
@@ -54,6 +54,8 @@ id = "support"
 title = "Diagnostics and support requests"
 short = "Support"
 text = [
+  "Starting with beta 836, you can choose to send a connection report from SparkLine to the project’s service hosted on ChatGPT Sites. Before confirming, you can review the build, operating system, machine brand and model, connection type and speed, firmware, selected settings and check results. This submission excludes notes, full logs, projects and ZIP files.",
+  "Direct submission requires an email address. First and last names are optional. Contact fields are stored separately from technical details. We use the address to limit repeated submissions and only email you when the change is available. The service sees your IP address during the connection. The database removes reports and associated contacts older than 30 days on the next valid submission. You can save the ZIP locally without providing contact details.",
   "Optional debug mode uses rotating local logs. The feedback tool creates an unencrypted ZIP with version, platform, display details, counts, activity, AI usage figures and available diagnostic events. You can add the project, chat and a screenshot. The ZIP stays on your computer until you delete it. The app does not send it automatically.",
   "Check attachments and remove customer data, credentials and confidential information. If you request support, the controller receives your contact details, message and attachments. The email provider processes messages for delivery and storage. Anyone can read and copy public GitHub issues and attachments. They may remain available after an issue is closed.",
 ]

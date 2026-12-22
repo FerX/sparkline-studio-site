@@ -1,8 +1,8 @@
 # Recorded results stay with the measured revision when downloads change.
 [beta]
-revision = 830
+revision = 836
 checked = 2026-12-22
-workspace = 4537
+workspace = 4560
 scripts = 157
 
 [simulation]
