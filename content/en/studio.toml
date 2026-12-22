@@ -63,21 +63,21 @@ replay = "Replay animation"
 [packages]
 store = "View in Microsoft Store"
 beta_link = "Try beta {build}"
-beta_news = "Explore what’s new in beta 826"
-beta_heading = "Positioning and controllers"
+beta_news = "Explore what’s new in beta 830"
+beta_heading = "Before you share the ZIP"
 beta_cards = [
+  ["compat830-en", "macchina", "Partial compatibility notice for a simulated GRBL controller", "Partial compatibility", "If the board adds a recognized version line and the required data is valid, choose Continue. Reopen the notice from Connection. Alarms and incomplete mandatory replies still prevent operation."],
   ["pattern826-en", "lavorazione", "Pattern picker with flowers, stars and geometric shapes", "Pattern fills", "Choose from 30 patterns, pick a symbol or import an SVG. Adjust scale, angle and spacing. Check the pattern directly on the page to see how it follows edges and cutouts."],
   ["objects826-en", "pagine", "Object list with expanded groups", "Find a single part", "Search by object, group or layer. Expand a group to find one shape even when several paths overlap."],
   ["sheets826-en", "pagine", "A part crossing the seam between four sheets", "Split across pages", "Set the sheet size and margin. Check the highlighted part and adjust the layout before creating full-scale pages."],
   ["navigation826-en", "pagine", "Navigation settings with free and single-page views", "One page at a time", "Search for Navigation in Settings. Switch between free and single-page views, choose the position of the page bar and decide whether to save views in your project."],
   ["check826-en", "lavorazione", "Job check showing an open path in a fill layer", "Check paths before cutting", "Open Check to find a gap in a filled shape or a duplicate path that would send the laser over the same line twice. Review the affected layers before continuing."],
-  ["report826-en", "macchina", "Simulated TOOCAA message with ZIP preview and Save button", "Report a connection problem", "If a controller sends an unexpected reply, you can prepare a ZIP with debug mode off. Enter the brand and model, review the contents and attach it manually on GitHub. Leave out personal details and serial numbers."],
   ["live803", "macchina", "Live tracking", "Live tracking", "Live shows the position reported by the controller and estimated times. Return to the drawing without changing the running job."],
   ["console803", "macchina", "Console and GRBL settings", "Console and GRBL settings", "Enable Console commands for one connection. Compare a GRBL setting with the current value before writing it."],
 ]
-beta_title = "From the first pattern to the final job check"
-beta_intro = "Fill a shape with a pattern, split a design across sheets and check the paths before starting a job. Try the beta in the simulator with a copy of your project. Stable 796 remains the recommended release."
-beta_more = "The beta adds a fixed starting point for the session and improves Home and G54 checks. Some TOOCAA notifications are recognized in simulation. Compatibility with the physical NOVA remains unconfirmed. To report an issue, test the connection without starting a job."
+beta_title = "GRBL connections and compatibility"
+beta_intro = "Beta 830 recognizes more GRBL controller replies. If a notice appears, you can save a connection report even with debugging off. To test, just connect without starting a job. Stable 796 remains the recommended release."
+beta_more = "The ZIP may include replies, coordinates and settings. The filter masks recognized MAC addresses, Wi-Fi details and credentials. Review the preview before attaching it on GitHub. Attachments are public. Nothing is sent automatically."
 beta_action = "Beta release notes and downloads on GitHub"
 headline = "Download SparkLine Studio."
 os = "Operating system"

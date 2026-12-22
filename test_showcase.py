@@ -132,7 +132,7 @@ class ShowcaseTests(unittest.TestCase):
         for site in self.sites:
             here = site.path("download")
             page = site.pages[here + "index.html"]
-            self.assertLess(page.index(release.BETA_PAGE), page.index("pattern826-"))
+            self.assertLess(page.index(release.BETA_PAGE), page.index("compat830-" + site.lang))
             self.assertIn(release.BASE, page)
             for key in ["home", "features"]:
                 self.assertIn(site.beta_link(site.path(key)), site.pages[site.path(key) + "index.html"])
@@ -142,7 +142,7 @@ class ShowcaseTests(unittest.TestCase):
                 self.assertTrue(alt and title and body)
                 self.assertIn(asset + ".webp", html)
                 self.assertIn(asset + ".webp", page)
-                if "826" in asset:
+                if asset.startswith("compat830-") or "826" in asset:
                     self.assertTrue(asset.endswith("-" + site.lang))
 
     def test_every_command_is_an_addressable_disclosure(self):
