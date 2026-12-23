@@ -761,7 +761,7 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
 <section class="tool-tour" id="{e(h['areas_id'])}">
 <div class="tour-heading"><h2>{e(h['workspace'])}</h2>
 <a class="feature-link go" href="{self.link(here,'features')}">{e(w['contents'])}</a></div>
-<div class="release-links">{self.updates_link(here)}{self.beta_link(here)}</div>
+<div class="release-links">{self.updates_link(here)}{self.highlight_link(here)}</div>
 {controls}
 <div class="tour-pages">
 <section class="highlight workspace">
@@ -811,13 +811,13 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
             return ""
         return f'<span class="in-development">{e(self.t["updates"]["preview"])} · {feature["since"]}</span>'
 
-    def beta_link(self, here: str) -> str:
-        href = self.link(here, "download") + "#beta-" + release.BETA_REVISION
-        return f'<a class="feature-link go" href="{href}">{e(self.t["packages"]["beta_news"])}</a>'
+    def highlight_link(self, here: str) -> str:
+        href = self.link(here, "download") + "#highlights-" + release.REVISION
+        return f'<a class="feature-link go" href="{href}">{e(self.t["packages"]["highlight_news"])}</a>'
 
-    def beta_gallery(self, here: str, scene: str = "") -> str:
+    def highlight_gallery(self, here: str, scene: str = "") -> str:
         cards = []
-        for name, area, alt, title, body in self.t["packages"]["beta_cards"]:
+        for name, area, alt, title, body in self.t["packages"]["highlight_cards"]:
             if scene and scene != area:
                 continue
             src = self.root(here) + stamped(STUDIO_IMAGES + name + ".webp")
@@ -830,8 +830,8 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
         grid = '<div>' + "".join(cards) + '</div>'
         if not scene:
             return grid
-        return (f'<section class="beta-preview"><h2>0.2.1 Beta · Build {release.BETA_REVISION}</h2>'
-                f'{grid}{self.beta_link(here)}</section>')
+        return (f'<section class="beta-preview"><h2>{release.TAG[1:]} · Build {release.REVISION}</h2>'
+                f'{grid}{self.highlight_link(here)}</section>')
 
     def updates_link(self, here: str) -> str:
         u = self.t["updates"]
@@ -861,7 +861,7 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
 
         return f"""<section class="updates" id="{e(u['id'])}">
 <h2>{e(u['title'])}</h2>
-{self.beta_link(here)}
+{self.highlight_link(here)}
 <div class="update-groups"><div><h3>{e(u["guide"])}</h3><p>{e(u["intro"])}</p></div>
 <div><ul>{guide_links}</ul><p>{e(u["windows"])}</p></div></div>
 {self.scan_example()}
@@ -969,7 +969,7 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
         """Keep release checks and historical simulator runs on their own revisions."""
         block, demo = self.technical, self.t["demo"]
         a = block["architecture"]
-        beta, sim = VERIFICATION["beta"], VERIFICATION["simulation"]
+        beta, sim = VERIFICATION["release"], VERIFICATION["simulation"]
         example = self.root(here) + "static/examples/" + demo["file"]
 
         def count(n: int) -> str:
@@ -1107,7 +1107,7 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
         if interactive:
             scene = interactive
         body = f"""{self.head(a['title'], a['summary'], before, plain=False, after=scene)}
-{local}{sections}{self.beta_gallery(here, a["scene"])}{self.pager(here, "features", index)}"""
+{local}{sections}{self.highlight_gallery(here, a["scene"])}{self.pager(here, "features", index)}"""
         self.layout(here, a["title"], a["summary"], body, a["slug"],
                     () if interactive else ("scenes.js",), None if interactive else t["scenes"], area=index)
 
@@ -1181,11 +1181,11 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
             image = self.root(here) + stamped(STUDIO_IMAGES + "laser.webp")
             head = showcase.download(self, here, REVISION, DOWNLOAD_ICON, note, image)
             beta = t["packages"]
-            head += f"""<section class="beta-preview" id="beta-{release.BETA_REVISION}"><span id="beta-803"></span><span id="beta-804"></span><span id="beta-826"></span><span id="beta-830"></span>
-<p class="layer">SparkLine Studio · 0.2.1 Beta · Build {release.BETA_REVISION}</p>
-<h2>{e(beta['beta_title'])}</h2><p>{e(beta['beta_intro'])}</p>
-<a class="button" href="{release.BETA_PAGE}">{e(beta['beta_action'])}</a>
-{self.beta_gallery(here)}<h3>{e(beta["beta_heading"])}</h3><p>{e(beta['beta_more'])}</p></section>"""
+            head += f"""<section class="beta-preview" id="highlights-{release.REVISION}"><span id="beta-836"></span><span id="beta-837"></span><span id="beta-803"></span><span id="beta-804"></span><span id="beta-826"></span><span id="beta-830"></span>
+<p class="layer">SparkLine Studio · {release.TAG[1:]} · Build {release.REVISION}</p>
+<h2>{e(beta['highlight_title'])}</h2><p>{e(beta['highlight_intro'])}</p>
+<a class="button" href="{release.PAGE}">{e(beta['highlight_action'])}</a>
+{self.highlight_gallery(here)}<h3>{e(beta["highlight_heading"])}</h3><p>{e(beta['highlight_more'])}</p></section>"""
             blocks.insert(0, self.demo(here))
         elif key == "privacy":
             head = self.head(p["title"], lead, before=f'<p class="fine">{e(p["updated"])}</p>')

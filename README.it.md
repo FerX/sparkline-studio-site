@@ -85,7 +85,7 @@ quello chiaro e la scelta resta memorizzata nel browser.
   del loro contenuto (`style.css?v=…`): quando un file cambia il browser lo
   riscarica, senza mostrare la versione vecchia tenuta in memoria.
 
-Il sito pubblicato descrive le funzioni della beta disponibile. Le diciture
+Il sito pubblicato descrive le funzioni della versione disponibile. Le diciture
 di anteprima e lo stato delle prove restano nella bozza locale.
 Evita righelli, coordinate o altre imitazioni dell’interfaccia. L’audit esterno
 (`research/sito-audit-esterno-2026-12-08.md` nel programma) li ha trovati
@@ -188,10 +188,10 @@ lingue. La didascalia descrive il cambiamento visibile. La dimostrazione
 parte solo su richiesta. Senza JavaScript i passaggi rimangono in sequenza
 con il collegamento al fotogramma originale.
 
-Nella bozza per la prossima beta, `since` indica la prima build che
+Nella bozza per la prossima versione, `since` indica la prima build che
 contiene il comportamento descritto. Se supera `APP_REVISION`, la ricerca
 e la scheda riportano «In sviluppo». Prima di pubblicare, controlla che
-tutte le funzioni annunciate siano nella beta distribuita e verifica
+tutte le funzioni annunciate siano nella versione distribuita e verifica
 le note sul formato dei progetti. Mantieni separato il controllo interno
 delle prove dell’operatore.
 
@@ -513,7 +513,7 @@ aggiornato a ogni rilascio con il valore di `BUILD_REVISION` del programma.
 
 ## Pubblicazione
 
-Il sito segue la beta pubblica. Prima di pubblicare controlla le due lingue,
+Il sito segue la versione pubblica. Prima di pubblicare controlla le due lingue,
 la distinta e il commit indicato nelle ricevute di compilazione. Il sito
 mostra il tag esatto dei sorgenti e i pacchetti manuali. Gli aggiornamenti
 sono verificati separatamente. La verifica online usa solo dati pubblici.

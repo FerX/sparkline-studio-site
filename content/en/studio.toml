@@ -62,10 +62,10 @@ replay = "Replay animation"
 
 [packages]
 store = "View in Microsoft Store"
-beta_link = "Try beta {build}"
-beta_news = "Explore what’s new in beta 836"
-beta_heading = "Before you send a report"
-beta_cards = [
+highlight_link = "View screenshots"
+highlight_news = "Console, macros and diagnostics"
+highlight_heading = "Before you send a report"
+highlight_cards = [
   ["guide836-en", "macchina", "Read-only check after an incomplete GRBL response", "Controller responding but unrecognized?", "If GRBL buffer sizes are missing, SparkLine may offer a read-only check. It collects replies and closes the port without moving the head or enabling jobs."],
   ["report836-en", "macchina", "Report preview with contact fields and consent", "Report a problem from SparkLine", "Review the technical details and add the machine brand and model. With your consent, SparkLine sends the summary directly and displays a receipt code. You can still save a ZIP offline."],
   ["sim836-en", "macchina", "Orange simulation banner in the Machine panel", "Know when you are simulating", "Choose a port when setting up a device. The orange banner stays visible throughout simulation. You can also fit the page to the machine bed."],
@@ -77,10 +77,10 @@ beta_cards = [
   ["navigation826-en", "pagine", "Navigation settings with free and single-page views", "One page at a time", "Search for Navigation in Settings. Switch between free and single-page views, choose the position of the page bar and decide whether to save views in your project."],
   ["check826-en", "lavorazione", "Job check showing an open path in a fill layer", "Check paths before cutting", "Open Check to find a gap in a filled shape or a duplicate path that would send the laser over the same line twice. Review the affected layers before continuing."],
 ]
-beta_title = "Connections, Console and macros"
-beta_intro = "Beta 836 helps you find out why a machine is not recognized. It also checks the final coordinates after jogging and jobs with known endpoints. Stable 796 remains the recommended version."
-beta_more = "Email is required only for direct submission. We use it to notify you when the change is available. First and last names are optional. Notes and full logs stay in the local ZIP. Review it before sharing on GitHub, where attachments are public."
-beta_action = "Beta release notes and downloads on GitHub"
+highlight_title = "Connections, Console and macros"
+highlight_intro = "SparkLine helps you find out why a machine is not recognized. It also checks the final coordinates after jogging and jobs with known endpoints. After an unexpected exit, you can review and send a report at restart."
+highlight_more = "Email is required only for direct submission. We use it to notify you when the change is available. First and last names are optional. Notes and full logs stay in the local ZIP. Review it before sharing on GitHub, where attachments are public."
+highlight_action = "Release notes on GitHub"
 headline = "Download SparkLine Studio."
 os = "Operating system"
 variant = "Choose a version"
@@ -92,7 +92,7 @@ sim = "Try the simulator with the rosette"
 tip = ["Check the chip in About This Mac. Select Intel if your Mac does not use Apple silicon.", "For 64-bit Windows. Choose Setup to install the app for your user account.", "Choose DEB for Debian and derivatives or AppImage for a portable copy. Check your system architecture."]
 choose = "Select processor and format"
 availability = "Free and open source · AGPL-3.0-only"
-beta = "Keep a copy of your original projects. Beta 783 cannot reopen files saved in 0.2.0 Stable (schema 40). Read the notes for your system before installing."
+backup = "Keep a copy of original projects. Older versions may not open new files."
 
 [play]
 label = "Interactive illustration"

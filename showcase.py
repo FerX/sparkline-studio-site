@@ -162,14 +162,14 @@ def download(site, here, revision, icon, sources, image):
     more = "".join(f'<h3>{e(block["title"])}</h3><p>{e(block["text"][0])}</p>' for block in (portable, archives))
     return f"""<section class="get-app">
 <div class="installer">
-<p class="layer">SparkLine Studio · 0.2.0 Stable · Build {revision}</p>
+<p class="layer">SparkLine Studio · {release.TAG[1:]} · Build {revision}</p>
 <h1>{e(p['headline'])}</h1><p>{e(p['availability'])}</p>
 {options(SYSTEMS.keys(), p['os'], 'systems')}
 {panels}
 {site.star()}
-<p class="fine">{e(p['beta'])}</p>
+<p class="fine">{e(p['backup'])}</p>
 {site.updates_link(here)}
-<a class="chip" href="#beta-{release.BETA_REVISION}">{e(p["beta_link"].format(build=release.BETA_REVISION))}</a>
+<a class="chip" href="#highlights-{release.REVISION}">{e(p["highlight_link"].format(build=release.REVISION))}</a>
 <details class="archives"><summary>{e(p['all'])}</summary>{more}
 <p>{e(page['under'].replace('{revision}', revision))}</p>
 {site.buttons(here, page['actions'][-1:], main=False)}{sources}</details></div>

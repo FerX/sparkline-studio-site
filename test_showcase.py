@@ -128,15 +128,15 @@ class ShowcaseTests(unittest.TestCase):
                               and "SHA256SUMS" not in a["href"]],
                              [release.BASE + release.DOWNLOADS[k] for k in keys])
 
-    def test_beta_gallery_matches_localized_areas_and_preserves_stable_downloads(self):
+    def test_highlight_gallery_matches_localized_areas_and_uses_current_downloads(self):
         for site in self.sites:
             here = site.path("download")
             page = site.pages[here + "index.html"]
-            self.assertLess(page.index(release.BETA_PAGE), page.index("guide836-" + site.lang))
+            self.assertLess(page.index(release.PAGE), page.index("guide836-" + site.lang))
             self.assertIn(release.BASE, page)
             for key in ["home", "features"]:
-                self.assertIn(site.beta_link(site.path(key)), site.pages[site.path(key) + "index.html"])
-            cards = site.t["packages"]["beta_cards"]
+                self.assertIn(site.highlight_link(site.path(key)), site.pages[site.path(key) + "index.html"])
+            cards = site.t["packages"]["highlight_cards"]
             for feature in ("guide", "report", "sim", "console", "macro"):
                 self.assertIn(feature + "836-" + site.lang, {card[0] for card in cards})
             for asset, scene, alt, title, body in cards:

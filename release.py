@@ -11,11 +11,7 @@ SITE_DOMAIN = "sparkline.studio"
 REVISION = (ROOT / "APP_REVISION").read_text().strip()
 if not re.fullmatch(r"[1-9][0-9]*", REVISION):
     raise ValueError("Invalid APP_REVISION")
-BETA_REVISION = "836"
-BETA_TAG = f"v0.2.1-beta.{BETA_REVISION}"
-BETA_PAGE = f"{REPO}/releases/tag/{BETA_TAG}"
-BETA_COMMIT = "cbaae7a481acc1e518c57fb755f9d180549ef9c0"
-TAG = "v0.2.0"
+TAG = "v0.3.0"
 PAGE = f"{REPO}/releases/tag/{TAG}"
 BASE = f"{REPO}/releases/download/{TAG}/"
 PACKAGES = {
@@ -39,7 +35,7 @@ PORTABLE = {
 }
 PROOFS = {"SHA256SUMS", "SHA256SUMS.sig", "SparkLine-public.pem"}
 DOWNLOADS = {**PACKAGES, **INSTALLERS, **PORTABLE}
-SOURCE_COMMIT = "3b1b40bf9281c26517627760ff94fdb243135780"
+SOURCE_COMMIT = "a74664bbc5e1fa256932c6acce6bdfbb594fa35c"
 SOURCE_URL = f"{REPO}/tree/{TAG}"
 SOURCE = f"SparkLine-Studio-source-{REVISION}.tar.gz"
 

@@ -78,7 +78,7 @@ source = "GitHub"
 channel = "YouTube"
 issues = "Segnalazioni"
 language = "Lingua"
-revision = "0.2.0 Stable · Build {revision}"
+revision = "0.3.0 · Build {revision}"
 
 [home]
 description = "SparkLine Studio è il software gratuito e open source per disegnare, incidere e tagliare con un laser GRBL. Disponibile per macOS, Windows e Linux."
@@ -461,7 +461,7 @@ s_trace = "tracciati"
 title = "Download"
 short = "I pacchetti per macOS, Windows e Linux"
 lead = "Scegli il pacchetto gratuito per il tuo computer. Licenza AGPL-3.0-only."
-under = "0.2.0 Stable · Build {revision}. Su Mac controlla il processore in Informazioni su questo Mac. Su Linux scegli il DEB per Debian e derivate o AppImage tra le versioni portatili."
+under = "0.3.0 · Build {revision}. Su Mac controlla il processore in Informazioni su questo Mac. Su Linux scegli il DEB per Debian e derivate o AppImage tra le versioni portatili."
 actions = [
   { label = "macOS Apple Silicon · DMG", href = "@get:mac-arm" },
   { label = "macOS Intel · DMG", href = "@get:mac-intel" },
@@ -553,7 +553,7 @@ technology = "Come è fatto SparkLine Studio"
 native = "L’applicazione è nativa. Il motore di calcolo e l’interfaccia sono scritti in Rust."
 performance = "prestazioni"
 tests = "Che cosa abbiamo verificato"
-version = "Beta {revision}"
+version = "Build {revision}"
 date = "Verifica del {date:%d/%m/%Y}"
 separator = "."
 rust = "test Rust superati per app e motore"
@@ -668,7 +668,7 @@ text = [
 id = "licenza"
 title = "Licenza"
 text = [
-  "Dalla beta 770 il programma usa AGPL-3.0-only. Il nesting mantiene la MIT e i componenti di terzi le rispettive licenze. Le beta precedenti mantengono le condizioni originarie.",
+  "Dalla build 770 il programma usa AGPL-3.0-only. Il nesting mantiene la MIT e i componenti di terzi le rispettive licenze. Le beta precedenti mantengono le condizioni originarie.",
 ]
 
 [[status.block]]
@@ -740,16 +740,16 @@ steps = ["Apri il file .spark dal menu File. Al centro della pagina vedrai il ro
 
 [updates]
 earlier = "Vista precedente"
-guide = "0.2.0 Stable"
-intro = "La build 796 include lo zoom dell’interfaccia, una griglia a due intensità e pannelli che si adattano alle finestre basse. Le immagini mostrano la versione italiana in tema scuro."
-windows = "Su Windows la 793 distingue accesso negato, file occupati e blocchi segnalati dalla protezione quando un aggiornamento non si avvia. Consulta Informazioni per i dettagli. I pacchetti Windows della versione 0.2.0 Stable sono privi di firma Authenticode."
+guide = "0.3.0"
+intro = "La 0.3.0 riunisce Console e Macro, aggiunge il controllo prima della lavorazione, la ricerca degli oggetti, i riempimenti a motivo e la vista vincolata. Corregge la chiusura dell’anteprima su Mac con Touch Bar."
+windows = "Su Windows la 793 distingue accesso negato, file occupati e blocchi segnalati dalla protezione quando un aggiornamento non si avvia. Consulta Informazioni per i dettagli. I pacchetti Windows della versione 0.3.0 sono privi di firma Authenticode."
 id = "novita"
-link = "Novità della 0.2.0 Stable"
-title = "Novità della 0.2.0 Stable"
+link = "Novità della 0.3.0"
+title = "Novità della 0.3.0"
 released = "Dalla build {revision}"
 preview = "In sviluppo"
 notice = "Le funzioni seguenti sono ancora in prova. Il download della build {revision} non le include."
-compatibility = "Conserva una copia degli originali. Dalla build 784 i progetti .spark usano lo schema 40, che la beta 783 non può riaprire."
+compatibility = "Conserva una copia dei progetti originali. Le versioni precedenti potrebbero non aprire i nuovi file."
 example = "Ordine automatico di scansione"
 question = "Quanto conta la distanza tra i pezzi?"
 explanation = "Quando i pezzi sono vicini, conviene incidere una riga su entrambi prima di tornare indietro. Se li allontani, la testa attraversa più volte lo spazio vuoto. Automatico confronta i tempi e sceglie il percorso più veloce per quella fase."

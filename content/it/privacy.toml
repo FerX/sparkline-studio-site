@@ -1,5 +1,5 @@
 title = "Informativa sulla privacy"
-updated = "SparkLine Studio · 22 dicembre 2026"
+updated = "SparkLine Studio · 23 dicembre 2026"
 lead = "Puoi disegnare e preparare un lavoro laser senza account e senza Internet. Il semplice salvataggio di un progetto non lo invia allo sviluppatore. Qui trovi cosa cambia quando usi la rete, chiedi assistenza o visiti sparkline.studio."
 
 [[block]]
@@ -54,7 +54,8 @@ id = "assistenza"
 title = "Diagnostica e richieste di assistenza"
 short = "Assistenza"
 text = [
-  "Dalla beta 836, se una connessione presenta problemi, puoi inviare volontariamente da SparkLine un riepilogo al servizio del progetto ospitato su ChatGPT Sites. Prima di confermare puoi controllare versione, sistema operativo, marca e modello, tipo di collegamento, velocità, firmware, parametri selezionati ed esito delle verifiche. L’invio diretto esclude note, registro completo, progetto e ZIP.",
+  "Dopo una chiusura imprevista, al riavvio puoi esaminare il riepilogo tecnico e scegliere se inviarlo allo stesso servizio con i tuoi contatti. Non viene inviato automaticamente.",
+  "Se una connessione presenta problemi, puoi inviare volontariamente da SparkLine un riepilogo al servizio del progetto ospitato su ChatGPT Sites. Prima di confermare puoi controllare versione, sistema operativo, marca e modello, tipo di collegamento, velocità, firmware, parametri selezionati ed esito delle verifiche. L’invio diretto esclude note, registro completo, progetto e ZIP.",
   "Per l’invio diretto serve un indirizzo email. Nome e cognome sono facoltativi. I contatti vengono salvati separatamente dai dettagli tecnici. Usiamo l’indirizzo per limitare gli invii ripetuti e scriviamo solo per avvisarti quando la modifica sarà disponibile. Il servizio vede l’indirizzo IP durante la connessione. Il database elimina le segnalazioni e i relativi contatti più vecchi di 30 giorni al successivo invio valido. Puoi salvare lo ZIP sul computer senza fornire contatti.",
   "La modalità debug è facoltativa e usa registri locali a rotazione. Crea segnalazione prepara uno ZIP non cifrato con versione, piattaforma, dati di visualizzazione, conteggi, attività, consumi AI ed eventi diagnostici disponibili. Puoi aggiungere il progetto, la conversazione e una schermata. Lo ZIP rimane sul computer finché non lo elimini. L’app non lo spedisce automaticamente.",
   "Controlla ogni allegato e rimuovi dati di clienti, credenziali e dettagli riservati. Se chiedi assistenza, il titolare riceve il tuo recapito, il messaggio e ciò che alleghi. Il gestore della posta tratta i messaggi per recapitarli e conservarli. Le segnalazioni pubbliche su GitHub, inclusi gli allegati, possono essere lette e copiate da chiunque e restare accessibili anche dopo la chiusura.",

@@ -24,7 +24,7 @@ python3 -B -m unittest discover
 python3 tools/check-public-release.py
 ```
 
-The last command needs network access. It checks the public beta, source tag,
+The last command needs network access. It checks the public release, source tag,
 application license, release digests and manual download links. Update
 `APP_REVISION`, the release metadata in `release.py`, the two asset inventories
 and the measured test results in `content/verification.toml` for each release.

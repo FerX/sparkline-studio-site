@@ -62,10 +62,10 @@ replay = "Ripeti animazione"
 
 [packages]
 store = "Apri nel Microsoft Store"
-beta_link = "Prova la beta {build}"
-beta_news = "Scopri le novità della beta 836"
-beta_heading = "Prima di inviare una segnalazione"
-beta_cards = [
+highlight_link = "Guarda le schermate"
+highlight_news = "Console, macro e diagnostica"
+highlight_heading = "Prima di inviare una segnalazione"
+highlight_cards = [
   ["guide836-it", "macchina", "Verifica in sola lettura dopo una risposta GRBL incompleta", "La macchina risponde, ma non viene riconosciuta?", "Se mancano le dimensioni dei buffer GRBL, SparkLine può proporti una verifica in sola lettura. Raccoglie le risposte e chiude la porta senza muovere la testa o abilitare la lavorazione."],
   ["report836-it", "macchina", "Anteprima del rapporto con contatti e consenso", "Segnala il problema da SparkLine", "Controlla i dati tecnici e aggiungi marca e modello. Con il tuo consenso puoi inviare il riepilogo direttamente e ricevere un codice di ricevuta. Lo ZIP resta disponibile anche offline."],
   ["sim836-it", "macchina", "Fascia arancione nel pannello Macchina con il simulatore attivo", "Distingui il simulatore dalla macchina", "Scegli la porta quando configuri il dispositivo. La fascia arancione resta visibile durante la simulazione. Puoi anche adattare la pagina alle dimensioni del piano di lavoro."],
@@ -77,10 +77,10 @@ beta_cards = [
   ["navigation826-it", "pagine", "Impostazioni di navigazione con vista libera e vincolata", "Una pagina alla volta", "Nelle impostazioni cerca Navigazione. Passa dalla vista libera a quella vincolata, scegli dove mettere la barra e decidi se salvare le viste nel progetto."],
   ["check826-it", "lavorazione", "Avviso di doppio passaggio durante la verifica", "Controlla i percorsi", "Due oggetti possono far passare il laser due volte sullo stesso tratto. Apri Verifica e controlla i livelli indicati prima di procedere."],
 ]
-beta_title = "Connessione, Console e macro"
-beta_intro = "La beta 836 ti aiuta a capire perché una macchina non viene riconosciuta. Verifica anche le coordinate finali dopo gli spostamenti manuali e i lavori con destinazione nota. La Stable 796 resta la versione consigliata."
-beta_more = "L’email è obbligatoria solo per l’invio diretto. La useremo per avvisarti quando la modifica sarà disponibile. Nome e cognome sono facoltativi. Note e registro completo restano nello ZIP locale. Controllalo prima di condividerlo su GitHub, dove gli allegati sono pubblici."
-beta_action = "Note e download della beta su GitHub"
+highlight_title = "Connessione, Console e macro"
+highlight_intro = "SparkLine ti aiuta a capire perché una macchina non viene riconosciuta. Verifica anche le coordinate finali dopo gli spostamenti manuali e i lavori con destinazione nota. Dopo una chiusura imprevista, al riavvio puoi scegliere se inviare una segnalazione."
+highlight_more = "L’email è obbligatoria solo per l’invio diretto. La useremo per avvisarti quando la modifica sarà disponibile. Nome e cognome sono facoltativi. Note e registro completo restano nello ZIP locale. Controllalo prima di condividerlo su GitHub, dove gli allegati sono pubblici."
+highlight_action = "Note di rilascio su GitHub"
 headline = "Scarica SparkLine Studio."
 os = "Sistema operativo"
 variant = "Scegli la versione"
@@ -92,7 +92,7 @@ sim = "Prova il simulatore con il rosone"
 tip = ["Controlla il chip in Informazioni su questo Mac. Scegli Intel se non hai un chip Apple.", "Per Windows a 64 bit. Scegli Setup per installare l’app solo per il tuo utente.", "Scegli DEB per Debian e derivate oppure AppImage per la versione portatile. Controlla l’architettura del tuo sistema."]
 choose = "Seleziona processore e formato"
 availability = "Versione gratuita e open source · AGPL-3.0-only"
-beta = "Conserva una copia dei progetti originali. La beta 783 non può riaprire i file salvati con la 0.2.0 Stable (schema 40). Leggi le note per il tuo sistema prima di installare."
+backup = "Conserva una copia dei progetti originali. Le versioni precedenti potrebbero non aprire i nuovi file."
 
 [play]
 label = "Dimostrazione interattiva"

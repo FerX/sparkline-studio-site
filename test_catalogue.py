@@ -43,9 +43,9 @@ class CatalogueTests(unittest.TestCase):
             for lang, separator in (("it", "."), ("en", ",")):
                 site = build.Site(lang)
                 html = site.architecture(site.path("status"))
-                beta, sim = build.VERIFICATION["beta"], build.VERIFICATION["simulation"]
+                beta, sim = build.VERIFICATION["release"], build.VERIFICATION["simulation"]
                 self.assertNotIn("999999", html)
-                self.assertIn(f'Beta {beta["revision"]}', html)
+                self.assertIn(f'Build {beta["revision"]}', html)
                 self.assertIn(f'datetime="{beta["checked"]}"', html)
                 current, history = html.split('<details class="simulator-tests">')
                 self.assertIn(str(sim["revision"]), history)
