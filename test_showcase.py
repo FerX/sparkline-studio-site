@@ -91,7 +91,19 @@ class ShowcaseTests(unittest.TestCase):
                         self.assertEqual(doc["groups"][pos//5]["member_ids"], [o["id"] for o in group])
                         self.assertEqual(group[0]["origin"], [14+98*((pos//5)%10), 14+196*(pos//50)])
 
-    def test_video_pages_are_local_except_the_approved_film_and_channel_links(self):
+    def test_courses_point_to_the_two_playlists_in_the_page_language(self):
+        expected = {"it": ["PLf0ltSfZpJm0", "PLN-A5EWlGVhQ"], "en": ["PLbcA2bw36iUA", "PLLr-CdxDP5Z8"]}
+        for site in self.sites:
+            here = site.path("videos")
+            tags = Elements(site.pages[here+"index.html"])
+            self.assertEqual(len(tags.all("h1")), 1)
+            self.assertEqual([a["href"] for a in tags.all("a") if "playlist?" in a["href"]],
+                             ["https://www.youtube.com/playlist?list="+p for p in expected[site.lang]])
+            home = site.path("home")
+            self.assertIn(f'href="{site.link(home, "videos")}">{site.t["videos"]["course"]} →</a>',
+                          site.pages[home+"index.html"])
+
+    def test_video_pages_are_local_except_the_approved_film_playlists_and_channel_links(self):
         for site in self.sites:
             for page in ("videos", "library"):
                 here = site.path(page)

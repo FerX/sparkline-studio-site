@@ -632,7 +632,9 @@ stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
 {e(h['watch'])} <time datetime="PT1M37S">1:37</time></a>
 </div>
 <p class="fine">{e(h['under'])}</p>
-<div class="hero-links">{self.star()}<a href="{self.link(here, 'blog')}">Blog →</a></div>
+<div class="hero-links">
+<a href="{self.link(here, 'videos')}">{e(self.t['videos']['course'])} →</a>
+{self.star()}<a href="{self.link(here, 'blog')}">Blog →</a></div>
 {self.hero_support()}
 </div></section>"""
 

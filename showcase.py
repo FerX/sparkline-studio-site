@@ -113,9 +113,19 @@ def videos(site, cover):
     link = site.link(here, "features", area["slug"]) + "#" + film["id"]
     alternate = "".join(f'<a href="{site.root(here)+lang.path("videos")}" hreflang="{lang.lang}">'
                         f'{e(p["other"])}</a>' for lang in site.sites if lang is not site)
+    icons = {
+        "basics": '<path d="M12 9h40v30H12z"/><path fill="var(--panel)" d="M9 6h6v6H9zM49 6h6v6h-6zM9 36h6v6H9zM49 36h6v6h-6z"/>',
+        "projects": '<rect x="21" y="2" width="22" height="44" rx="5"/><circle cx="32" cy="12" r="5"/><rect x="25" y="26" width="5" height="10" rx="2"/><path d="M33 26h6l-4 10"/>',
+    }
+    courses = "".join(f'''<a href="https://www.youtube.com/playlist?list={e(p[key+'_id'])}" rel="noreferrer">
+<svg viewBox="0 0 64 48" width="64" height="48" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">{icon}</svg>
+<span class="layer">{e(p[key+'_label'])}</span><h2>{e(p[key+'_title'])}</h2>
+<p>{e(p[key+'_text'])}</p><span class="out">{e(p['watch_list'])}</span></a>''' for key, icon in icons.items())
     body = f"""<section class="watch-page">
+<h1>{e(p['learn'])}</h1>
+<div class="video-courses">{courses}</div>
 <div class="film-lead"><div><p class="layer">{e(p['title'])} · {e(p['language'])} · 1:37</p>
-<h1>{e(p['headline'])}</h1><p class="lead">{e(p['lead'])}</p>
+<h2>{e(p['headline'])}</h2><p class="lead">{e(p['lead'])}</p>
 <p class="actions"><a class="button primary out" href="{e(h['spot'])}" rel="noreferrer">{e(p['youtube'])}</a>
 {alternate}</p></div>
 <a class="cover" href="{e(h['spot'])}" aria-label="{e(p['youtube'])}" rel="noreferrer">
@@ -128,7 +138,7 @@ def videos(site, cover):
 <a class="feature-link go" href="{link}">{e(p['more'])}</a></div></div>
 <a class="button out" href="https://www.youtube.com/@SparklineStudioLaser" rel="noreferrer">{e(p['channel'])}</a>
 </section>{site.pager(here, "videos")}"""
-    site.layout(here, p["title"] + " · " + p["headline"], p["lead"], body, "videos")
+    site.layout(here, p["learn"], p["basics_text"] + " " + p["projects_text"], body, "videos")
 
 
 def download(site, here, revision, icon, sources, image):
