@@ -31,6 +31,18 @@ class HomeTests(unittest.TestCase):
             site.sites = cls.sites
             site.build()
 
+    def test_analytics_download_metadata(self):
+        for site in self.sites:
+            page = site.pages[site.path("download") + "index.html"]
+            links = [a for a in Elements(page).all("a") if "data-package" in a]
+            self.assertEqual(len(links), len(release.DOWNLOADS))
+            for a in links:
+                self.assertIn(a["data-system"], ("macOS", "Windows", "Linux"))
+                self.assertTrue(a["href"].lower().endswith("." + a["data-format"]))
+                self.assertIn(release.DOWNLOADS[a["data-package"]], a["href"])
+                self.assertEqual(a["data-version"], release.TAG[1:])
+                self.assertEqual(a["data-build"], release.REVISION)
+
     def test_blog_translations_and_consent(self):
         for site in self.sites:
             index = site.pages[site.path("blog") + "index.html"]

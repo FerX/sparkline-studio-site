@@ -22,7 +22,18 @@
     gtag("consent", "default", {analytics_storage:"granted", ad_storage:"denied",
       ad_user_data:"denied", ad_personalization:"denied"});
     gtag("js", new Date());
+    // Only explicit campaign fields. Never forward the full query or fragment.
+    const campaign = {};
+    const query = new URLSearchParams(location.search);
+    for (const [parameter, field] of Object.entries({
+      utm_source:"campaign_source", utm_medium:"campaign_medium",
+      utm_campaign:"campaign_name", utm_content:"campaign_content"
+    })) {
+      const value = query.get(parameter);
+      if (value && /^[a-z0-9][a-z0-9_-]{0,63}$/i.test(value)) campaign[field] = value;
+    }
     gtag("config", id, {
+      ...campaign,
       allow_google_signals:false, allow_ad_personalization_signals:false,
       cookie_expires:duration, cookie_update:false,
       page_location:location.origin + location.pathname,
@@ -35,7 +46,14 @@
     document.addEventListener("click", event => {
       const link = event.target.closest("a");
       if (!active || !link) return;
-      if (link.closest(".package-links")) gtag("event", "download_click");
+      if (link.closest(".package-links")) {
+        const {system, package:variant, format, version, build} = link.dataset;
+        const url = new URL(link.href);
+        gtag("event", "download_click", {
+          package_os:system, package_variant:variant, package_format:format,
+          release_version:version, release_build:build, link_url:url.origin + url.pathname
+        });
+      }
       else if (link.href === "https://github.com/FerX/sparkline-studio")
         gtag("event", "github_click", {placement:link.closest("footer") ? "footer" : "content"});
     });

@@ -1,5 +1,5 @@
 title = "Informativa sulla privacy"
-updated = "SparkLine Studio · 23 dicembre 2026"
+updated = "SparkLine Studio · 24 dicembre 2026"
 lead = "Puoi disegnare e preparare un lavoro laser senza account e senza Internet. Il semplice salvataggio di un progetto non lo invia allo sviluppatore. Qui trovi cosa cambia quando usi la rete, chiedi assistenza o visiti sparkline.studio."
 
 [[block]]
@@ -41,12 +41,21 @@ short = "Rete e sito"
 text = [
   "Le edizioni con aggiornamenti GitHub possono controllare le versioni all’avvio se la ricerca automatica è attiva. Puoi disattivarla nelle impostazioni. Nell’edizione Microsoft Store gli aggiornamenti sono gestiti dallo Store. Il download delle librerie di simboli contatta GitHub. Queste richieste espongono al servizio l’indirizzo IP, i dati tecnici della connessione e la risorsa richiesta.",
   "GitHub Pages ospita sparkline.studio e registra l’indirizzo IP per sicurezza. Il sito conserva la scelta del tema nel browser finché non cancelli i dati del sito. Non inseriamo pubblicità comportamentale né strumenti di profilazione. Le copertine dei video sono locali. Aprendo YouTube, GitHub o Microsoft Store visiti un servizio esterno.",
-  "Se accetti, Google Analytics 4 usa cookie per distinguere le visite e riceve il percorso della pagina, la provenienza, dati tecnici del browser e i clic sui pacchetti di installazione e sul repository GitHub. Google riceve anche l’indirizzo IP durante la connessione. Usiamo queste statistiche per migliorare il sito. Le funzioni pubblicitarie sono disattivate. Conserviamo la scelta nel browser per 184 giorni e impostiamo la stessa durata massima per i cookie statistici. Puoi rifiutare senza perdere funzionalità o revocare il consenso da «Preferenze statistiche» in fondo a ogni pagina. La revoca interrompe le nuove misurazioni e rimuove i cookie di Analytics dal sito.",
+  "Se accetti, Google Analytics 4 usa cookie per distinguere le visite e riceve il percorso della pagina, la provenienza e i codici di campagna (fonte, mezzo, campagna e contenuto), il sistema, formato e versione del pacchetto scelto, dati tecnici del browser e i clic sui pacchetti di installazione e sul repository GitHub. Google riceve anche l’indirizzo IP durante la connessione. Usiamo queste statistiche per migliorare il sito. Le funzioni pubblicitarie sono disattivate. Conserviamo la scelta nel browser per 184 giorni e impostiamo la stessa durata massima per i cookie statistici. Puoi rifiutare senza perdere funzionalità o revocare il consenso da «Preferenze statistiche» in fondo a ogni pagina. La revoca interrompe le nuove misurazioni e rimuove i cookie di Analytics dal sito.",
 ]
 links = [
   {label = "Privacy di GitHub", href = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"},
   {label = "Privacy di Microsoft", href = "https://privacy.microsoft.com/it-it/privacystatement"},
   {label = "Privacy di Google e YouTube", href = "https://policies.google.com/privacy?hl=it"},
+]
+
+[[block]]
+id = "statistiche"
+title = "Statistiche facoltative dell’app"
+short = "Statistiche app"
+text = [
+  "Solo con il tuo consenso, SparkLine invia al servizio del progetto un identificatore casuale dell’installazione, versione, build, sistema operativo, architettura e lingua per contare le installazioni attive. L’invio avviene al massimo una volta al giorno UTC. Questi dati pseudonimi escludono progetti, contatti e identificativi hardware e sono separati dalle segnalazioni e da Google Analytics.",
+  "Puoi revocare il consenso in Impostazioni → Generali. La revoca elimina l’identificatore locale e interrompe i futuri invii. I dati più vecchi della finestra di 90 giorni vengono eliminati al successivo invio valido ricevuto dal servizio."
 ]
 
 [[block]]

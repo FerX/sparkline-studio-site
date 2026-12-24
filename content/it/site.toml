@@ -78,7 +78,7 @@ source = "GitHub"
 channel = "YouTube"
 issues = "Segnalazioni"
 language = "Lingua"
-revision = "0.3.0 · Build {revision}"
+revision = "0.4.0 · Build {revision}"
 
 [home]
 description = "SparkLine Studio è il software gratuito e open source per disegnare, incidere e tagliare con un laser GRBL. Disponibile per macOS, Windows e Linux."
@@ -461,7 +461,7 @@ s_trace = "tracciati"
 title = "Download"
 short = "I pacchetti per macOS, Windows e Linux"
 lead = "Scegli il pacchetto gratuito per il tuo computer. Licenza AGPL-3.0-only."
-under = "0.3.0 · Build {revision}. Su Mac controlla il processore in Informazioni su questo Mac. Su Linux scegli il DEB per Debian e derivate o AppImage tra le versioni portatili."
+under = "0.4.0 · Build {revision}. Su Mac controlla il processore in Informazioni su questo Mac. Su Linux scegli il DEB per Debian e derivate o AppImage tra le versioni portatili."
 actions = [
   { label = "macOS Apple Silicon · DMG", href = "@get:mac-arm" },
   { label = "macOS Intel · DMG", href = "@get:mac-intel" },
@@ -740,12 +740,12 @@ steps = ["Apri il file .spark dal menu File. Al centro della pagina vedrai il ro
 
 [updates]
 earlier = "Vista precedente"
-guide = "0.3.0"
-intro = "La 0.3.0 riunisce Console e Macro, aggiunge il controllo prima della lavorazione, la ricerca degli oggetti, i riempimenti a motivo e la vista vincolata. Corregge la chiusura dell’anteprima su Mac con Touch Bar."
-windows = "Su Windows la 793 distingue accesso negato, file occupati e blocchi segnalati dalla protezione quando un aggiornamento non si avvia. Consulta Informazioni per i dettagli. I pacchetti Windows della versione 0.3.0 sono privi di firma Authenticode."
+guide = "0.4.0"
+intro = "Al primo avvio scegli la lingua e scopri come verificare la compatibilità della macchina e segnalare problemi. Puoi rimandare il promemoria di sostegno al progetto di 15 o 30 giorni. Le statistiche facoltative si attivano solo con il tuo consenso e puoi disattivarle in Impostazioni → Generali."
+windows = "Su Windows la 793 distingue accesso negato, file occupati e blocchi segnalati dalla protezione quando un aggiornamento non si avvia. Consulta Informazioni per i dettagli. I pacchetti Windows della versione 0.4.0 sono privi di firma Authenticode."
 id = "novita"
-link = "Novità della 0.3.0"
-title = "Novità della 0.3.0"
+link = "Novità della 0.4.0"
+title = "Novità della 0.4.0"
 released = "Dalla build {revision}"
 preview = "In sviluppo"
 notice = "Le funzioni seguenti sono ancora in prova. Il download della build {revision} non le include."

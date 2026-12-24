@@ -156,7 +156,11 @@ def download(site, here, revision, icon, sources, image):
             item = files[key]
             name = e(item["label"])
             formats += f'<option value="{key}">{name}</option>'
-            links += (f'<a class="button primary" href="{e(site.url(here, item["href"]))}">'
+            filename = release.DOWNLOADS[key]
+            suffix = "tar.gz" if filename.endswith(".tar.gz") else filename.rsplit(".", 1)[1].lower()
+            links += (f'<a class="button primary" data-system="{system}" data-package="{key}" '
+                      f'data-format="{suffix}" data-version="{e(release.TAG[1:])}" '
+                      f'data-build="{revision}" href="{e(site.url(here, item["href"]))}">'
                       f'{icon}<span>{e(p["start"])} {name}</span></a>')
         notes = "".join(f'<p><strong>{e(guide["row"][j]["name"])}</strong> · {e(guide["row"][j]["text"])}</p>'
                         for j in indices)

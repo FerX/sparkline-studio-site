@@ -78,7 +78,7 @@ source = "GitHub"
 channel = "YouTube"
 issues = "Issues"
 language = "Language"
-revision = "0.3.0 · Build {revision}"
+revision = "0.4.0 · Build {revision}"
 
 [home]
 description = "SparkLine Studio is free, open-source software for designing, engraving and cutting with a GRBL laser. Available for macOS, Windows and Linux."
@@ -461,7 +461,7 @@ s_trace = "paths"
 title = "Download"
 short = "The packages for macOS, Windows and Linux"
 lead = "Choose the free package for your computer. Licensed under AGPL-3.0-only."
-under = "0.3.0 · Build {revision}. Check About This Mac for the processor. On Linux, use DEB for Debian and derivatives or choose a portable AppImage below."
+under = "0.4.0 · Build {revision}. Check About This Mac for the processor. On Linux, use DEB for Debian and derivatives or choose a portable AppImage below."
 actions = [
   { label = "macOS Apple Silicon · DMG", href = "@get:mac-arm" },
   { label = "macOS Intel · DMG", href = "@get:mac-intel" },
@@ -740,12 +740,12 @@ steps = ["Open the .spark file from the File menu. Look for the rosette with blu
 
 [updates]
 earlier = "Previous view"
-guide = "0.3.0"
-intro = "Version 0.3.0 brings Console and Macros together and adds job preflight, object search, pattern fills and single-page navigation. It fixes a preview crash on Touch Bar Macs."
-windows = "On Windows, build 793 distinguishes access denied, files in use and reported security blocks when an update fails to start. See About for details. The Windows packages for 0.3.0 have no Authenticode signature."
+guide = "0.4.0"
+intro = "Choose your language on first launch and learn how to check machine compatibility and report issues. Snooze the project support reminder for 15 or 30 days. Optional usage statistics require your consent and can be turned off in Settings → General."
+windows = "On Windows, build 793 distinguishes access denied, files in use and reported security blocks when an update fails to start. See About for details. The Windows packages for 0.4.0 have no Authenticode signature."
 id = "updates"
-link = "What’s new in 0.3.0"
-title = "What’s new in 0.3.0"
+link = "What’s new in 0.4.0"
+title = "What’s new in 0.4.0"
 released = "From build {revision}"
 preview = "In development"
 notice = "These features are still in testing. The build {revision} download does not include them."

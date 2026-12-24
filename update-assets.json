@@ -1,12 +1,12 @@
 {
-  "SparkLine-Update-Linux-aarch64-838.json": "2a9fc4ad2ea82728fe6cffeada6cd479ee7b214c05146786f5e31f20a64bf3c4",
-  "SparkLine-Update-Linux-aarch64-838.zip": "f3cf08a155f0aa31776d59832040386f9acc554d52b3994cd3e59d227574db9f",
-  "SparkLine-Update-Linux-x86_64-838.json": "2182b54211cdc019c02ad9f7f05bdc08ab9f7105124da2f4f3ad88f395f562fe",
-  "SparkLine-Update-Linux-x86_64-838.zip": "204a35fc241f586518876572c1786cf57ae57e968022fa370e2333ea868b3a0a",
-  "SparkLine-Update-Windows-x64-838.json": "1ca3c39b357c89c34346df94b2d0e2e66e0c2330b13e70180147007e03c1960d",
-  "SparkLine-Update-Windows-x64-838.zip": "eab2e1066409741c09acff6e3146032e0c94951fb0cca55df8354c2f37a0f79a",
-  "SparkLine-Update-macOS-arm64-838.json": "a0e9c598039f7508584e872ce60e725933d527c0b769fe768d150319e5f1d30a",
-  "SparkLine-Update-macOS-arm64-838.zip": "d85af42adfa015791c979bd4a92d3d36cbd9ac4fb88f86597a271df1950e9ad3",
-  "SparkLine-Update-macOS-x86_64-838.json": "0d17e66cc3cdeec7cb4b6f5a011e99cddfbb37568f13a3386cef7e5b1a3c532d",
-  "SparkLine-Update-macOS-x86_64-838.zip": "dd28ab8c8ae3eadde076f7c7a6b277e385f1c50b20caa7b52162b1e4df242c8d"
+  "SparkLine-Update-Linux-aarch64-840.json": "f4b3fafab521b3f16aad37d1a667c6a0e676e0e1932e2ac1086b8c7c775b847a",
+  "SparkLine-Update-Linux-aarch64-840.zip": "543743e00a2370ceb724af0472b36c6c47700200c269678b4847dbba4330c40b",
+  "SparkLine-Update-Linux-x86_64-840.json": "a14e180a9e49c554e7eee17493a35df53d7518c4dd435cc620ab2aaf6fa88d6a",
+  "SparkLine-Update-Linux-x86_64-840.zip": "052dfab2edaf78458d39790088ba38a0379342a5af1f5ee8dbf165d8c7a755f6",
+  "SparkLine-Update-Windows-x64-840.json": "645f294d56a31d5888d5f94ee65028f1e7fbfd13e16c5672976d5bf4274998b2",
+  "SparkLine-Update-Windows-x64-840.zip": "74b8939542c3cf2c8ba0e04e29968a8ccbd8e3e0d96d4a8e3afc707f5c8683ed",
+  "SparkLine-Update-macOS-arm64-840.json": "5f63c30a17e89a67ab70578e0ac0fd432fc4edd1c22bf9ca8da00d6918e3e1e4",
+  "SparkLine-Update-macOS-arm64-840.zip": "0732ccc0bd3ae71e39b02fde9abef283bdadc33ca023b8777cc46bb5868b5649",
+  "SparkLine-Update-macOS-x86_64-840.json": "3cfd83e74f6aee86cf35c7d26d3319e2eafff7df9df37d9cf734cbc2fc6af848",
+  "SparkLine-Update-macOS-x86_64-840.zip": "6adefb524108966552cb933d275b3cf16ce629d33d9b9b3b838abb742a3da525"
 }
