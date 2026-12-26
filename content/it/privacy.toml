@@ -54,8 +54,8 @@ id = "statistiche"
 title = "Statistiche facoltative dell’app"
 short = "Statistiche app"
 text = [
-  "Solo con il tuo consenso, SparkLine invia al servizio del progetto un identificatore casuale dell’installazione, versione, build, sistema operativo, architettura e lingua per contare le installazioni attive. L’invio avviene al massimo una volta al giorno UTC. Questi dati pseudonimi escludono progetti, contatti e identificativi hardware e sono separati dalle segnalazioni e da Google Analytics.",
-  "Puoi revocare il consenso in Impostazioni → Generali. La revoca elimina l’identificatore locale e interrompe i futuri invii. I dati più vecchi della finestra di 90 giorni vengono eliminati al successivo invio valido ricevuto dal servizio."
+  "Solo con il tuo consenso, SparkLine invia al servizio del progetto un identificatore casuale del profilo locale, versione, build, sistema operativo, architettura e lingua per contare i profili aderenti. L’invio avviene al massimo una volta al giorno UTC. Questi dati pseudonimi escludono progetti, contatti e identificativi hardware e sono separati dalle segnalazioni e da Google Analytics.",
+  "Puoi revocare il consenso in Impostazioni → Generali. La revoca elimina l’identificatore locale e interrompe i futuri invii. Se aderisci di nuovo, SparkLine genera un nuovo identificatore. I dati più vecchi della finestra di 90 giorni vengono eliminati al successivo invio valido ricevuto dal servizio."
 ]
 
 [[block]]

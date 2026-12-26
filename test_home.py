@@ -96,6 +96,8 @@ class HomeTests(unittest.TestCase):
             path = site.path("privacy")
             page = site.pages[path + "index.html"]
             self.assertIn("data-privacy-contact", page)
+            self.assertIn("profili aderenti" if site.lang == "it" else "participating profiles", page)
+            self.assertIn("nuovo identificatore" if site.lang == "it" else "new identifier", page)
             self.assertIn(site.t["privacy"]["block"][0]["fallback"], page)
             self.assertNotIn("mailto:", page)
             self.assertNotRegex(page, r"[\w.+-]+@[\w.-]+\.[a-z]+")

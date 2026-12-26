@@ -54,8 +54,8 @@ id = "usage"
 title = "Optional app usage statistics"
 short = "App statistics"
 text = [
-  "Only with your consent, SparkLine sends a random installation identifier, version, build, operating system, architecture and language to the project service to count active installations, at most once per UTC day. These pseudonymous statistics exclude projects, contacts and hardware identifiers and are separate from issue reports and Google Analytics.",
-  "Withdraw consent in Settings → General to delete the local identifier and stop future submissions. Records outside the 90-day window are deleted on the next valid submission received by the service."
+  "Only with your consent, SparkLine sends a random identifier for your local profile, version, build, operating system, architecture and language to the project service to count participating profiles, at most once per UTC day. These pseudonymous statistics exclude projects, contacts and hardware identifiers and are separate from issue reports and Google Analytics.",
+  "Withdraw consent in Settings → General to delete the local identifier and stop future submissions. If you opt back in, SparkLine generates a new identifier. Records outside the 90-day window are deleted on the next valid submission received by the service."
 ]
 
 [[block]]
