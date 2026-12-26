@@ -74,9 +74,11 @@ replay = "Ripeti animazione"
 [packages]
 store = "Apri nel Microsoft Store"
 highlight_link = "Guarda le schermate"
-highlight_news = "Console, macro e diagnostica"
+highlight_news = "Backup, telecamera e diagnostica"
 highlight_heading = "Prima di inviare una segnalazione"
 highlight_cards = [
+  ["backup866-it", "pagine", "Impostazioni con esportazione, ripristino e cronologia del profilo", "Porta il profilo su un altro computer", "In Dati e backup scegli cosa salvare nel file .sparkprofile. Confronta le differenze prima di ripristinare. Conserva i progetti a parte."],
+  ["trace866-it", "immagini", "Due pezzi simulati con i contorni e i fori evidenziati", "Ricalca i pezzi da una foto", "Dopo la calibrazione scegli Rileva contorni e controlla i fori. La telecamera è sperimentale. Questa schermata usa una foto simulata."],
   ["guide836-it", "macchina", "Verifica in sola lettura dopo una risposta GRBL incompleta", "La macchina risponde, ma non viene riconosciuta?", "Se mancano le dimensioni dei buffer GRBL, SparkLine può proporti una verifica in sola lettura. Raccoglie le risposte e chiude la porta senza muovere la testa o abilitare la lavorazione."],
   ["report836-it", "macchina", "Anteprima del rapporto con contatti e consenso", "Segnala il problema da SparkLine", "Controlla i dati tecnici e aggiungi marca e modello. Con il tuo consenso puoi inviare il riepilogo direttamente e ricevere un codice di ricevuta. Lo ZIP resta disponibile anche offline."],
   ["sim836-it", "macchina", "Fascia arancione nel pannello Macchina con il simulatore attivo", "Distingui il simulatore dalla macchina", "Scegli la porta quando configuri il dispositivo. La fascia arancione resta visibile durante la simulazione. Puoi anche adattare la pagina alle dimensioni del piano di lavoro."],
@@ -88,8 +90,8 @@ highlight_cards = [
   ["navigation826-it", "pagine", "Impostazioni di navigazione con vista libera e vincolata", "Una pagina alla volta", "Nelle impostazioni cerca Navigazione. Passa dalla vista libera a quella vincolata, scegli dove mettere la barra e decidi se salvare le viste nel progetto."],
   ["check826-it", "lavorazione", "Avviso di doppio passaggio durante la verifica", "Controlla i percorsi", "Due oggetti possono far passare il laser due volte sullo stesso tratto. Apri Verifica e controlla i livelli indicati prima di procedere."],
 ]
-highlight_title = "Connessione, Console e macro"
-highlight_intro = "SparkLine ti aiuta a capire perché una macchina non viene riconosciuta. Verifica anche le coordinate finali dopo gli spostamenti manuali e i lavori con destinazione nota. Dopo una chiusura imprevista, al riavvio puoi scegliere se inviare una segnalazione."
+highlight_title = "Il tuo profilo e le foto del piano di lavoro"
+highlight_intro = "Programma copie automatiche del profilo. Prova gli strumenti fotografici con un PNG, un JPEG o una webcam, senza installare FFmpeg."
 highlight_more = "L’email è obbligatoria solo per l’invio diretto. La useremo per avvisarti quando la modifica sarà disponibile. Nome e cognome sono facoltativi. Note e registro completo restano nello ZIP locale. Controllalo prima di condividerlo su GitHub, dove gli allegati sono pubblici."
 highlight_action = "Note di rilascio su GitHub"
 headline = "Scarica SparkLine Studio."

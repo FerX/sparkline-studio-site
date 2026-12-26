@@ -65,7 +65,12 @@ class CatalogueTests(unittest.TestCase):
             site.sites = sites
             listing = site.directory(site.path("features"))
             self.assertRegex(listing, f'data-alias="{alias}"><a href="[^"]+"><strong>{name}</strong>')
-            self.assertEqual(listing.count('data-alias="'), 380)
+            self.assertEqual(listing.count('data-alias="'), 383)
+            for it, en in (("Backup del profilo", "Profile backups"),
+                           ("Foto del piano e ricalco", "Work surface photos and tracing"),
+                           ("Nesting su scarto", "Nest on scrap")):
+                local, other = (it, en) if site.lang == "it" else (en, it)
+                self.assertRegex(listing, f'data-alias="{other}"><a href="[^"]+#[^"]+"><strong>{local}</strong>')
         sites[1].areas[0]["group"][0]["features"].reverse()
         with self.assertRaisesRegex(ValueError, "translations"):
             sites[0].directory(sites[0].path("features"))

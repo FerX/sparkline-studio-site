@@ -74,9 +74,11 @@ replay = "Replay animation"
 [packages]
 store = "View in Microsoft Store"
 highlight_link = "View screenshots"
-highlight_news = "Console, macros and diagnostics"
+highlight_news = "Backups, camera and diagnostics"
 highlight_heading = "Before you send a report"
 highlight_cards = [
+  ["backup866-en", "pagine", "Profile export, restore and backup history in Settings", "Move your profile to another computer", "Choose what to export to a .sparkprofile file in Data and backup. Compare changes before restoring. Save projects separately."],
+  ["trace866-en", "immagini", "Detected outlines and holes on two simulated parts", "Trace parts from a photo", "After calibration, choose Trace contours and check the holes. Camera support is experimental. This screenshot uses a simulated image."],
   ["guide836-en", "macchina", "Read-only check after an incomplete GRBL response", "Controller responding but unrecognized?", "If GRBL buffer sizes are missing, SparkLine may offer a read-only check. It collects replies and closes the port without moving the head or enabling jobs."],
   ["report836-en", "macchina", "Report preview with contact fields and consent", "Report a problem from SparkLine", "Review the technical details and add the machine brand and model. With your consent, SparkLine sends the summary directly and displays a receipt code. You can still save a ZIP offline."],
   ["sim836-en", "macchina", "Orange simulation banner in the Machine panel", "Know when you are simulating", "Choose a port when setting up a device. The orange banner stays visible throughout simulation. You can also fit the page to the machine bed."],
@@ -88,8 +90,8 @@ highlight_cards = [
   ["navigation826-en", "pagine", "Navigation settings with free and single-page views", "One page at a time", "Search for Navigation in Settings. Switch between free and single-page views, choose the position of the page bar and decide whether to save views in your project."],
   ["check826-en", "lavorazione", "Job check showing an open path in a fill layer", "Check paths before cutting", "Open Check to find a gap in a filled shape or a duplicate path that would send the laser over the same line twice. Review the affected layers before continuing."],
 ]
-highlight_title = "Connections, Console and macros"
-highlight_intro = "SparkLine helps you find out why a machine is not recognized. It also checks the final coordinates after jogging and jobs with known endpoints. After an unexpected exit, you can review and send a report at restart."
+highlight_title = "Your profile and work surface photos"
+highlight_intro = "Schedule profile backups. Try the camera tools with a PNG, JPEG or webcam, without installing FFmpeg."
 highlight_more = "Email is required only for direct submission. We use it to notify you when the change is available. First and last names are optional. Notes and full logs stay in the local ZIP. Review it before sharing on GitHub, where attachments are public."
 highlight_action = "Release notes on GitHub"
 headline = "Download SparkLine Studio."
